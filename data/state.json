@@ -5,7 +5,7 @@
     "travelpayouts": "2026-12-09T14:07:02.973078+00:00",
     "serpapi": "2026-12-09T14:07:02.973078+00:00",
     "daily_digest": "2026-12-09T14:07:02.973078+00:00",
-    "source_check": "2026-12-09T14:16:38.310790+00:00"
+    "source_check": "2026-12-09T14:27:36.495785+00:00"
   },
   "cursors": {},
   "query_log": [
@@ -106,6 +106,48 @@
       "query_key": "30759a99b6eb291f89a1dab102629aebecb02b84fbc97eed0b169db9cb4d3b94",
       "status": "error",
       "created_at": "2026-12-09T13:54:49.124309+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "73a8a6ba268904771390c9f0c3ecc839811ee64f62419f3c82f4621b95d577cf",
+      "status": "empty",
+      "created_at": "2026-12-09T14:27:36.685243+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "6920b9d7fe0162983c26b372007be268cfbde5cf634b7143a4fa901e09fdc718",
+      "status": "success",
+      "created_at": "2026-12-09T14:27:36.847467+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "faa8dad3079f22cceb457795b62ddc54835a31bc939953b7a597ad18e3b94dd0",
+      "status": "success",
+      "created_at": "2026-12-09T14:27:36.992759+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "61e5e6fe9242ad4a99ab9d22210b484fe4e242192a4edf3a05a5977d0e390886",
+      "status": "success",
+      "created_at": "2026-12-09T14:27:37.146792+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_outbound_details",
+      "query_key": "ce4a2360b641ea9ec5f478e38391646254f9b94c577095565bbf16c95d91088a",
+      "status": "success",
+      "created_at": "2026-12-09T14:27:37.304641+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_return_details",
+      "query_key": "30759a99b6eb291f89a1dab102629aebecb02b84fbc97eed0b169db9cb4d3b94",
+      "status": "success",
+      "created_at": "2026-12-09T14:27:37.304764+00:00"
     }
   ],
   "query_cache": {
@@ -117,14 +159,133 @@
     "19c2dc74204df5365ef6491d60d893172b7512b74716f8ae8103a449bdcb0864": "2026-12-10T13:54:27.277695+00:00",
     "ffb298fbbec4e39a54f0a7f44ecfc94b0d693662c5fb353ed0158809786d15ef": "2026-12-10T13:54:27.403239+00:00",
     "15aa91b3dfed339717f3668c6abbf30dd7507af235961057b9b2ff7a65c3c03a": "2026-12-10T13:54:27.577298+00:00",
-    "73a8a6ba268904771390c9f0c3ecc839811ee64f62419f3c82f4621b95d577cf": "2026-12-09T14:54:27.757758+00:00",
-    "6920b9d7fe0162983c26b372007be268cfbde5cf634b7143a4fa901e09fdc718": "2026-12-09T14:54:28.380076+00:00",
-    "faa8dad3079f22cceb457795b62ddc54835a31bc939953b7a597ad18e3b94dd0": "2026-12-09T14:54:39.436913+00:00",
-    "61e5e6fe9242ad4a99ab9d22210b484fe4e242192a4edf3a05a5977d0e390886": "2026-12-09T14:54:43.049692+00:00",
-    "ce4a2360b641ea9ec5f478e38391646254f9b94c577095565bbf16c95d91088a": "2026-12-09T14:54:49.124269+00:00",
-    "30759a99b6eb291f89a1dab102629aebecb02b84fbc97eed0b169db9cb4d3b94": "2026-12-09T14:54:49.124309+00:00"
+    "73a8a6ba268904771390c9f0c3ecc839811ee64f62419f3c82f4621b95d577cf": "2026-12-09T15:27:36.685243+00:00",
+    "6920b9d7fe0162983c26b372007be268cfbde5cf634b7143a4fa901e09fdc718": "2026-12-09T15:27:36.847467+00:00",
+    "faa8dad3079f22cceb457795b62ddc54835a31bc939953b7a597ad18e3b94dd0": "2026-12-09T15:27:36.992759+00:00",
+    "61e5e6fe9242ad4a99ab9d22210b484fe4e242192a4edf3a05a5977d0e390886": "2026-12-09T15:27:37.146792+00:00",
+    "ce4a2360b641ea9ec5f478e38391646254f9b94c577095565bbf16c95d91088a": "2026-12-09T15:27:37.304641+00:00",
+    "30759a99b6eb291f89a1dab102629aebecb02b84fbc97eed0b169db9cb4d3b94": "2026-12-09T15:27:37.304764+00:00"
   },
-  "fares": {},
+  "fares": {
+    "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
+      "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-09T14:27:48.424584Z",
+      "source_found_at": null,
+      "origin": "REC",
+      "destination": "SZX",
+      "departure_date": "2027-10-11",
+      "return_date": "2027-10-25",
+      "total_price": "12319",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": 2,
+      "transfers_return": 2,
+      "duration_outbound_minutes": 2815,
+      "duration_return_minutes": 1925,
+      "segments_outbound": [
+        {
+          "origin": "REC",
+          "destination": "GIG",
+          "departure_at": "2027-10-11T12:45:00",
+          "arrival_at": "2027-10-11T15:40:00",
+          "airline": "Azul",
+          "flight_number": "AD 2786",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "GIG",
+          "destination": "DXB",
+          "departure_at": "2027-10-12T03:30:00",
+          "arrival_at": "2027-10-13T00:30:00",
+          "airline": "Emirates",
+          "flight_number": "EK 248",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "SZX",
+          "departure_at": "2027-10-13T11:25:00",
+          "arrival_at": "2027-10-13T22:40:00",
+          "airline": "Emirates",
+          "flight_number": "EK 328",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [
+        {
+          "origin": "SZX",
+          "destination": "DXB",
+          "departure_at": "2027-10-25T00:45:00",
+          "arrival_at": "2027-10-25T05:05:00",
+          "airline": "Emirates",
+          "flight_number": "EK 329",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "GIG",
+          "departure_at": "2027-10-25T08:05:00",
+          "arrival_at": "2027-10-25T16:05:00",
+          "airline": "Emirates",
+          "flight_number": "EK 247",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "GIG",
+          "destination": "REC",
+          "departure_at": "2027-10-25T19:05:00",
+          "arrival_at": "2027-10-25T21:50:00",
+          "airline": "Azul",
+          "flight_number": "AD 2652",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "layovers_outbound": [
+        {
+          "airport": "GIG",
+          "duration_minutes": 710
+        },
+        {
+          "airport": "DXB",
+          "duration_minutes": 655
+        }
+      ],
+      "layovers_return": [
+        {
+          "airport": "DXB",
+          "duration_minutes": 180
+        },
+        {
+          "airport": "GIG",
+          "duration_minutes": 180
+        }
+      ],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDU1pYGh4SCjIwMjctMTAtMjVqBwgBEgNTWlhyBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
+      "notes": [
+        "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    }
+  },
   "promotions": {
     "md:9d6f41668155d3e2876c882878807705f821a818826ca5027d675b84a6c2a08d": {
       "promotion_id": "md:9d6f41668155d3e2876c882878807705f821a818826ca5027d675b84a6c2a08d",
@@ -154,17 +315,17 @@
   "validation": {
     "travelpayouts": {
       "passed": false,
-      "checked_at": "2026-12-09T14:16:38.312317+00:00",
+      "checked_at": "2026-12-09T14:27:36.496424+00:00",
       "routes_checked": 8,
       "usable_prices": 0,
       "reason": "no usable cached prices returned"
     },
     "serpapi": {
-      "passed": false,
-      "checked_at": "2026-12-09T14:16:38.457481+00:00",
-      "calendar_queries": 0,
-      "complete_round_trips": 0,
-      "reason": "no complete valid round trip found"
+      "passed": true,
+      "checked_at": "2026-12-09T14:27:48.426221+00:00",
+      "calendar_queries": 4,
+      "complete_round_trips": 1,
+      "reason": "complete round-trip details validated"
     }
   },
   "opportunities": {},
