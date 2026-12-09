@@ -508,6 +508,7 @@ async def _run_source_check(
                 candidates: list[tuple[Decimal, PlannedQuery, str, str]] = []
                 calendars_checked = 0
                 queries_reserved = 0
+                seen_queries: set[str] = set()
                 for origin, destination, dep_month, ret_month in matrix[:8]:
                     start_year, start_month = (int(part) for part in dep_month.split("-"))
                     end_day = monthrange(start_year, start_month)[1]
@@ -520,12 +521,20 @@ async def _run_source_check(
                         trip_days=config.trip.durations_to_sample_days[0],
                         query_type="source_validation_calendar",
                     )
+                    # The month-pair matrix can repeat a calendar. Re-query once
+                    # per manual run, even when recovering from a cached failure.
+                    if query.key in seen_queries:
+                        continue
+                    seen_queries.add(query.key)
                     if (
                         queries_reserved >= provider_remaining
                         or serapi_queries_used(state) >= config.schedule.serpapi_max_queries_per_month
                     ):
                         break
-                    allowed, reason = reserve_query(state, query, config.schedule.serpapi_max_queries_per_month)
+                    allowed, reason = reserve_query(
+                        state, query, config.schedule.serpapi_max_queries_per_month,
+                        retry_validation=True,
+                    )
                     if not allowed:
                         LOGGER.info("source-check serpapi calendar skipped reason=%s", reason)
                         continue
@@ -577,7 +586,8 @@ async def _run_source_check(
                     reserved = []
                     for detail_query in detail_queries:
                         allowed, _ = reserve_query(
-                            state, detail_query, config.schedule.serpapi_max_queries_per_month
+                            state, detail_query, config.schedule.serpapi_max_queries_per_month,
+                            retry_validation=True,
                         )
                         if not allowed:
                             break

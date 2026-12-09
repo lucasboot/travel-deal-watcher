@@ -30,7 +30,7 @@ travel-deal-watcher --config config.yaml validate-config
 travel-deal-watcher --config config.yaml plan
 ```
 
-Resultados esperados nesta versão: 66 testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
+Resultados esperados nesta versão: 73 testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
 
 ## 3. Testar o feed real sem Telegram e sem APIs de tarifas
 
@@ -130,7 +130,7 @@ Uma fonte não utilizada pode ser desabilitada com `WATCHER_TRAVELPAYOUTS_ENABLE
 travel-deal-watcher --config config.yaml run --mode source-check
 ```
 
-**Este passo faz consultas reais.** A validação pode consumir até oito consultas Travelpayouts e até dez buscas SerpApi, sujeitas ao cache, à cota restante e ao orçamento mensal local. A SerpApi é bloqueada se o plano gratuito não puder ser confirmado. Não repita a validação em sequência para tentar forçar resultados.
+**Este passo faz consultas reais.** A validação pode consumir até oito consultas Travelpayouts e até dez buscas SerpApi, sujeitas ao cache, à cota restante e ao orçamento mensal local. A SerpApi é bloqueada se o plano gratuito não puder ser confirmado. Uma nova execução manual permite tentar novamente após uma falha, inclusive dentro da hora anterior. Cada tentativa continua sujeita às cotas; evite repetições sem necessidade.
 
 Inspecione somente a seção de validação do estado:
 
@@ -201,7 +201,7 @@ Consulte o [diagnóstico e guia das estratégias](china-2027.md) para os novos p
 
 A chamada de retorno deve reenviar o contexto da busca original (rota, datas, moeda, localização, classe e passageiros), além de `departure_token`. O adaptador compartilha a montagem desses parâmetros entre ida e volta nos modos `source-check` e `fares`. A validação também limita seu consumo por execução, sem usar consultas históricas como um bloqueio permanente. O teto mensal e o histórico não são apagados.
 
-Depois de atualizar a `main`, crie uma **nova execução** de **Monitor → Run workflow → source-check**. A opção de reexecutar uma execução antiga utiliza a revisão antiga do código. Se a primeira tentativa tiver acabado de ocorrer, espere ao menos uma hora para o cache das consultas SerpApi expirar. Não apague o estado para forçar nova consulta.
+Depois de atualizar a `main`, crie uma **nova execução** de **Monitor → Run workflow → source-check**. A opção de reexecutar uma execução antiga utiliza a revisão antiga do código. A validação manual SerpApi pode tentar novamente imediatamente após a falha: `source-check` pode ignorar o cache local de validação, mantendo teto mensal, limite por hora e cota restante do plano gratuito. As buscas automáticas continuam usando o cache. Não apague o estado para forçar nova consulta.
 
 `travelpayouts passed=False reason=no usable cached prices returned` significa ausência de preços utilizáveis nas consultas realizadas, não falha de autenticação nem prova de ausência de voos. A Travelpayouts e a SerpApi são validadas separadamente.
 
@@ -213,4 +213,4 @@ O esperado é receber “Teste de conexão — Travel Deal Watcher”, com `aler
 
 Nos demais modos, `alerts` conta apenas mensagens novas cuja entrega foi confirmada a todos os destinatários. `reason=already_sent` significa que o estado já registrava a entrega; não há nova chamada ao Telegram nem incremento de `alerts`. Mensagens com entrega incerta continuam sem reenvio automático.
 
-Uma execução `all` verde também não libera as fontes automaticamente: se os logs mostrarem `skipped until ... a live source check passes`, ainda é necessário obter `passed=True` no `source-check`. Se o calendário foi ignorado por `reason=cached`, aguarde uma hora desde a consulta anterior antes de tentar validar a SerpApi novamente.
+Uma execução `all` verde também não libera as fontes automaticamente: se os logs mostrarem `skipped until ... a live source check passes`, ainda é necessário obter `passed=True` no `source-check`. Nas versões anteriores, `reason=cached` também impedia repetir a validação SerpApi. Na versão atual, uma nova execução manual de `source-check` não exige esperar essa hora. A Travelpayouts continua com cache de 24h; sua validação é independente da SerpApi.

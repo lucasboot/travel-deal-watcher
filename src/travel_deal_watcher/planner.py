@@ -253,11 +253,17 @@ def serapi_queries_used(state: dict[str, Any], month: str | None = None) -> int:
 
 
 def reserve_query(
-    state: dict[str, Any], query: PlannedQuery, monthly_budget: int
+    state: dict[str, Any], query: PlannedQuery, monthly_budget: int,
+    *, retry_validation: bool = False,
 ) -> tuple[bool, str]:
+    if retry_validation and not (
+        query.provider == "serpapi" and query.query_type.startswith("source_validation_")
+    ):
+        raise ValueError("Only manual SerpApi source validation may retry a cached query")
     now = datetime.now(UTC)
     expiry = state["query_cache"].get(query.key)
-    if expiry and expiry > now.isoformat():
+    cached = bool(expiry and expiry > now.isoformat())
+    if cached and not retry_validation:
         return False, "cached"
     if query.provider == "serpapi" and serapi_queries_used(state) >= monthly_budget:
         return False, "monthly_budget_exhausted"
@@ -267,6 +273,8 @@ def reserve_query(
                      and row.get("created_at", "") >= hour_ago)
         if recent >= 50:
             return False, "hourly_budget_exhausted"
+    if cached and retry_validation:
+        LOGGER.info("provider=serpapi manual validation retry; local cache bypassed with quota enforced")
     state["query_log"].append(
         {
             "provider": query.provider,
