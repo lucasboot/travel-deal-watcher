@@ -79,6 +79,16 @@ class SerpApiProvider(HttpProvider):
         returned: str,
         config: WatcherConfig,
     ) -> dict[str, Any]:
+        return await self.get_json(SEARCH_URL, params=self._round_trip_params(
+            origin=origin, destination=destination, departure=departure, returned=returned,
+            config=config,
+        ))
+
+    def _round_trip_params(
+        self, *, origin: str, destination: str, departure: str,
+        returned: str, config: WatcherConfig,
+    ) -> dict[str, Any]:
+        """Keep the selected outbound and return requests in the same search context."""
         common = {
             "engine": "google_flights",
             "type": 1,
@@ -109,7 +119,7 @@ class SerpApiProvider(HttpProvider):
             # Duration and connection counts are ranking preferences in this mode.
             for key in ("stops", "layover_duration", "max_duration"):
                 common.pop(key, None)
-        return await self.get_json(SEARCH_URL, params=common)
+        return common
 
     async def search_one_way(self, query: PlannedQuery, departure: str,
                              config: WatcherConfig) -> list[FareObservation]:
@@ -145,11 +155,16 @@ class SerpApiProvider(HttpProvider):
             ))
         return results
 
-    async def search_return(self, departure_token: str) -> dict[str, Any]:
-        return await self.get_json(
-            SEARCH_URL,
-            params={"engine": "google_flights", "departure_token": departure_token, "no_cache": "true", "api_key": self.api_key},
+    async def search_return(
+        self, departure_token: str, *, origin: str, destination: str,
+        departure: str, returned: str, config: WatcherConfig,
+    ) -> dict[str, Any]:
+        params = self._round_trip_params(
+            origin=origin, destination=destination, departure=departure,
+            returned=returned, config=config,
         )
+        params["departure_token"] = departure_token
+        return await self.get_json(SEARCH_URL, params=params)
 
     def build_observation(
         self,

@@ -30,7 +30,7 @@ travel-deal-watcher --config config.yaml validate-config
 travel-deal-watcher --config config.yaml plan
 ```
 
-Resultados esperados nesta versão: 56 testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
+Resultados esperados nesta versão: 60 testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
 
 ## 3. Testar o feed real sem Telegram e sem APIs de tarifas
 
@@ -196,3 +196,11 @@ Consulte o [diagnóstico e guia das estratégias](china-2027.md) para os novos p
 - **Telegram não recebe:** confirme `/start`, chat ID, token, permissões do grupo e o status de `deliveries`.
 - **Workflow falha no push do estado:** verifique permissões de escrita do GitHub Actions e regras da branch `watcher-state`.
 - **Workflow verde sem ofertas:** isso confirma execução, não cobertura de tarifas. Consulte os contadores e a validação da fonte.
+
+## HTTP 400 na consulta de retorno da SerpApi
+
+A chamada de retorno deve reenviar o contexto da busca original (rota, datas, moeda, localização, classe e passageiros), além de `departure_token`. O adaptador compartilha a montagem desses parâmetros entre ida e volta nos modos `source-check` e `fares`. A validação também limita seu consumo por execução, sem usar consultas históricas como um bloqueio permanente. O teto mensal e o histórico não são apagados.
+
+Depois de atualizar a `main`, crie uma **nova execução** de **Monitor → Run workflow → source-check**. A opção de reexecutar uma execução antiga utiliza a revisão antiga do código. Se a primeira tentativa tiver acabado de ocorrer, espere ao menos uma hora para o cache das consultas SerpApi expirar. Não apague o estado para forçar nova consulta.
+
+`travelpayouts passed=False reason=no usable cached prices returned` significa ausência de preços utilizáveis nas consultas realizadas, não falha de autenticação nem prova de ausência de voos. A Travelpayouts e a SerpApi são validadas separadamente.

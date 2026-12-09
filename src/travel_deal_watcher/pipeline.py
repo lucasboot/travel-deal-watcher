@@ -308,7 +308,10 @@ async def _run_serpapi(
                 mark_query_result(state, detail_queries[1], "cancelled")
                 store.save(state)
                 continue
-            return_payload = await provider.search_return(str(selected["departure_token"]))
+            return_payload = await provider.search_return(
+                str(selected["departure_token"]), origin=query.origin, destination=query.destination,
+                departure=departure.isoformat(), returned=returned.isoformat(), config=config,
+            )
         except Exception as exc:  # noqa: BLE001 — record both reservations when itinerary lookup is incomplete.
             mark_query_result(state, detail_queries[0], "error")
             mark_query_result(state, detail_queries[1], "error")
@@ -539,14 +542,8 @@ async def _run_source_check(
                         )
                         for direction in ("outbound", "return")
                     ]
-                    validation_queries = sum(
-                        1
-                        for entry in state["query_log"]
-                        if entry.get("provider") == "serpapi"
-                        and str(entry.get("query_type", "")).startswith("source_validation")
-                    )
                     if (
-                        validation_queries + 2 > 12
+                        queries_reserved + 2 > 10
                         or queries_reserved + 2 > provider_remaining
                         or serapi_queries_used(state) + 2 > config.schedule.serpapi_max_queries_per_month
                     ):
@@ -585,7 +582,11 @@ async def _run_source_check(
                             mark_query_result(state, detail_queries[1], "cancelled")
                             store.save(state)
                             continue
-                        return_payload = await provider.search_return(str(selected["departure_token"]))
+                        return_payload = await provider.search_return(
+                            str(selected["departure_token"]), origin=query.origin,
+                            destination=query.destination, departure=departure,
+                            returned=returned, config=config,
+                        )
                         validated_fare = provider.build_observation(
                             outbound_payload=outbound_payload,
                             return_payload=return_payload,

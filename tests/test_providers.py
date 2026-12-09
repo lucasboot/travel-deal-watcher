@@ -129,7 +129,10 @@ def test_serpapi_search_requests_respect_route_filters(config, monkeypatch):
             config=config,
         )
     )
-    asyncio.run(provider.search_return("opaque-token"))
+    asyncio.run(provider.search_return(
+        "opaque-token", origin="NAT", destination="PEK", departure="2027-02-03",
+        returned="2027-02-24", config=config,
+    ))
     assert calls[0]["stops"] == 3
     assert calls[0]["layover_duration"] == "180,360"
     assert calls[0]["max_duration"] == 2160
