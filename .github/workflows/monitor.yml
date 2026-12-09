@@ -18,6 +18,7 @@ on:
           - discovery
           - fares
           - digest
+          - telegram-test
 
 permissions:
   contents: write

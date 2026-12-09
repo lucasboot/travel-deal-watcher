@@ -51,7 +51,7 @@ def test_long_telegram_message_split_without_truncation_or_duplicates(tmp_path, 
     assert asyncio.run(_deliver(store, state, notifier, "long", message))
     assert len(sent) > 1
     assert sent[-1].endswith("https://example.com/final-ticket")
-    assert asyncio.run(_deliver(store, state, notifier, "long", message))
+    assert not asyncio.run(_deliver(store, state, notifier, "long", message))
     assert len(sent) == 2
 
 

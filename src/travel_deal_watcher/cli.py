@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     execute = subparsers.add_parser("run", help="Run the due checks or a selected mode")
     execute.add_argument(
         "--mode",
-        choices=["due", "all", "promotions", "discovery", "fares", "digest", "source-check"],
+        choices=["due", "all", "promotions", "discovery", "fares", "digest", "source-check", "telegram-test"],
         default="due",
     )
     execute.set_defaults(action="run")

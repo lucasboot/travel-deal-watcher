@@ -3,9 +3,11 @@ from __future__ import annotations
 import copy
 import logging
 from calendar import monthrange
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Any
+from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
@@ -43,6 +45,15 @@ LOGGER = logging.getLogger(__name__)
 FARE_MODES = {"due", "all", "discovery", "fares"}
 
 
+@dataclass(frozen=True)
+class DeliveryOutcome:
+    complete: bool
+    newly_sent: bool
+
+    def __bool__(self) -> bool:
+        return self.complete and self.newly_sent
+
+
 async def make_plan(config: WatcherConfig, store: StateStore) -> dict[str, Any]:
     state = copy.deepcopy(store.load())
     return {
@@ -54,7 +65,7 @@ async def make_plan(config: WatcherConfig, store: StateStore) -> dict[str, Any]:
 
 
 async def run(config: WatcherConfig, store: StateStore, mode: str = "due") -> dict[str, int]:
-    if mode not in {"due", "all", "promotions", "discovery", "fares", "digest", "source-check"}:
+    if mode not in {"due", "all", "promotions", "discovery", "fares", "digest", "source-check", "telegram-test"}:
         raise ValueError(f"Unsupported run mode: {mode}")
     counts = {"queries": 0, "fares": 0, "promotions": 0, "alerts": 0, "errors": 0}
     notifier = TelegramNotifier(enabled=config.telegram.enabled)
@@ -62,6 +73,20 @@ async def run(config: WatcherConfig, store: StateStore, mode: str = "due") -> di
         store.prune(state, config.schedule.history_days)
         now = datetime.now(UTC)
         force = mode == "all"
+
+        if mode == "telegram-test":
+            message = (
+                "✅ Teste de conexão — Travel Deal Watcher\n"
+                f"Horário: {now.astimezone(ZoneInfo('America/Fortaleza')):%d/%m/%Y %H:%M:%S} (Fortaleza)\n"
+                "O envio para este chat foi solicitado pelo modo telegram-test.\n"
+                "Este teste não consulta tarifas nem consome cota de voos."
+            )
+            if await _deliver(store, state, notifier, f"telegram-test:{uuid4().hex}", message):
+                counts["alerts"] = 1
+            else:
+                counts["errors"] = 1
+                LOGGER.error("telegram connection test failed; inspect delivery status above")
+            return counts
 
         if mode == "source-check":
             await _run_source_check(config, state, store, counts)
@@ -500,8 +525,9 @@ async def _run_source_check(
                         or serapi_queries_used(state) >= config.schedule.serpapi_max_queries_per_month
                     ):
                         break
-                    allowed, _ = reserve_query(state, query, config.schedule.serpapi_max_queries_per_month)
+                    allowed, reason = reserve_query(state, query, config.schedule.serpapi_max_queries_per_month)
                     if not allowed:
+                        LOGGER.info("source-check serpapi calendar skipped reason=%s", reason)
                         continue
                     store.save(state)
                     queries_reserved += 1
@@ -723,7 +749,7 @@ async def _deliver(
     notifier: TelegramNotifier,
     alert_id: str,
     message: str,
-) -> bool:
+) -> DeliveryOutcome:
     if len(message.encode("utf-16-le")) // 2 > 4000:
         parts = []
         current = ""
@@ -738,22 +764,28 @@ async def _deliver(
         if current:
             parts.append(current)
         delivered = True
+        newly_sent = False
         for index, part in enumerate(parts, 1):
             success = await _deliver(store, state, notifier, f"{alert_id}:part:{index}",
                                      f"({index}/{len(parts)})\n{part}")
-            delivered = delivered and success
-        return delivered
+            delivered = delivered and success.complete
+            newly_sent = newly_sent or success.newly_sent
+        return DeliveryOutcome(delivered, newly_sent)
     if not notifier.enabled:
         LOGGER.info("telegram disabled alert_id=%s", alert_id)
-        return False
+        return DeliveryOutcome(False, False)
     if not notifier.configured:
+        LOGGER.warning("telegram not configured alert_id=%s; check bot token and chat IDs", alert_id)
         print(message)
-        return False
+        return DeliveryOutcome(False, False)
     all_sent = True
+    newly_sent = False
     for chat_id, recipient_key in notifier.recipients:
         delivery_key = f"{alert_id}:{recipient_key}"
         status = state["deliveries"].get(delivery_key, {}).get("status")
         if status in {"sent", "unknown", "pending"}:
+            LOGGER.info("telegram delivery skipped alert_id=%s recipient=%s reason=%s",
+                        alert_id, recipient_key, "already_sent" if status == "sent" else status)
             if status != "sent":
                 all_sent = False
             continue
@@ -766,9 +798,12 @@ async def _deliver(
             "detail": result.detail,
         }
         store.save(state)
+        LOGGER.info("telegram delivery alert_id=%s recipient=%s status=%s detail=%s",
+                    alert_id, recipient_key, result.status, result.detail or "none")
+        newly_sent = newly_sent or result.status == "sent"
         if result.status != "sent":
             all_sent = False
-    return all_sent
+    return DeliveryOutcome(all_sent, newly_sent)
 
 
 def _digest_is_due(
