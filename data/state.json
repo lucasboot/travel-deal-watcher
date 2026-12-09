@@ -5,7 +5,7 @@
     "travelpayouts": "2026-12-09T12:45:09.189420+00:00",
     "serpapi": "2026-12-09T12:45:09.189420+00:00",
     "daily_digest": "2026-12-09T13:52:46.089451+00:00",
-    "source_check": "2026-12-09T13:54:26.728220+00:00"
+    "source_check": "2026-12-09T14:02:59.710442+00:00"
   },
   "cursors": {},
   "query_log": [
@@ -149,15 +149,15 @@
   "validation": {
     "travelpayouts": {
       "passed": false,
-      "checked_at": "2026-12-09T13:54:27.682471+00:00",
+      "checked_at": "2026-12-09T14:02:59.710978+00:00",
       "routes_checked": 8,
       "usable_prices": 0,
       "reason": "no usable cached prices returned"
     },
     "serpapi": {
       "passed": false,
-      "checked_at": "2026-12-09T13:55:10.530130+00:00",
-      "calendar_queries": 4,
+      "checked_at": "2026-12-09T14:02:59.842986+00:00",
+      "calendar_queries": 0,
       "complete_round_trips": 0,
       "reason": "no complete valid round trip found"
     }
