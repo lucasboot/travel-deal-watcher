@@ -143,6 +143,11 @@
       "status": "sent",
       "updated_at": "2026-12-09T13:52:48.564000+00:00",
       "detail": null
+    },
+    "telegram-test:c9f2cf0d8a374a4ba8ddfc26988aa838:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-09T14:14:40.581166+00:00",
+      "detail": null
     }
   },
   "last_alert_prices": {},
