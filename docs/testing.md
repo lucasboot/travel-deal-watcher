@@ -214,3 +214,11 @@ O esperado é receber “Teste de conexão — Travel Deal Watcher”, com `aler
 Nos demais modos, `alerts` conta apenas mensagens novas cuja entrega foi confirmada a todos os destinatários. `reason=already_sent` significa que o estado já registrava a entrega; não há nova chamada ao Telegram nem incremento de `alerts`. Mensagens com entrega incerta continuam sem reenvio automático.
 
 Uma execução `all` verde também não libera as fontes automaticamente: se os logs mostrarem `skipped until ... a live source check passes`, ainda é necessário obter `passed=True` no `source-check`. Nas versões anteriores, `reason=cached` também impedia repetir a validação SerpApi. Na versão atual, uma nova execução manual de `source-check` não exige esperar essa hora. A Travelpayouts continua com cache de 24h; sua validação é independente da SerpApi.
+
+## Confirmar que o agendamento funciona
+
+No histórico **Actions → Monitor**, os títulos identificam o evento: `schedule` é automático e `workflow_dispatch` é manual. O cron atual solicita rodadas nos minutos **13 e 43 de cada hora**. A aba **Summary** de cada execução mostra o acionamento, a revisão do código e os últimos ciclos registrados em horário de Fortaleza.
+
+Em 09/12/2026, o histórico mostrou mais de quatro horas sem evento `schedule`, apesar de o workflow estar ativo e aceitar disparos manuais. Não foi identificado erro de sintaxe, branch padrão incorreta ou execução presa. O cron foi alterado de `17,47` para `13,43` para renovar o registro do agendamento, conforme o procedimento descrito na [documentação do GitHub](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflow-stopped-running). Isso é uma tentativa de recuperação, não prova da causa nem garantia de pontualidade.
+
+A recuperação só deve ser confirmada por novos eventos **`schedule`** usando a revisão atual, seguidos por execuções periódicas. CI verde, `workflow_dispatch` bem-sucedido e teste de Telegram não comprovam que o agendador funciona. O GitHub informa que eventos agendados podem atrasar ou ser descartados sob carga; se a irregularidade persistir, é necessário investigar o acionamento na plataforma ou adotar outro agendador, sem afirmar que o código da aplicação corrigiu o serviço externo.

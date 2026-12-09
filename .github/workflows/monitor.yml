@@ -1,8 +1,11 @@
 name: Monitor
+run-name: "Monitor • ${{ github.event_name }} • ${{ inputs.mode || 'due' }}"
 
 on:
   schedule:
-    - cron: "17,47 * * * *"
+    # Changing cron also renews the actor associated with the scheduled trigger.
+    # GitHub may delay schedule events; the Actions history is the delivery evidence.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -74,6 +77,37 @@ jobs:
           WATCHER_TRAVELPAYOUTS_TERMS_ACCEPTED: ${{ vars.WATCHER_TRAVELPAYOUTS_TERMS_ACCEPTED }}
           WATCHER_SERPAPI_TERMS_ACCEPTED: ${{ vars.WATCHER_SERPAPI_TERMS_ACCEPTED }}
         run: travel-deal-watcher --config config.yaml run --mode "$MODE"
+      - name: Summarize execution
+        if: always() && steps.state.outcome == 'success'
+        env:
+          TRIGGER: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.mode || 'due' }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          path = Path('/tmp/watcher-state/data/state.json')
+          state = json.loads(path.read_text()) if path.exists() else {}
+          lines = [
+              '## Execução do monitor',
+              f"- Acionamento: `{os.environ['TRIGGER']}`",
+              f"- Modo: `{os.environ['RUN_MODE']}`",
+              f"- Revisão: `{os.environ['GITHUB_SHA']}`",
+              '',
+              '### Últimos ciclos registrados (Fortaleza)',
+          ]
+          for name, timestamp in state.get('runs', {}).items():
+              local = datetime.fromisoformat(timestamp).astimezone(ZoneInfo('America/Fortaleza'))
+              lines.append(f'- {name}: {local:%d/%m/%Y %H:%M:%S}')
+          lines += ['', 'Os ciclos têm intervalos próprios; uma rodada pode não consultar tarifas.',
+                    'Um disparo manual não comprova funcionamento do agendamento.']
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('\n'.join(lines) + '\n')
+          PY
       - name: Persist sanitized state
         if: always() && steps.state.outcome == 'success'
         shell: bash
