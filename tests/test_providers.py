@@ -71,6 +71,7 @@ def _flight(origin, destination, departure, arrival, number):
 
 
 def test_serpapi_requires_complete_coherent_round_trip(config):
+    config.journey.enabled = False
     provider = SerpApiProvider(api_key="test-key")
     outbound = {
         "search_metadata": {"google_flights_url": "https://www.google.com/travel/flights?test=1"},
@@ -110,6 +111,7 @@ def test_serpapi_requires_complete_coherent_round_trip(config):
 
 
 def test_serpapi_search_requests_respect_route_filters(config, monkeypatch):
+    config.journey.enabled = False
     provider = SerpApiProvider(api_key="test-key")
     calls = []
 
@@ -129,7 +131,7 @@ def test_serpapi_search_requests_respect_route_filters(config, monkeypatch):
     )
     asyncio.run(provider.search_return("opaque-token"))
     assert calls[0]["stops"] == 3
-    assert calls[0]["layover_duration"] == "120,360"
+    assert calls[0]["layover_duration"] == "180,360"
     assert calls[0]["max_duration"] == 2160
     assert calls[0]["no_cache"] == "true"
     assert calls[1]["departure_token"] == "opaque-token"
@@ -137,6 +139,7 @@ def test_serpapi_search_requests_respect_route_filters(config, monkeypatch):
 
 
 def test_serpapi_rejects_wrong_return_airport(config):
+    config.journey.enabled = False
     provider = SerpApiProvider(api_key="test-key")
     outbound = {
         "best_flights": [
@@ -170,6 +173,7 @@ def test_serpapi_rejects_wrong_return_airport(config):
 
 
 def test_serpapi_account_must_be_free(config, monkeypatch):
+    config.journey.enabled = False
     provider = SerpApiProvider(api_key="test-key")
 
     async def paid(self, url, *, params=None, headers=None):
@@ -183,6 +187,7 @@ def test_serpapi_account_must_be_free(config, monkeypatch):
 
 
 def test_serpapi_calendar_price_without_detailed_fare_is_indicative(config):
+    config.journey.enabled = False
     provider = SerpApiProvider(api_key="test-key")
     outbound = {
         "best_flights": [
@@ -217,3 +222,30 @@ def test_serpapi_calendar_price_without_detailed_fare_is_indicative(config):
     assert fare.confidence == "cached_indicative"
     assert fare.total_price == Decimal(7900)
     assert any("calendário em cache" in note for note in fare.notes)
+
+
+def test_one_way_adapter_and_calendar_use_directional_prices(config, monkeypatch):
+    provider = SerpApiProvider(api_key="test-key")
+    calls = []
+
+    async def response(self, url, *, params=None, headers=None):
+        calls.append(params)
+        if params["engine"] == "google_flights_calendar":
+            return {"prices": [{"outbound_date": "2027-10-10", "price": 3500}]}
+        return {"best_flights": [{
+            "price": 3550, "total_duration": 600,
+            "flights": [_flight("FCO", "SZX", "2027-10-10 10:00", "2027-10-11 08:00", "TA1")],
+        }]}
+
+    monkeypatch.setattr(SerpApiProvider, "get_json", response)
+    query = PlannedQuery("serpapi", "FCO", "SZX", "2027-10-01", "2027-10-31", ticket_kind="one_way")
+    prices = asyncio.run(provider.search_calendar(query, config))
+    fares = asyncio.run(provider.search_one_way(query, "2027-10-10", config))
+    assert prices[0]["price"] == 3500
+    assert fares[0].total_price == 3550
+    assert fares[0].ticket_kind == "one_way"
+    assert fares[0].segments_return == []
+    assert fares[0].mandatory_costs_included is None
+    assert fares[0].protection == "unknown"
+    assert all(call["type"] == 2 for call in calls)
+    assert all("return_date" not in call and "round_trip_days" not in call for call in calls)

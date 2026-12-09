@@ -28,6 +28,8 @@ def empty_state() -> dict[str, Any]:
         "deliveries": {},
         "last_alert_prices": {},
         "validation": {},
+        "opportunities": {},
+        "opportunity_alerts": {},
     }
 
 

@@ -40,3 +40,13 @@ Referências: [planos](https://serpapi.com/pricing), [Google Flights](https://se
 ## Resultado e pendências
 
 Feed RSS do Melhores Destinos é utilizável. As duas APIs de tarifas têm adaptadores implementados, mas **não foram aprovadas ao vivo**: o ambiente não continha credenciais. Elas permanecem bloqueadas no agendador até o `source-check` encontrar dados reais e gravar aprovação no estado JSON. Se as contas não retornarem preços ou as rotas não tiverem cobertura, a Fase 0 continua pendente e não há afirmação de que o sistema pode monitorar tarifas reais.
+
+## Evolução da viagem China 2027 (08/12/2026)
+
+A publicação oficial do [governo chinês](https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html) confirma National Day de 1 a 7 de outubro de 2027. O bloqueio usa datas locais de permanência, não a saída do Brasil.
+
+A documentação atual do [calendário SerpApi](https://serpapi.com/google-flights-calendar-api) permite `type=2` para só ida; esse modo agora é usado para compor open-jaw com bilhetes independentes. A [API de detalhes](https://serpapi.com/google-flights-api) documenta multidestinos nativo, mas esta implementação usa bilhetes independentes, sem prometer tarifa multidestinos única. O [plano gratuito](https://serpapi.com/pricing) continua publicado com 250 buscas/mês e 50/hora; o código verifica a conta em execução e mantém teto mensal local de 200.
+
+As restrições e durações de 14–30 dias descritas acima são históricas do MVP. Agora a viagem completa tem 14–21 dias configuráveis e os componentes podem ser mais curtos. Um resultado recente de busca não comprova proteção ou inclusão de todas as cobranças obrigatórias; esses campos permanecem desconhecidos nos adaptadores, impedindo recomendação completa até haver evidência. Consulte [China 2027](china-2027.md) para as regras atuais.
+
+Viagens Imperdíveis também não tinha integração neste repositório, e não foi confirmada uma interface pública apropriada nesta alteração. Passagens Imperdíveis continua sem coletor; a consulta de pesquisa ao domínio encontrou bloqueio por robôs. Não foram contornadas restrições nem usadas fontes pagas.

@@ -11,11 +11,19 @@ from zoneinfo import ZoneInfo
 from pydantic import ValidationError
 
 from .evaluation import assess_fare, history_summary
+from .itineraries import assemble_itineraries, availability_rank, should_alert
 from .models import FareObservation, PromotionPost, WatcherConfig
-from .notifications.formatter import format_daily_digest, format_fare_alert, format_promotion
+from .notifications.formatter import (
+    format_daily_digest,
+    format_fare_alert,
+    format_opportunity,
+    format_promotion,
+)
 from .notifications.telegram import DeliveryResult, TelegramNotifier
 from .planner import (
     PlannedQuery,
+    candidate_month_pairs,
+    component_duration_valid,
     is_due,
     mark_query_result,
     plan_details_query,
@@ -85,6 +93,9 @@ async def run(config: WatcherConfig, store: StateStore, mode: str = "due") -> di
                 await _run_serpapi(config, state, store, notifier, counts)
                 record_run(state, "serpapi", now)
                 store.save(state)
+
+        if config.journey.enabled and mode in FARE_MODES:
+            await _run_itineraries(config, state, store, notifier, counts)
 
         if mode in {"due", "all", "digest"} and _digest_is_due(config, state, now, force or mode == "digest"):
             await _run_digest(config, state, store, notifier, counts, now)
@@ -222,6 +233,13 @@ async def _run_serpapi(
             store.save(state)
             continue
         mark_query_result(state, query, "success" if prices else "empty")
+        if query.ticket_kind == "one_way":
+            used = await _record_directional_calendar(
+                provider, query, prices, config, state, store, counts,
+                provider_remaining - queries_reserved,
+            )
+            queries_reserved += used
+            continue
         valid_prices = []
         for item in prices:
             try:
@@ -231,7 +249,7 @@ async def _run_serpapi(
             except (InvalidOperation, KeyError, TypeError, ValueError):
                 continue
             trip_days = (returned - departure).days
-            if price > 0 and config.trip.duration_min_days <= trip_days <= config.trip.duration_max_days:
+            if price > 0 and component_duration_valid(config, query.origin, trip_days):
                 valid_prices.append((price, departure, returned))
         for price, departure, returned in sorted(valid_prices, key=lambda entry: entry[0]):
             indicative = _calendar_observation(query, price, departure, returned, config)
@@ -243,7 +261,7 @@ async def _run_serpapi(
             (
                 (price, departure, returned)
                 for price, departure, returned in sorted(valid_prices, key=lambda entry: entry[0])
-                if price <= config.alerts.interesting_price_brl_per_person * indicative_passengers(config)
+                if price <= (config.journey.maximum_brl if config.journey.enabled else config.alerts.interesting_price_brl_per_person) * indicative_passengers(config)
             ),
             None,
         )
@@ -317,6 +335,47 @@ async def _run_serpapi(
         store.save(state)
 
 
+async def _record_directional_calendar(provider, query, prices, config, state, store,
+                                       counts, remaining):
+    candidates = []
+    for item in prices:
+        try:
+            departure = date.fromisoformat(str(item["outbound_date"]))
+            price = Decimal(str(item["price"]))
+        except (KeyError, ValueError, TypeError, InvalidOperation):
+            continue
+        if (not price.is_finite() or not 0 < price <= config.journey.maximum_brl * indicative_passengers(config)
+                or not config.journey.departure_start <= departure <= config.journey.return_by):
+            continue
+        fare = _calendar_observation(query, price, departure, departure, config)
+        if fare:
+            fare.ticket_kind = "one_way"
+            await _record_fare(fare, config, state, counts)
+            candidates.append((price, departure))
+    if not candidates or remaining < 1:
+        return 0
+    _, departure = min(candidates)
+    detail = PlannedQuery("serpapi", query.origin, query.destination, query.departure_month,
+                          query.return_month, query_type="one_way_details",
+                          outbound_date=departure.isoformat(), ticket_kind="one_way")
+    allowed, _ = reserve_query(state, detail, config.schedule.serpapi_max_queries_per_month)
+    if not allowed:
+        return 0
+    store.save(state)
+    counts["queries"] += 1
+    try:
+        fares = await provider.search_one_way(query, departure.isoformat(), config)
+        mark_query_result(state, detail, "success" if fares else "empty")
+        for fare in fares:
+            await _record_fare(fare, config, state, counts)
+    except Exception as exc:  # noqa: BLE001 — isolate a directional source failure.
+        mark_query_result(state, detail, "error")
+        counts["errors"] += 1
+        LOGGER.warning("provider=serpapi one-way details failed: %s", exc)
+    store.save(state)
+    return 1
+
+
 async def _run_source_check(
     config: WatcherConfig,
     state: dict[str, Any],
@@ -340,6 +399,8 @@ async def _run_source_check(
         depart_month = f"{year:04d}-{month + 1:02d}"
         return_date = date(year, month + 1, 1) + timedelta(days=config.trip.durations_to_sample_days[0])
         months.append((depart_month, return_date.strftime("%Y-%m")))
+    if config.journey.enabled:
+        months = candidate_month_pairs(config, today)[:2]
     matrix = [(origin, destination, dep, ret) for origin in origins for destination in destinations for dep, ret in months]
 
     travel_config = config.sources.get("travelpayouts")
@@ -454,7 +515,7 @@ async def _run_source_check(
                             except (InvalidOperation, KeyError, TypeError, ValueError):
                                 continue
                             duration = (returned - departure).days
-                            if price > 0 and config.trip.duration_min_days <= duration <= config.trip.duration_max_days:
+                            if price > 0 and component_duration_valid(config, query.origin, duration):
                                 candidates.append((price, query, departure.isoformat(), returned.isoformat()))
                     except Exception as exc:  # noqa: BLE001 — isolate provider failures by route.
                         mark_query_result(state, query, "error")
@@ -602,13 +663,15 @@ async def _record_fare(
     notifier: TelegramNotifier | None = None,
     store: StateStore | None = None,
 ) -> None:
-    assessment = assess_fare(fare, config, state)
+    assessment = (assess_fare(fare, config, state) if not config.journey.enabled else {
+        "eligible_for_immediate_alert": False, "status": "component_pending_assembly",
+    })
     history = history_summary(fare, state)
     snapshot_key = f"{fare.observation_id}@{fare.observed_at.date().isoformat()}"
     record = fare.model_dump(mode="json")
     state["fares"][snapshot_key] = {**record, "assessment": assessment, "history": history}
     counts["fares"] += 1
-    if notifier and store and assessment["eligible_for_immediate_alert"]:
+    if not config.journey.enabled and notifier and store and assessment["eligible_for_immediate_alert"]:
         alert_key = f"fare:{fare.observation_id}:{fare.total_price}"
         if await _deliver(store, state, notifier, alert_key, format_fare_alert(fare, assessment)):
             counts["alerts"] += 1
@@ -619,6 +682,40 @@ async def _record_fare(
             store.save(state)
 
 
+async def _run_itineraries(config, state, store, notifier, counts):
+    fares = []
+    for row in state["fares"].values():
+        try:
+            fares.append(FareObservation.model_validate({
+                key: value for key, value in row.items() if key in FareObservation.model_fields
+            }))
+        except ValidationError:
+            continue
+    opportunities = assemble_itineraries(fares, config)
+    # Replace the current comparison rather than retaining expired recommendations.
+    state["opportunities"] = {item.key: item.model_dump(mode="json") for item in opportunities}
+    sent = 0
+    for item in opportunities:
+        if sent >= config.journey.max_alerts_per_cycle:
+            break
+        previous = state["opportunity_alerts"].get(item.key)
+        if not should_alert(item, previous, config):
+            continue
+        # Distinguish material revisions, retaining per-recipient delivery safeguards.
+        import hashlib
+        revision = hashlib.sha256(str((item.total_brl, item.score, item.recommended, availability_rank(item))).encode()).hexdigest()[:16]
+        if await _deliver(store, state, notifier, f"opportunity:{item.key}:{revision}",
+                          format_opportunity(item)):
+            counts["alerts"] += 1
+            sent += 1
+            state["opportunity_alerts"][item.key] = {
+                "total_brl": str(item.total_brl), "score": str(item.score),
+                "recommended": item.recommended, "availability_rank": availability_rank(item),
+                "sent_at": datetime.now(UTC).isoformat(),
+            }
+    store.save(state)
+
+
 async def _deliver(
     store: StateStore,
     state: dict[str, Any],
@@ -626,6 +723,25 @@ async def _deliver(
     alert_id: str,
     message: str,
 ) -> bool:
+    if len(message.encode("utf-16-le")) // 2 > 4000:
+        parts = []
+        current = ""
+        units = 0
+        for character in message:
+            size = len(character.encode("utf-16-le")) // 2
+            if units + size > 3800:
+                parts.append(current)
+                current, units = "", 0
+            current += character
+            units += size
+        if current:
+            parts.append(current)
+        delivered = True
+        for index, part in enumerate(parts, 1):
+            success = await _deliver(store, state, notifier, f"{alert_id}:part:{index}",
+                                     f"({index}/{len(parts)})\n{part}")
+            delivered = delivered and success
+        return delivered
     if not notifier.enabled:
         LOGGER.info("telegram disabled alert_id=%s", alert_id)
         return False

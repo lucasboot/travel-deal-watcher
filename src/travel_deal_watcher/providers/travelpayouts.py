@@ -7,7 +7,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from ..models import FareObservation, WatcherConfig
-from ..planner import PlannedQuery
+from ..planner import PlannedQuery, component_duration_valid
 from .base import HttpProvider, ProviderConfigurationError, datetime_from_api, iso_date
 
 LOGGER = logging.getLogger(__name__)
@@ -65,7 +65,7 @@ class TravelpayoutsProvider(HttpProvider):
                 continue
             # Keep only combinations consistent with the configured trip length.
             duration = (returned - departure).days
-            if not config.trip.duration_min_days <= duration <= config.trip.duration_max_days:
+            if not component_duration_valid(config, query.origin, duration):
                 continue
             found_at = datetime_from_api(row.get("found_at"))
             transfer_count = _int_or_none(row.get("transfers"))

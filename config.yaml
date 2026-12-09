@@ -2,63 +2,70 @@ app:
   currency: BRL
   locale_country: br
   locale_language: pt
-
 origins:
-  - code: NAT
-    role: primary
-  - code: REC
-    role: alternative
-  - code: GRU
-    role: repositioning
-  - code: GIG
-    role: repositioning
-
+- code: NAT
+  role: primary
+- code: REC
+  role: primary
+  positioning_mode: bus
+- code: GRU
+  role: repositioning
+  positioning_mode: miles
+- code: GIG
+  role: repositioning
+  positioning_mode: miles
 destinations:
-  - name: China
-    kind: country
-    code: CN
-    airports: [PEK, PKX, PVG, CAN, TFU]
-
+- name: China
+  kind: country
+  code: CN
+  airports:
+  - SZX
+  - HKG
+  - CAN
+  - CKG
+  - TFU
+  - CTU
+  - PEK
+  - PKX
+  - PVG
+  - SHA
+  match_keywords:
+  - Shenzhen
+  - Chongqing
 trip:
   months_ahead_min: 3
   months_ahead_max: 10
   duration_min_days: 14
-  duration_max_days: 30
-  durations_to_sample_days: [14, 21, 30]
+  duration_max_days: 21
+  durations_to_sample_days:
+  - 14
+  - 17
+  - 21
   adults: 1
   children: 0
   infants: 0
   cabin_class: economy
-
 connections:
-  minimum_layover_hours: 2
+  minimum_layover_hours: 3
   maximum_layover_hours: 6
   maximum_stops_per_direction: 2
   maximum_direction_duration_hours: 36
   allow_airport_changes: false
-  separate_tickets_enabled: false
-
+  separate_tickets_enabled: true
 intermediate_airports:
-  - MAD
-  - LIS
-  - IST
-  - DXB
-  - DOH
-  - BKK
-  - KUL
-  - SIN
-  - FRA
-  - CDG
-  - ADD
-  - HAN
-  - SGN
-
+- FCO
+- CDG
+- ORY
+- MAD
+- LIS
+- MXP
+- HAN
+- SGN
 alerts:
   interesting_price_brl_per_person: 8000
   reference_price_brl_per_person: 10000
   re_alert_drop_percent: 5
   re_alert_drop_brl_per_person: 300
-
 schedule:
   promotions_interval_minutes: 30
   discovery_interval_hours: 2
@@ -67,7 +74,6 @@ schedule:
   travelpayouts_max_queries_per_cycle: 8
   history_days: 400
   daily_digest_hour_fortaleza: 8
-
 sources:
   travelpayouts:
     enabled: true
@@ -77,9 +83,165 @@ sources:
     terms_accepted: false
   melhores_destinos_rss:
     enabled: true
-
 storage:
   state_path: data/state.json
-
 telegram:
   enabled: true
+journey:
+  enabled: true
+  departure_start: '2027-10-01'
+  departure_end: '2027-10-31'
+  return_by: '2027-11-10'
+  preferred_arrival_from: '2027-10-10'
+  home_airport: NAT
+  stopover_min_nights: 2
+  stopover_max_nights: 4
+  independent_min_hours: 24
+  positioning_buffer_hours: 24
+  preferred_segment_hours: 13
+  excellent_brl: 8000
+  good_brl: 9000
+  desired_brl: 10000
+  maximum_brl: 10500
+  outer_reference_brl: 4000
+  inner_reference_brl: 6000
+  destination_priority:
+    SZX: 100
+    HKG: 90
+    CAN: 90
+    CKG: 65
+    TFU: 65
+    CTU: 65
+    PEK: 30
+    PKX: 30
+    PVG: 30
+    SHA: 30
+  stopover_priority:
+    FCO: 100
+    CDG: 100
+    ORY: 100
+    MAD: 70
+    LIS: 70
+    MXP: 70
+    HAN: 60
+    SGN: 60
+  holidays:
+  - name: Golden Week 2027
+    start: '2027-10-01'
+    end: '2027-10-07'
+    airports:
+    - SZX
+    - CAN
+    - CKG
+    - TFU
+    - CTU
+    - PEK
+    - PKX
+    - PVG
+    - SHA
+  weights:
+    price: 40
+    destination: 20
+    origin: 5
+    stopover: 5
+    duration: 5
+    connections: 5
+    protection: 10
+    access: 5
+    quality: 5
+    arrival: 5
+  promotion_keywords: [Roma, Rome, Paris, Madri, Madrid, Lisboa, Lisbon, Milão, Milan, Hanói, Hanoi, Ho Chi Minh, Vietnã, Vietnam]
+  conditional_airports: [PEK, PKX, PVG, SHA]
+  asian_stopover_airports: [HAN, SGN]
+  candidate_limit: 150
+  max_combinations: 1000
+  fare_ttl_hours: 48
+  re_alert_score_gain: 5
+  notify_partial: true
+  max_alerts_per_cycle: 3
+  access:
+    HKG:
+      modes:
+      - rail
+      - bus
+      - ferry
+      border_crossing: true
+      notes: Travessia Hong Kong–China continental; verificar requisitos, horários
+        e custos. Estimativa pendente.
+    CAN:
+      modes:
+      - rail
+      - bus
+      notes: Conexão com Shenzhen; estimativa de custo e duração pendente.
+    CKG:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    TFU:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    CTU:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    PEK:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    PKX:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    PVG:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    SHA:
+      modes:
+      - rail
+      - flight
+      notes: Deslocamento adicional até Shenzhen; cotação e duração pendentes.
+    HKG-SZX:
+      modes:
+      - rail
+      - bus
+      - ferry
+      border_crossing: true
+      notes: 'Open-jaw: confirmar custo e duração antes de recomendar.'
+    SZX-HKG:
+      modes:
+      - rail
+      - bus
+      - ferry
+      border_crossing: true
+      notes: 'Open-jaw: confirmar custo e duração antes de recomendar.'
+  timezones:
+    NAT: America/Fortaleza
+    REC: America/Fortaleza
+    GRU: America/Sao_Paulo
+    GIG: America/Sao_Paulo
+    SZX: Asia/Shanghai
+    CAN: Asia/Shanghai
+    CKG: Asia/Shanghai
+    TFU: Asia/Shanghai
+    CTU: Asia/Shanghai
+    PEK: Asia/Shanghai
+    PKX: Asia/Shanghai
+    PVG: Asia/Shanghai
+    SHA: Asia/Shanghai
+    HKG: Asia/Hong_Kong
+    FCO: Europe/Rome
+    MXP: Europe/Rome
+    CDG: Europe/Paris
+    ORY: Europe/Paris
+    MAD: Europe/Madrid
+    LIS: Europe/Lisbon
+    HAN: Asia/Ho_Chi_Minh
+    SGN: Asia/Ho_Chi_Minh

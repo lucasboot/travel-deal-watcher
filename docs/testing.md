@@ -30,7 +30,7 @@ travel-deal-watcher --config config.yaml validate-config
 travel-deal-watcher --config config.yaml plan
 ```
 
-Resultados esperados: todos os testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
+Resultados esperados nesta versão: 56 testes passam, Ruff informa `All checks passed!`, a configuração retorna `Configuração válida.` e `plan` imprime as consultas planejadas em JSON. Os testes usam mocks. `plan` não executa nem reserva as consultas que mostra, e não comprova que as fontes têm preços para essas rotas.
 
 ## 3. Testar o feed real sem Telegram e sem APIs de tarifas
 
@@ -52,12 +52,48 @@ Crie `.env` apenas se ainda não existir, preservando suas credenciais:
 test -f .env || cp .env.example .env
 ```
 
+No Telegram, abra `@BotFather`, envie `/newbot` e siga os passos para criar seu bot. Guarde o token recebido em `.env`. Abra uma conversa com o bot criado e envie `/start`.
+
 Edite `.env` com seu token de bot e os IDs dos chats autorizados:
 
 ```dotenv
 TELEGRAM_BOT_TOKEN=seu_token
 TELEGRAM_CHAT_IDS=seu_chat_id
 ```
+
+Para descobrir o ID da conversa com seu bot, depois de preencher o token e enviar `/start`, execute este trecho. Ele consulta o Telegram e imprime somente os nomes/IDs encontrados, sem imprimir o token:
+
+```bash
+python - <<'PY'
+import os
+import httpx
+from travel_deal_watcher.config import load_dotenv
+
+load_dotenv()
+token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not token:
+    raise SystemExit("Preencha TELEGRAM_BOT_TOKEN em .env primeiro.")
+try:
+    response = httpx.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20)
+    payload = response.json()
+except (httpx.HTTPError, ValueError):
+    raise SystemExit("Não foi possível consultar o Telegram. Verifique conexão e token.") from None
+if not payload.get("ok"):
+    raise SystemExit("Telegram recusou a consulta. Confira o token do bot.")
+chats = {}
+for update in payload.get("result", []):
+    message = update.get("message") or update.get("channel_post") or {}
+    chat = message.get("chat", {})
+    if "id" in chat:
+        chats[chat["id"]] = chat.get("title") or chat.get("first_name") or chat.get("type")
+for chat_id, name in chats.items():
+    print(name, chat_id)
+if not chats:
+    print("Nenhuma conversa encontrada. Envie uma nova mensagem ao bot e execute novamente.")
+PY
+```
+
+Copie o ID da conversa desejada para `TELEGRAM_CHAT_IDS` em `.env`.
 
 Para vários destinatários, separe os IDs por vírgula. Inicie uma conversa com seu bot antes do teste; para grupos, adicione o bot ao grupo e verifique que ele pode enviar mensagens. Confira também `telegram.enabled: true` no YAML. Não publique `.env` nem inclua os valores em issues ou logs.
 
@@ -115,10 +151,11 @@ Depois da aprovação de uma fonte:
 ```bash
 travel-deal-watcher --config config.yaml run --mode discovery
 travel-deal-watcher --config config.yaml run --mode fares
+travel-deal-watcher --config config.yaml opportunities
 travel-deal-watcher --config config.yaml run --mode digest
 ```
 
-`discovery` consulta Travelpayouts; `fares` consulta SerpApi; ambos podem gastar cota. `digest` usa somente o estado salvo. Não receber alerta pode ser normal: orçamento, duração, escalas, deduplicação e disponibilidade dos dados precisam permitir a oferta. Não apague o estado de produção para contornar a cota ou a deduplicação.
+`discovery` consulta Travelpayouts; `fares` consulta SerpApi; ambos podem gastar cota. `digest` e `opportunities` usam somente o estado salvo. `opportunities` imprime combinações, pontuações e pendências em JSON; `[]` significa que ainda não há combinações utilizáveis no cache. Não receber alerta pode ser normal: orçamento, duração, escalas, deduplicação e disponibilidade dos dados precisam permitir a oferta. Não apague o estado de produção para contornar a cota ou a deduplicação.
 
 ## 6. Executar no GitHub Actions
 
@@ -136,6 +173,8 @@ Na aba **Actions**:
 4. Depois da validação, rode **Monitor** com modo `due`. Confira consultas, falhas e gravação do estado.
 5. Acompanhe as próximas execuções agendadas na aba Actions. O cron desperta a cada 30 minutos; a aplicação aplica os intervalos de cada tarefa.
 
+Cada comando local executa um ciclo e termina; ele não fica monitorando em segundo plano. Para monitoramento contínuo, use o agendamento do Actions.
+
 O estado local e o estado do Actions são independentes: validar localmente não libera automaticamente os provedores no GitHub. Evite manter os dois monitores ativos com a mesma chave de API; o controle local de consumo não é compartilhado entre eles.
 
 Se o repositório for público, a branch `watcher-state` também expõe rotas, datas e preços pesquisados. Tokens e IDs de chat não fazem parte desse estado. Se o push dessa branch for bloqueado por regras do repositório, ajuste as permissões de escrita do workflow e as regras aplicáveis antes de deixar o monitor agendado funcionar.
@@ -143,3 +182,17 @@ Se o repositório for público, a branch `watcher-state` também expõe rotas, d
 ## Como saber que terminou
 
 O MVP estará validado operacionalmente quando os testes e a CI passarem, pelo menos uma fonte retornar dados reais utilizáveis, o resumo chegar ao Telegram e duas execuções do Actions preservarem o mesmo estado sem duplicar mensagens. Até esse teste com suas contas, a implementação dos adaptadores não é confirmação de cobertura das rotas.
+
+## Estratégias da viagem China 2027
+
+Consulte o [diagnóstico e guia das estratégias](china-2027.md) para os novos parâmetros. Os testes offline incluem a composição e a entrega das oportunidades. `travel-deal-watcher --config config.yaml opportunities` recalcula a comparação dos dados salvos sem chamadas externas. Alertas parciais não equivalem a tarifas completas recomendadas. A validação operacional com contas reais continua pendente.
+
+## Problemas comuns na primeira execução
+
+- **`python3.12` não existe:** confira `python3 --version`; se já for 3.12 ou superior, use `python3 -m venv .venv`.
+- **Comando não encontrado:** execute `source .venv/bin/activate` e confirme a instalação com `python -m pip install -e '.[dev]'`.
+- **`queries: 0`:** verifique tokens, `terms_accepted`, fonte habilitada e `validation` no estado. No modo `due`, o intervalo pode ainda não ter vencido. Cache/cota também podem impedir consultas.
+- **Sem alertas completos:** as fontes podem não confirmar proteção da conexão ou cobranças obrigatórias. Veja `issues` e `warnings` em `opportunities`; preço recente não remove essas pendências.
+- **Telegram não recebe:** confirme `/start`, chat ID, token, permissões do grupo e o status de `deliveries`.
+- **Workflow falha no push do estado:** verifique permissões de escrita do GitHub Actions e regras da branch `watcher-state`.
+- **Workflow verde sem ofertas:** isso confirma execução, não cobertura de tarifas. Consulte os contadores e a validação da fonte.

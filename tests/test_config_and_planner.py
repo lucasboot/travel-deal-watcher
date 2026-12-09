@@ -17,12 +17,13 @@ from travel_deal_watcher.state import empty_state
 
 
 def test_initial_routes_exclude_repositioning_airports(config):
-    assert airport_pairs(config)[:2] == [("NAT", "PEK"), ("NAT", "PKX")]
+    assert airport_pairs(config)[:2] == [("NAT", "SZX"), ("NAT", "HKG")]
     assert all(origin not in {"GRU", "GIG"} for origin, _ in airport_pairs(config))
 
 
 def test_month_planning_rolls_over_new_year(config):
     assert month_string(3, date(2026, 11, 16)) == "2027-02"
+    config.journey.enabled = False
     months = candidate_month_pairs(config, date(2026, 11, 16))
     assert ("2027-02", "2027-02") in months
 

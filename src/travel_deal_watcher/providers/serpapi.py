@@ -49,12 +49,12 @@ class SerpApiProvider(HttpProvider):
             SEARCH_URL,
             params={
                 "engine": "google_flights_calendar",
-                "type": 1,
+                "type": 2 if query.ticket_kind == "one_way" else 1,
                 "departure_id": query.origin,
                 "arrival_id": query.destination,
                 "date_range_start": query.departure_month,
                 "date_range_end": query.return_month,
-                "round_trip_days": query.trip_days,
+                **({"round_trip_days": query.trip_days} if query.ticket_kind != "one_way" else {}),
                 "currency": config.app.currency,
                 "gl": config.app.locale_country,
                 "hl": config.app.locale_language,
@@ -105,7 +105,45 @@ class SerpApiProvider(HttpProvider):
             "no_cache": "true",
             "api_key": self.api_key,
         }
+        if config.journey.enabled:
+            # Duration and connection counts are ranking preferences in this mode.
+            for key in ("stops", "layover_duration", "max_duration"):
+                common.pop(key, None)
         return await self.get_json(SEARCH_URL, params=common)
+
+    async def search_one_way(self, query: PlannedQuery, departure: str,
+                             config: WatcherConfig) -> list[FareObservation]:
+        payload = await self.get_json(SEARCH_URL, params={
+            "engine": "google_flights", "type": 2, "departure_id": query.origin,
+            "arrival_id": query.destination, "outbound_date": departure,
+            "currency": config.app.currency, "gl": config.app.locale_country,
+            "hl": config.app.locale_language, "travel_class": CABIN_CLASS[config.trip.cabin_class],
+            "adults": config.trip.adults, "children": config.trip.children,
+            "infants_in_seat": config.trip.infants, "no_cache": "true", "api_key": self.api_key,
+        })
+        results = []
+        for option in _options(payload)[:3]:
+            segments = _segments(option.get("flights"))
+            price = _decimal_or_none(option.get("price"))
+            if not segments or price is None:
+                continue
+            if segments[0].origin != query.origin or segments[-1].destination != query.destination:
+                continue
+            if iso_date(segments[0].departure_at) != iso_date(departure):
+                continue
+            results.append(FareObservation(
+                observation_id=f"serp-one:{query.origin}:{query.destination}:{departure}:{len(results)}",
+                source="serpapi_google_flights", confidence="recent_query", observed_at=datetime.now(UTC),
+                origin=query.origin, destination=query.destination,
+                departure_date=iso_date(departure), return_date=iso_date(departure),
+                total_price=price, currency=config.app.currency,
+                passengers=config.trip.adults + config.trip.children + config.trip.infants,
+                cabin_class=config.trip.cabin_class, ticket_kind="one_way",
+                segments_outbound=segments, layovers_outbound=_layovers(option.get("layovers")),
+                duration_outbound_minutes=_int_or_none(option.get("total_duration")),
+                baggage_notes=_baggage_notes(option), link=_safe_google_link(payload),
+            ))
+        return results
 
     async def search_return(self, departure_token: str) -> dict[str, Any]:
         return await self.get_json(
@@ -152,11 +190,13 @@ class SerpApiProvider(HttpProvider):
         # Departure timestamps are local to each airport and may use different time zones.
         outbound_layovers = _layovers(outbound.get("layovers", []))
         return_layovers = _layovers(return_option.get("layovers", []))
-        if not _valid_connections(outbound, outbound_segments, outbound_layovers, config):
+        if not config.journey.enabled and not _valid_connections(outbound, outbound_segments, outbound_layovers, config):
             return None
-        if not _valid_connections(return_option, return_segments, return_layovers, config):
+        if not config.journey.enabled and not _valid_connections(return_option, return_segments, return_layovers, config):
             return None
-        round_trip_price = _decimal_or_none(outbound.get("price"))
+        round_trip_price = _decimal_or_none(return_option.get("price"))
+        if not config.journey.enabled:
+            round_trip_price = round_trip_price or _decimal_or_none(outbound.get("price"))
         verified_price = round_trip_price or calendar_price
         confidence = "recent_query" if round_trip_price else "cached_indicative"
         notes = ["Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."]

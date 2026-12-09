@@ -28,6 +28,8 @@ def build_parser() -> argparse.ArgumentParser:
     plan = subparsers.add_parser("plan", help="Print planned queries without using network or quota")
     plan.set_defaults(action="plan")
 
+    subparsers.add_parser("opportunities", help="Compare saved fares locally without network")
+
     execute = subparsers.add_parser("run", help="Run the due checks or a selected mode")
     execute.add_argument(
         "--mode",
@@ -49,13 +51,28 @@ def _plan_json(plan: dict[str, Any]) -> dict[str, Any]:
 
 async def _async_main(args: argparse.Namespace) -> int:
     config = load_config(args.config)
-    if args.action == "validate-config":
+    if getattr(args, "action", args.command) == "validate-config":
         print("Configuração válida.")
         return 0
 
     store = StateStore(config.storage.state_path)
-    if args.action == "plan":
+    if getattr(args, "action", args.command) == "plan":
         print(json.dumps(_plan_json(await make_plan(config, store)), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "opportunities":
+        from .itineraries import assemble_itineraries
+        from .models import FareObservation
+        fares = []
+        for row in store.load()["fares"].values():
+            try:
+                fares.append(FareObservation.model_validate({
+                    key: value for key, value in row.items() if key in FareObservation.model_fields
+                }))
+            except ValidationError:
+                continue
+        print(json.dumps([item.model_dump(mode="json") for item in assemble_itineraries(fares, config)],
+                         ensure_ascii=False, indent=2))
         return 0
 
     result = await run(config, store, args.mode)

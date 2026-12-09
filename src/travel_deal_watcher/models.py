@@ -14,6 +14,7 @@ class StrictModel(BaseModel):
 class Origin(StrictModel):
     code: str
     role: Literal["primary", "alternative", "repositioning"] = "alternative"
+    positioning_mode: Literal["bus", "miles", "external"] = "external"
 
     @field_validator("code")
     @classmethod
@@ -137,8 +138,98 @@ class AppConfig(StrictModel):
         return code
 
 
+class HolidayPeriod(StrictModel):
+    name: str
+    start: date
+    end: date
+    airports: list[str]
+
+    @model_validator(mode="after")
+    def ordered(self) -> HolidayPeriod:
+        if self.end < self.start:
+            raise ValueError("Holiday end precedes start")
+        return self
+
+
+class AccessEstimate(StrictModel):
+    modes: list[str] = Field(default_factory=list)
+    cost_brl: Decimal | None = Field(default=None, ge=0)
+    hours: Decimal | None = Field(default=None, ge=0)
+    border_crossing: bool = False
+    notes: str = "Estimativa por pessoa, não é tarifa confirmada"
+
+
+class JourneyConfig(StrictModel):
+    enabled: bool = False
+    departure_start: date = date(2027, 10, 1)
+    departure_end: date = date(2027, 10, 31)
+    return_by: date = date(2027, 11, 10)
+    preferred_arrival_from: date = date(2027, 10, 10)
+    home_airport: str = "NAT"
+    stopover_min_nights: int = Field(default=2, ge=1)
+    stopover_max_nights: int = Field(default=4, ge=1)
+    independent_min_hours: Decimal = Field(default=24, ge=24)
+    positioning_buffer_hours: Decimal = Field(default=24, ge=0)
+    preferred_segment_hours: Decimal = Field(default=13, gt=0)
+    excellent_brl: Decimal = Field(default=8000, gt=0)
+    good_brl: Decimal = Field(default=9000, gt=0)
+    desired_brl: Decimal = Field(default=10000, gt=0)
+    maximum_brl: Decimal = Field(default=10500, gt=0)
+    outer_reference_brl: Decimal = Field(default=4000, gt=0)
+    inner_reference_brl: Decimal = Field(default=6000, gt=0)
+    destination_priority: dict[str, int] = Field(default_factory=dict)
+    stopover_priority: dict[str, int] = Field(default_factory=dict)
+    promotion_keywords: list[str] = Field(default_factory=list)
+    conditional_airports: list[str] = Field(default_factory=list)
+    asian_stopover_airports: list[str] = Field(default_factory=list)
+    timezones: dict[str, str] = Field(default_factory=dict)
+    holidays: list[HolidayPeriod] = Field(default_factory=list)
+    access: dict[str, AccessEstimate] = Field(default_factory=dict)
+    weights: dict[str, Decimal] = Field(default_factory=lambda: {
+        "price": Decimal(40), "destination": Decimal(20), "origin": Decimal(5),
+        "stopover": Decimal(5), "duration": Decimal(5), "connections": Decimal(5),
+        "protection": Decimal(10), "access": Decimal(5), "quality": Decimal(5), "arrival": Decimal(5),
+    })
+    candidate_limit: int = Field(default=150, ge=1, le=1000)
+    max_combinations: int = Field(default=1000, ge=1, le=10000)
+    fare_ttl_hours: int = Field(default=48, ge=1, le=168)
+    re_alert_score_gain: Decimal = Field(default=5, gt=0)
+    notify_partial: bool = False
+    max_alerts_per_cycle: int = Field(default=3, ge=1, le=20)
+
+    @field_validator("destination_priority", "stopover_priority", "timezones")
+    @classmethod
+    def normalize_airport_maps(cls, value):
+        result = {code.strip().upper(): item for code, item in value.items()}
+        if any(len(code) != 3 or not code.isalpha() for code in result):
+            raise ValueError("Airport maps require three-letter IATA keys")
+        return result
+
+    @model_validator(mode="after")
+    def ordered(self) -> JourneyConfig:
+        from zoneinfo import ZoneInfo
+        if not self.departure_start <= self.departure_end < self.return_by:
+            raise ValueError("Invalid journey date window")
+        if self.stopover_min_nights > self.stopover_max_nights:
+            raise ValueError("Invalid stopover range")
+        if not self.excellent_brl <= self.good_brl <= self.desired_brl <= self.maximum_brl:
+            raise ValueError("Invalid budget tiers")
+        known_weights = {"price", "destination", "origin", "stopover", "duration", "connections",
+                         "protection", "access", "quality", "arrival"}
+        if set(self.weights) - known_weights:
+            raise ValueError("Unknown ranking weight")
+        if any(value < 0 for value in (*self.destination_priority.values(), *self.stopover_priority.values())):
+            raise ValueError("Airport priorities cannot be negative")
+        if any(value < 0 for value in self.weights.values()):
+            raise ValueError("Ranking weights cannot be negative")
+        for value in self.timezones.values():
+            ZoneInfo(value)
+        return self
+
+
 class WatcherConfig(StrictModel):
     app: AppConfig = Field(default_factory=AppConfig)
+    journey: JourneyConfig = Field(default_factory=JourneyConfig)
     origins: list[Origin]
     destinations: list[Destination]
     trip: TripConfig = Field(default_factory=TripConfig)
@@ -160,6 +251,8 @@ class WatcherConfig(StrictModel):
 
     @model_validator(mode="after")
     def validate_configuration(self) -> WatcherConfig:
+        if self.journey.enabled and self.app.currency != "BRL":
+            raise ValueError("Journey budgets require BRL")
         if not self.origins or not self.destinations:
             raise ValueError("At least one origin and one destination are required")
         return self
@@ -172,6 +265,7 @@ class FlightSegment(StrictModel):
     arrival_at: datetime | None = None
     airline: str | None = None
     flight_number: str | None = None
+    minimum_connection_minutes: int | None = Field(default=None, ge=0)
 
 
 class Layover(StrictModel):
@@ -204,6 +298,14 @@ class FareObservation(StrictModel):
     baggage_notes: list[str] = Field(default_factory=list)
     link: str | None = None
     notes: list[str] = Field(default_factory=list)
+    viable_stopover_airports: list[str] = Field(default_factory=list)
+    protection: Literal["protected", "independent", "unknown"] = "unknown"
+    mandatory_costs_included: bool | None = None
+    mandatory_extra_brl: Decimal = Field(default=Decimal(0), ge=0)
+    checked_baggage_brl: Decimal | None = Field(default=None, ge=0)
+    return_origin: str | None = None
+    return_destination: str | None = None
+    ticket_kind: Literal["round_trip", "one_way", "multi_city"] = "round_trip"
 
     @property
     def price_per_person(self) -> Decimal:

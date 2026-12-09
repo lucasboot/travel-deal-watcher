@@ -74,6 +74,9 @@ class MelhoresDestinosRSS(HttpProvider):
 
 def destination_aliases(config: WatcherConfig) -> list[str]:
     aliases: set[str] = set()
+    if config.journey.enabled:
+        aliases.update(a.lower() for a in config.intermediate_airports)
+        aliases.update(word.casefold() for word in config.journey.promotion_keywords)
     for destination in config.destinations:
         aliases.add(destination.name.lower())
         if destination.kind in {"city", "airport"}:

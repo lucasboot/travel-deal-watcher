@@ -1,6 +1,8 @@
 # Travel Deal Watcher
 
-Monitor de tarifas internacionais e publicações de promoções. Roda localmente ou pelo GitHub Actions, mantém histórico JSON e envia alertas pelo Telegram.
+Monitor de tarifas internacionais e publicações de promoções. A configuração atual procura viagens Brasil–China em outubro de 2027, incluindo combinações via Europa/Ásia, open-jaw e posicionamento doméstico. Roda localmente ou pelo GitHub Actions, mantém histórico JSON e envia alertas pelo Telegram.
+
+O [diagnóstico, plano incremental, regras e limites da implementação](docs/china-2027.md) descreve a cobertura de cada estratégia e os dados que as fontes ainda não conseguem confirmar.
 
 **Comece pelo [tutorial de testes e ativação](docs/testing.md):** instalação, testes sem credenciais, RSS, envio de teste pelo Telegram, validação das APIs e execução manual no GitHub Actions, com os resultados esperados em cada etapa.
 
@@ -32,7 +34,7 @@ python -m pip install -e '.[dev]'
 cp .env.example .env
 ```
 
-Edite `config.yaml` para definir destinos, aeroportos, durações, limite de preço e frequências. O exemplo inicia com NAT e REC, destino China e aeroportos PEK, PKX, PVG, CAN e TFU. GRU e GIG ficam cadastrados como candidatos de reposicionamento; o MVP não soma trechos separados para eles.
+Edite `config.yaml` para definir destinos, aeroportos, durações, limite de preço e frequências. O exemplo prioriza NAT/REC e SZX/HKG/CAN, inclui GRU/GIG com posicionamento externo e permite retornos até 10/11/2027. `journey.enabled: false` conserva o modo genérico com meses relativos. Os pesos, feriados, fusos, orçamentos, stopovers e políticas de alerta ficam em `journey`.
 
 Para uma viagem internacional com escala em qualquer país, configure destinos como país, cidade ou aeroporto e forneça seus códigos de chegada. `match_keywords` pode ser usado para associar publicações de RSS a nomes de destino que não apareçam como código IATA.
 
@@ -41,12 +43,13 @@ Para uma viagem internacional com escala em qualquer país, configure destinos c
 ```bash
 travel-deal-watcher --config config.yaml validate-config
 travel-deal-watcher --config config.yaml plan
+travel-deal-watcher --config config.yaml opportunities
 travel-deal-watcher --config config.yaml run --mode source-check
 travel-deal-watcher --config config.yaml run --mode due
 travel-deal-watcher --config config.yaml run --mode digest
 ```
 
-`plan` não acessa a rede nem reserva consultas. `source-check` faz a validação autenticada e limitada da Fase 0. Para SerpApi, a checagem consulta o plano/cota, limita a validação a oito calendários e uma ida e volta detalhada (dez buscas no máximo), e só aprova a fonte se conseguir validar um itinerário completo. Travelpayouts testa até oito combinações NAT/REC, PEK/PVG e meses +3/+6; precisa encontrar ao menos um preço em cache. Resultados ausentes deixam a fonte bloqueada para o agendador, sem contornar o bloqueio nem repetir buscas em sequência.
+`plan` não acessa a rede nem reserva consultas. `source-check` faz a validação autenticada e limitada da Fase 0. Para SerpApi, a checagem consulta o plano/cota, limita a validação a oito calendários e uma ida e volta detalhada (dez buscas no máximo), e só aprova a fonte se conseguir validar um itinerário completo. Travelpayouts testa até oito combinações representativas de origens/destinos e meses configurados; precisa encontrar ao menos um preço em cache. Resultados ausentes deixam a fonte bloqueada para o agendador, sem contornar o bloqueio nem repetir buscas em sequência.
 
 O modo `due` executa apenas tarefas vencidas. `all` executa as tarefas configuradas, mas continua respeitando cache e cota. Modos específicos são úteis para depuração. Sem Telegram configurado, as mensagens aparecem no terminal e não são marcadas como entregues.
 
@@ -87,11 +90,13 @@ O GitHub pode atrasar agendamentos e desativar cron de repositórios públicos s
 
 - Publicações do Melhores Destinos são encaminhadas como **publicadas, ainda não verificadas**. Itens antigos no primeiro carregamento apenas inicializam o estado.
 - Preços da Travelpayouts são indicativos e não verificam janelas de conexão.
-- A SerpApi procura datas em calendário, e detalha a ida e a volta antes de alertar uma tarifa.
-- O alerta de tarifa exige preço até R$ 8.000 por pessoa, ida e volta, dados completos, no máximo duas conexões por sentido, escalas de 2–6 horas e no máximo 36 horas de deslocamento por sentido.
-- Sem dados completos ou com custos de bagagem desconhecidos, a tarifa pode aparecer no resumo com as limitações sinalizadas.
-- Uma nova notificação de preço exige queda de ao menos 5% e R$ 300 em relação ao último alerta do mesmo itinerário.
-- Stopovers turísticos e bilhetes separados ainda não são compostos pelo MVP.
+- A SerpApi consulta calendários de ida e volta e só ida; detalhes adicionais usam a mesma franquia gratuita.
+- No modo da viagem, o motor combina os resultados locais, exige orçamento internacional de até R$ 10.500, datas/cronologia válidas, respeito aos feriados e conexões seguras. Não presume proteção nem taxas incluídas.
+- Alertas completos apresentam os bilhetes, custos, conexões, stopovers candidatos/confirmados, deslocamentos externos, fontes e motivos da classificação. Dados ausentes ficam explícitos; a ausência de evidência obrigatória impede recomendação completa.
+- `journey.notify_partial` permite alertas identificados como parciais. O exemplo limita a três oportunidades por ciclo; violações de segurança, datas ou feriados não viram alertas parciais.
+- Novos alertas da mesma viagem dependem de queda relevante de preço, melhoria logística/pontuação ou melhoria da evidência de disponibilidade. A identidade não muda a cada consulta ou fonte.
+- Custos regionais sem confirmação não são inventados; bagagem desconhecida não é gratuita. O comando `opportunities` compara o estado local sem rede.
+- No modo genérico, continuam os filtros de preço e conexões anteriores, com o mínimo configurado em `connections`.
 
 Uma interrupção de rede durante o envio ao Telegram pode deixar a entrega em estado incerto. O sistema registra o caso e não reenvia automaticamente essa mensagem, para evitar duplicatas.
 
