@@ -4,7 +4,7 @@
     "promotions": "2026-12-09T12:45:09.189420+00:00",
     "travelpayouts": "2026-12-09T12:45:09.189420+00:00",
     "serpapi": "2026-12-09T12:45:09.189420+00:00",
-    "daily_digest": "2026-12-09T12:45:09.189420+00:00"
+    "daily_digest": "2026-12-09T13:52:46.089451+00:00"
   },
   "cursors": {},
   "query_log": [],
@@ -23,7 +23,15 @@
       "currency": "BRL"
     }
   },
-  "deliveries": {},
+  "deliveries": {
+    "digest:2026-12-09:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-09T13:52:48.564000+00:00",
+      "detail": null
+    }
+  },
   "last_alert_prices": {},
-  "validation": {}
+  "validation": {},
+  "opportunities": {},
+  "opportunity_alerts": {}
 }
