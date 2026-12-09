@@ -73,7 +73,7 @@ Os dois valores `*_TERMS_ACCEPTED` começam falsos. Revise os termos atuais de c
 
 ## GitHub Actions e estado
 
-O workflow `Monitor` roda a cada 30 minutos; a aplicação limita as promoções a esse intervalo, a descoberta indicativa a 2 horas, a SerpApi a quatro ciclos por dia e o resumo a 8h em Fortaleza. O gatilho manual permite escolher o modo de execução. O agendamento usa runners padrão e não configura serviços pagos.
+O workflow `Monitor` está agendado a cada 3 horas (02:13, 05:13, 08:13, 11:13, 14:13, 17:13, 20:13 e 23:13 em Fortaleza). A aplicação consulta promoções a cada 3 horas, a descoberta indicativa Travelpayouts a cada 6 horas e a SerpApi em até dois ciclos por dia (intervalo mínimo de 12 horas). O resumo diário fica elegível às 8h e normalmente é enviado na rodada das 08:13, sujeito aos atrasos do GitHub. O limite mensal local da SerpApi permanece em 200 consultas; ciclos podem ser pulados por cache, cota ou validação da fonte. O gatilho manual permite escolher o modo de execução. O agendamento usa runners padrão e não configura serviços pagos.
 
 Ao tornar o repositório público, o estado fica numa branch `watcher-state`, separada da branch de código. Essa branch contém observações normalizadas, preços, consultas e entregas, sem tokens nem IDs de chat. Ela pode revelar rotas e datas pesquisadas; mantenha o repositório privado se esses dados forem sensíveis. O histórico é podado após o prazo configurado.
 

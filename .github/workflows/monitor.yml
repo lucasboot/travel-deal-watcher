@@ -5,7 +5,8 @@ on:
   schedule:
     # Changing cron also renews the actor associated with the scheduled trigger.
     # GitHub may delay schedule events; the Actions history is the delivery evidence.
-    - cron: "13,43 * * * *"
+    # UTC: every 3 hours; Fortaleza: 02:13, 05:13, 08:13, ..., 23:13.
+    - cron: "13 2,5,8,11,14,17,20,23 * * *"
   workflow_dispatch:
     inputs:
       mode:

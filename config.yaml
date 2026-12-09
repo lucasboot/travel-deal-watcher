@@ -76,9 +76,9 @@ alerts:
   re_alert_drop_percent: 5
   re_alert_drop_brl_per_person: 300
 schedule:
-  promotions_interval_minutes: 30
-  discovery_interval_hours: 2
-  serpapi_cycles_per_day: 4
+  promotions_interval_minutes: 180
+  discovery_interval_hours: 6
+  serpapi_cycles_per_day: 2
   serpapi_max_queries_per_month: 200
   travelpayouts_max_queries_per_cycle: 8
   history_days: 400
