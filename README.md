@@ -34,7 +34,7 @@ python -m pip install -e '.[dev]'
 cp .env.example .env
 ```
 
-Edite `config.yaml` para definir destinos, aeroportos, durações, limite de preço e frequências. O exemplo prioriza NAT/REC e SZX/HKG/CAN, inclui GRU/GIG com posicionamento externo e permite retornos até 10/11/2027. `journey.enabled: false` conserva o modo genérico com meses relativos. Os pesos, feriados, fusos, orçamentos, stopovers e políticas de alerta ficam em `journey`.
+Edite `config.yaml` para definir destinos, aeroportos, durações, limite de preço e frequências. O exemplo prioriza NAT/REC e SZX/HKG/CAN, inclui GRU/GIG/SSA/FOR com posicionamento externo e permite retornos até 10/11/2027. Roma e Paris seguem como stopovers prioritários; Istambul, Doha e Dubai também participam como alternativas. `journey.enabled: false` conserva o modo genérico com meses relativos. Os pesos, feriados, fusos, orçamentos, stopovers e políticas de alerta ficam em `journey`.
 
 Para uma viagem internacional com escala em qualquer país, configure destinos como país, cidade ou aeroporto e forneça seus códigos de chegada. `match_keywords` pode ser usado para associar publicações de RSS a nomes de destino que não apareçam como código IATA.
 

@@ -14,6 +14,12 @@ origins:
 - code: GIG
   role: repositioning
   positioning_mode: miles
+- code: SSA
+  role: repositioning
+  positioning_mode: external
+- code: FOR
+  role: repositioning
+  positioning_mode: external
 destinations:
 - name: China
   kind: country
@@ -61,6 +67,9 @@ intermediate_airports:
 - MXP
 - HAN
 - SGN
+- IST
+- DOH
+- DXB
 alerts:
   interesting_price_brl_per_person: 8000
   reference_price_brl_per_person: 10000
@@ -125,6 +134,9 @@ journey:
     MXP: 70
     HAN: 60
     SGN: 60
+    IST: 50
+    DOH: 50
+    DXB: 50
   holidays:
   - name: Golden Week 2027
     start: '2027-10-01'
@@ -150,9 +162,9 @@ journey:
     access: 5
     quality: 5
     arrival: 5
-  promotion_keywords: [Roma, Rome, Paris, Madri, Madrid, Lisboa, Lisbon, Milão, Milan, Hanói, Hanoi, Ho Chi Minh, Vietnã, Vietnam]
+  promotion_keywords: [Roma, Rome, Paris, Madri, Madrid, Lisboa, Lisbon, Milão, Milan, Hanói, Hanoi, Ho Chi Minh, Vietnã, Vietnam, Istambul, Istanbul, Doha, Dubai]
   conditional_airports: [PEK, PKX, PVG, SHA]
-  asian_stopover_airports: [HAN, SGN]
+  asian_stopover_airports: [HAN, SGN, DOH, DXB]
   candidate_limit: 150
   max_combinations: 1000
   fare_ttl_hours: 48
@@ -227,6 +239,8 @@ journey:
     REC: America/Fortaleza
     GRU: America/Sao_Paulo
     GIG: America/Sao_Paulo
+    SSA: America/Bahia
+    FOR: America/Fortaleza
     SZX: Asia/Shanghai
     CAN: Asia/Shanghai
     CKG: Asia/Shanghai
@@ -245,3 +259,6 @@ journey:
     LIS: Europe/Lisbon
     HAN: Asia/Ho_Chi_Minh
     SGN: Asia/Ho_Chi_Minh
+    IST: Europe/Istanbul
+    DOH: Asia/Qatar
+    DXB: Asia/Dubai
