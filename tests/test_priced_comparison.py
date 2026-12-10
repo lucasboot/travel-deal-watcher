@@ -146,3 +146,49 @@ def test_small_allowance_still_rotates_all_origins(config):
     state["fares"]["inner"] = fare.model_dump(mode="json")
     origins = [comparison_queries(config, state, calendar_limit=1)[0].origin for _ in range(6)]
     assert origins == ["NAT", "REC", "GRU", "GIG", "SSA", "FOR"]
+
+
+def test_rejected_priced_options_are_reported_as_research_not_recommendations(config):
+    from travel_deal_watcher.complements import priced_comparisons
+
+    fare = inner(detailed=True)
+    # Protected fare has a date-compatible but too-short independent connection.
+    config.journey.independent_min_hours = Decimal(48)
+    outer = ticket(
+        "REC", "FCO", "2027-10-11", "2027-10-31", 4000, detailed=True, arrival="2027-10-12T23:00"
+    )
+    expensive = ticket("NAT", "FCO", "2027-10-11", "2027-10-31", 12000)
+    comparisons = priced_comparisons(fare, [fare, outer, expensive], config)
+    assert len(comparisons) == 2
+    message = format_daily_digest([fare], [], config=config, all_fares=[fare, outer, expensive])
+    assert "Comparação de preços — itinerários ainda não recomendados" in message
+    assert "total parcial R$ 10.000,00" in message
+    assert "conexões fora dos mínimos configurados; não recomendado" in message
+    assert "acima do orçamento" in message
+    assert "completo recomendado" not in message
+
+
+def test_detailed_rejection_is_not_overridden_by_indicative_copy(config, tmp_path, monkeypatch):
+    from travel_deal_watcher.notifications.telegram import TelegramNotifier
+
+    config.journey.independent_min_hours = Decimal(48)
+    fare = inner(detailed=True)
+    outer = ticket(
+        "REC", "FCO", "2027-10-11", "2027-10-31", 4000, detailed=True, arrival="2027-10-12T23:00"
+    )
+    indicative = outer.model_copy(
+        update={"confidence": "cached_indicative", "segments_outbound": [], "segments_return": []}
+    )
+    state = empty_state()
+    for key, item in [("inner", fare), ("outer", outer), ("old", indicative)]:
+        state["fares"][key] = item.model_dump(mode="json")
+    notifier = TelegramNotifier(bot_token="test", chat_ids=["test"])
+
+    async def unexpected(*args):
+        raise AssertionError("Rejected detailed route must not alert via a cached copy")
+
+    monkeypatch.setattr(notifier, "send_to", unexpected)
+    store = StateStore(tmp_path / "state.json")
+    counts = {"alerts": 0}
+    asyncio.run(pipeline._run_itineraries(config, state, store, notifier, counts))
+    assert counts["alerts"] == 0

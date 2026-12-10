@@ -114,3 +114,10 @@ verificado no provedor. Fontes pagas continuam bloqueadas. Execuções manuais
 `fares`/`all` podem usar a reserva, com o mesmo teto de 6 por ciclo e sem ultrapassar
 o saldo do provedor nem o teto mensal. `source-check` mantém seus próprios limites
 existentes e também conta no teto mensal. `digest` não consulta voos.
+
+Quando existem preços consultados mas nenhuma combinação passa nas regras, o
+resumo pode exibir uma única comparação de pesquisa, com preço de cada origem,
+total parcial e motivo de rejeição. Essa seção é identificada explicitamente
+como **itinerários ainda não recomendados**; não libera conexões fora dos mínimos
+nem transforma valores acima do teto em oportunidades. Uma observação indicativa
+antiga não pode substituir detalhes mais novos que reprovaram a mesma rota/datas.

@@ -5,7 +5,13 @@ from decimal import Decimal
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
-from ..complements import INCOMPLETE, complement_suggestions, fresh_fares, is_inner
+from ..complements import (
+    INCOMPLETE,
+    complement_suggestions,
+    fresh_fares,
+    is_inner,
+    priced_comparisons,
+)
 from ..itineraries import evaluate_itinerary
 from ..models import FareObservation, PromotionPost, WatcherConfig
 from .flight_links import google_flights_url
@@ -384,6 +390,50 @@ def _complement_line(item, home_airport: str) -> str:
     return "\n".join(lines)
 
 
+def _price_research(inner: FareObservation, comparisons) -> str:
+    lines = [
+        "📋 Comparação de preços — itinerários ainda não recomendados",
+        (
+            f"{_airport(inner.origin)} ↔ {_airport(inner.destination)} · "
+            f"{_period(inner.departure_date, inner.return_date)} · "
+            f"{_money(inner.price_per_person + inner.mandatory_extra_brl)} por pessoa"
+        ),
+        *_links(inner),
+        "",
+    ]
+    for item in comparisons:
+        hard = set(item.assessment.issues) - INCOMPLETE
+        if "budget_exceeded" in hard:
+            status = "acima do orçamento"
+        elif "unsafe_connection" in hard:
+            status = "conexões fora dos mínimos configurados; não recomendado"
+        elif hard:
+            status = "incompatibilidade logística; não recomendado"
+        else:
+            status = "validação ainda incompleta"
+        lines.extend(
+            [
+                (
+                    f"🇧🇷 {_airport(item.origin)} ↔ {_airport(item.destination)} · "
+                    f"{item.departure:%d/%m} a {item.returned:%d/%m} · "
+                    f"{_money(item.fare.price_per_person + item.fare.mandatory_extra_brl)} · "
+                    f"total parcial {_money(item.assessment.total_brl)} · {status}"
+                ),
+                *(
+                    f"🔗 {line}"
+                    for line in _links(item.fare)
+                    if line.startswith(("https://", "http://"))
+                ),
+                "",
+            ]
+        )
+    lines.append(
+        "Valores encontrados para comparação, sem recomendação de compra. "
+        "Tarifas indicativas e taxas não confirmadas podem alterar o total."
+    )
+    return "\n".join(lines)
+
+
 def format_daily_digest(
     fares: list[FareObservation],
     promotions: list[PromotionPost],
@@ -410,8 +460,10 @@ def format_daily_digest(
                     continue
                 complement = priced[0]
                 assessment = complement.assessment
-            elif (fare.origin in {origin.code for origin in config.origins}
-                    and fare.destination in config.journey.destination_priority):
+            elif (
+                fare.origin in {origin.code for origin in config.origins}
+                and fare.destination in config.journey.destination_priority
+            ):
                 assessment = evaluate_itinerary([fare], config)
                 if set(assessment.issues) - INCOMPLETE:
                     continue
@@ -421,18 +473,34 @@ def format_daily_digest(
         block = _fare_block(fare)
         if complement is not None:
             head, details = block.split("\n\nDetalhes", 1)
-            block = head + "\n\n" + _complement_line(
-                complement, config.journey.home_airport) + "\n\nDetalhes" + details
-        rank = ((not assessment.recommended, -assessment.score, assessment.total_brl)
-                if assessment is not None else (True, 0, fare.price_per_person))
+            block = (
+                head
+                + "\n\n"
+                + _complement_line(complement, config.journey.home_airport)
+                + "\n\nDetalhes"
+                + details
+            )
+        rank = (
+            (not assessment.recommended, -assessment.score, assessment.total_brl)
+            if assessment is not None
+            else (True, 0, fare.price_per_person)
+        )
         candidates.append((rank, block))
     offers = [block for _, block in sorted(candidates, key=lambda item: item[0])[:10]]
     if offers:
         blocks.append("Preços observados/indicativos — confirme disponibilidade no vendedor.")
         blocks.extend(offers)
+    if pending and not offers and config is not None:
+        for fare in sorted(fares, key=lambda item: item.price_per_person):
+            comparisons = priced_comparisons(fare, pool, config)
+            if comparisons:
+                blocks.append(_price_research(fare, comparisons))
+                break
     if pending:
-        blocks.append(f"Em análise: {pending} componentes para a China ainda sem tarifa "
-                      "complementar compatível no orçamento. Não são ofertas completas.")
+        blocks.append(
+            f"Em análise: {pending} componentes para a China ainda sem combinação "
+            "de ida e volta compatível com orçamento e conexões. Não são ofertas completas."
+        )
     if promotions:
         blocks.append("Publicações recentes ainda não verificadas:")
         blocks.extend(format_promotion(post) for post in promotions[:10])

@@ -747,14 +747,8 @@ async def _record_fare(
 
 
 async def _run_itineraries(config, state, store, notifier, counts):
-    fares = []
-    for row in state["fares"].values():
-        try:
-            fares.append(FareObservation.model_validate({
-                key: value for key, value in row.items() if key in FareObservation.model_fields
-            }))
-        except ValidationError:
-            continue
+    # Do not resurrect an indicative observation when newer detailed evidence rejects it.
+    fares = fresh_fares(state["fares"].values(), config)
     opportunities = assemble_itineraries(fares, config)
     # Replace the current comparison rather than retaining expired recommendations.
     state["opportunities"] = {item.key: item.model_dump(mode="json") for item in opportunities}

@@ -221,3 +221,38 @@ def complement_suggestions(
                     )
                 )
     return found + suggested
+
+
+def priced_comparisons(
+    inner: FareObservation, fares: list[FareObservation], config: WatcherConfig
+) -> list[ComplementSuggestion]:
+    """Price research, including rejected options; never a recommendation list."""
+    if not is_inner(inner, config) or not _holiday_clear(inner, config):
+        return []
+    origins = {origin.code for origin in config.origins}
+    result = {}
+    for outer in fares:
+        if (
+            outer.ticket_kind != "round_trip"
+            or outer.origin not in origins
+            or outer.passengers != inner.passengers
+            or outer.cabin_class != inner.cabin_class
+            or outer.currency != "BRL"
+            or not _fits(outer, inner, config)
+        ):
+            continue
+        assessment = evaluate_itinerary([outer, inner], config)
+        item = ComplementSuggestion(
+            inner,
+            outer.origin,
+            outer.destination,
+            outer.departure_date,
+            outer.return_date,
+            config.journey.maximum_brl - cost(inner),
+            outer,
+            assessment,
+        )
+        rank = (bool(set(assessment.issues) - INCOMPLETE), assessment.total_brl)
+        if outer.origin not in result or rank < result[outer.origin][0]:
+            result[outer.origin] = (rank, item)
+    return [item for _, item in sorted(result.values(), key=lambda value: value[0])]
