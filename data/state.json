@@ -1,14 +1,264 @@
 {
   "schema_version": 1,
-  "runs": {},
+  "runs": {
+    "source_check": "2026-12-10T13:16:24.813446+00:00"
+  },
   "cursors": {},
-  "query_log": [],
-  "query_cache": {},
-  "fares": {},
+  "query_log": [
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "6479ae221dd62b13abba600b73746e2368692b3d13388ab78078deabc6b94d1a",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:24.813539+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "a17b93c1baccceb50de9dd73ab894b576479c2561f4a63ce21b6a71215d5a51e",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:25.001125+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "248f9456dcd1487cf10a3a68c217d33c500dd975abc137d294ca7980f531535f",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:25.125248+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "4025d923c133b1769d5e47d933c0c9b93cc160f53de03bdd81f7bbcfb060c8dc",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:25.600698+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "93f23f21abea8cb06264bd80a3c75bcd4f58ad6789917f90d4c09ecac1a87e4c",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:25.931046+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "19c2dc74204df5365ef6491d60d893172b7512b74716f8ae8103a449bdcb0864",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:26.038000+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "ffb298fbbec4e39a54f0a7f44ecfc94b0d693662c5fb353ed0158809786d15ef",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:26.281401+00:00"
+    },
+    {
+      "provider": "travelpayouts",
+      "query_type": "source_validation",
+      "query_key": "15aa91b3dfed339717f3668c6abbf30dd7507af235961057b9b2ff7a65c3c03a",
+      "status": "empty",
+      "created_at": "2026-12-10T13:16:26.825458+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "73a8a6ba268904771390c9f0c3ecc839811ee64f62419f3c82f4621b95d577cf",
+      "status": "success",
+      "created_at": "2026-12-10T13:16:27.582418+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "6920b9d7fe0162983c26b372007be268cfbde5cf634b7143a4fa901e09fdc718",
+      "status": "success",
+      "created_at": "2026-12-10T13:16:35.756027+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "faa8dad3079f22cceb457795b62ddc54835a31bc939953b7a597ad18e3b94dd0",
+      "status": "success",
+      "created_at": "2026-12-10T13:16:43.776316+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_calendar",
+      "query_key": "61e5e6fe9242ad4a99ab9d22210b484fe4e242192a4edf3a05a5977d0e390886",
+      "status": "success",
+      "created_at": "2026-12-10T13:16:55.504096+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_outbound_details",
+      "query_key": "9b4c8462bd4e00e5056f2d635fb930da10d321ae5cba8e1e9bfc73832b299fff",
+      "status": "success",
+      "created_at": "2026-12-10T13:17:01.765575+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "source_validation_return_details",
+      "query_key": "19f5b5df0e6979509f422961426351b11a7470c24072a4042a357dfc17e87dea",
+      "status": "success",
+      "created_at": "2026-12-10T13:17:01.765621+00:00"
+    }
+  ],
+  "query_cache": {
+    "6479ae221dd62b13abba600b73746e2368692b3d13388ab78078deabc6b94d1a": "2026-12-11T13:16:24.813539+00:00",
+    "a17b93c1baccceb50de9dd73ab894b576479c2561f4a63ce21b6a71215d5a51e": "2026-12-11T13:16:25.001125+00:00",
+    "248f9456dcd1487cf10a3a68c217d33c500dd975abc137d294ca7980f531535f": "2026-12-11T13:16:25.125248+00:00",
+    "4025d923c133b1769d5e47d933c0c9b93cc160f53de03bdd81f7bbcfb060c8dc": "2026-12-11T13:16:25.600698+00:00",
+    "93f23f21abea8cb06264bd80a3c75bcd4f58ad6789917f90d4c09ecac1a87e4c": "2026-12-11T13:16:25.931046+00:00",
+    "19c2dc74204df5365ef6491d60d893172b7512b74716f8ae8103a449bdcb0864": "2026-12-11T13:16:26.038000+00:00",
+    "ffb298fbbec4e39a54f0a7f44ecfc94b0d693662c5fb353ed0158809786d15ef": "2026-12-11T13:16:26.281401+00:00",
+    "15aa91b3dfed339717f3668c6abbf30dd7507af235961057b9b2ff7a65c3c03a": "2026-12-11T13:16:26.825458+00:00",
+    "73a8a6ba268904771390c9f0c3ecc839811ee64f62419f3c82f4621b95d577cf": "2026-12-10T14:16:27.582418+00:00",
+    "6920b9d7fe0162983c26b372007be268cfbde5cf634b7143a4fa901e09fdc718": "2026-12-10T14:16:35.756027+00:00",
+    "faa8dad3079f22cceb457795b62ddc54835a31bc939953b7a597ad18e3b94dd0": "2026-12-10T14:16:43.776316+00:00",
+    "61e5e6fe9242ad4a99ab9d22210b484fe4e242192a4edf3a05a5977d0e390886": "2026-12-10T14:16:55.504096+00:00",
+    "9b4c8462bd4e00e5056f2d635fb930da10d321ae5cba8e1e9bfc73832b299fff": "2026-12-10T14:17:01.765575+00:00",
+    "19f5b5df0e6979509f422961426351b11a7470c24072a4042a357dfc17e87dea": "2026-12-10T14:17:01.765621+00:00"
+  },
+  "fares": {
+    "serp:NAT:SZX:2027-10-13:2027-10-27@2026-12-10": {
+      "observation_id": "serp:NAT:SZX:2027-10-13:2027-10-27",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-10T13:17:10.048398Z",
+      "source_found_at": null,
+      "origin": "NAT",
+      "destination": "SZX",
+      "departure_date": "2027-10-13",
+      "return_date": "2027-10-27",
+      "total_price": "12185",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": 2,
+      "transfers_return": 2,
+      "duration_outbound_minutes": 2890,
+      "duration_return_minutes": 2705,
+      "segments_outbound": [
+        {
+          "origin": "NAT",
+          "destination": "GIG",
+          "departure_at": "2027-10-13T11:30:00",
+          "arrival_at": "2027-10-13T14:45:00",
+          "airline": "Gol",
+          "flight_number": "G3 1965",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "GIG",
+          "destination": "DXB",
+          "departure_at": "2027-10-14T03:30:00",
+          "arrival_at": "2027-10-15T00:30:00",
+          "airline": "Emirates",
+          "flight_number": "EK 248",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "SZX",
+          "departure_at": "2027-10-15T11:25:00",
+          "arrival_at": "2027-10-15T22:40:00",
+          "airline": "Emirates",
+          "flight_number": "EK 328",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [
+        {
+          "origin": "SZX",
+          "destination": "DXB",
+          "departure_at": "2027-10-27T00:45:00",
+          "arrival_at": "2027-10-27T05:05:00",
+          "airline": "Emirates",
+          "flight_number": "EK 329",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "GIG",
+          "departure_at": "2027-10-27T08:05:00",
+          "arrival_at": "2027-10-27T16:05:00",
+          "airline": "Emirates",
+          "flight_number": "EK 247",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "GIG",
+          "destination": "NAT",
+          "departure_at": "2027-10-28T07:45:00",
+          "arrival_at": "2027-10-28T10:50:00",
+          "airline": "Gol",
+          "flight_number": "G3 1964",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "layovers_outbound": [
+        {
+          "airport": "GIG",
+          "duration_minutes": 765
+        },
+        {
+          "airport": "DXB",
+          "duration_minutes": 655
+        }
+      ],
+      "layovers_return": [
+        {
+          "airport": "DXB",
+          "duration_minutes": 180
+        },
+        {
+          "airport": "GIG",
+          "duration_minutes": 940
+        }
+      ],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTEzagcIARIDTkFUcgcIARIDU1pYGh4SCjIwMjctMTAtMjdqBwgBEgNTWlhyBwgBEgNOQVRAAUgBcAGYAQE&tfu=EgIIAg",
+      "notes": [
+        "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    }
+  },
   "promotions": {},
   "deliveries": {},
   "last_alert_prices": {},
-  "validation": {},
+  "validation": {
+    "travelpayouts": {
+      "passed": false,
+      "checked_at": "2026-12-10T13:16:27.373227+00:00",
+      "routes_checked": 8,
+      "usable_prices": 0,
+      "reason": "no usable cached prices returned"
+    },
+    "serpapi": {
+      "passed": true,
+      "checked_at": "2026-12-10T13:17:10.049888+00:00",
+      "calendar_queries": 4,
+      "complete_round_trips": 1,
+      "reason": "complete round-trip details validated"
+    }
+  },
   "opportunities": {},
   "opportunity_alerts": {}
 }
