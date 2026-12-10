@@ -49,13 +49,14 @@ jobs:
         id: state
         shell: bash
         run: |
-          git fetch origin watcher-state:refs/remotes/origin/watcher-state || true
-          if git show-ref --verify --quiet refs/remotes/origin/watcher-state; then
-            git branch watcher-state refs/remotes/origin/watcher-state
+          remote_ref=$(git ls-remote --heads origin refs/heads/watcher-state)
+          if [ -n "$remote_ref" ]; then
+            git fetch origin watcher-state:refs/remotes/origin/watcher-state
+            git worktree add -b watcher-state /tmp/watcher-state refs/remotes/origin/watcher-state
           else
-            git branch watcher-state
+            git worktree add --detach /tmp/watcher-state HEAD
+            git -C /tmp/watcher-state switch --orphan watcher-state
           fi
-          git worktree add /tmp/watcher-state watcher-state
           mkdir -p /tmp/watcher-state/data
       - name: Run watcher
         env:

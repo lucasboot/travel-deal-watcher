@@ -222,3 +222,19 @@ No histórico **Actions → Monitor**, os títulos identificam o evento: `schedu
 Em 09/12/2026, o histórico mostrou mais de quatro horas sem evento `schedule`, apesar de o workflow estar ativo e aceitar disparos manuais. Não foi identificado erro de sintaxe, branch padrão incorreta ou execução presa. Na investigação, o cron foi alterado de `17,47` para `13,43` para renovar o registro do agendamento, conforme o procedimento descrito na [documentação do GitHub](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflow-stopped-running). Essa foi uma tentativa de recuperação, não prova da causa nem garantia de pontualidade. Depois, a frequência foi reduzida para cada 3 horas para adequar o monitoramento às cotas gratuitas; essa redução também não comprova a recuperação do gatilho automático.
 
 A recuperação só deve ser confirmada por novos eventos **`schedule`** usando a revisão atual, seguidos por execuções periódicas. CI verde, `workflow_dispatch` bem-sucedido e teste de Telegram não comprovam que o agendador funciona. O GitHub informa que eventos agendados podem atrasar ou ser descartados sob carga; se a irregularidade persistir, é necessário investigar o acionamento na plataforma ou adotar outro agendador, sem afirmar que o código da aplicação corrigiu o serviço externo.
+
+
+## Branch de estado
+
+A `watcher-state` armazena somente `data/state.json`: histórico operacional, cache,
+contadores locais de consultas, validação das fontes e deduplicação de alertas.
+O código e a configuração executados vêm da `main`. Se a branch não existir, o
+workflow cria uma branch órfã, sem copiar o código da aplicação, e salva o estado
+na primeira execução. Falhas ao consultar o remoto interrompem a preparação,
+em vez de serem interpretadas como ausência da branch.
+
+Reiniciar o estado exige uma nova execução de `source-check` para validar as fontes.
+Também apaga os contadores locais; isso não reinicia as cotas do provedor.
+Um resultado `sent` no `telegram-test` significa que a API aceitou a mensagem
+para o destino configurado em `TELEGRAM_CHAT_IDS`, não que o usuário confirmou
+a visualização no chat esperado.
