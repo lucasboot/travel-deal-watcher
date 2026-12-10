@@ -251,8 +251,7 @@ def test_unknown_timezone_and_negative_weights(config):
 def test_notification_explains_full_and_partial(config):
     result = evaluate_itinerary(nested(), config)
     message = format_opportunity(result)
-    for text in ("completo recomendado", "Bilhete 1", "Bilhete 2", "2 noites", "Pontuação",
-                 "Bagagem", "Posicionamento", "independentes"):
+    for text in ("completo recomendado", "Bilhete 1", "Bilhete 2", "2 noites", "Posicionamento", "independentes"):
         assert text in message
     result.recommended = False
     result.issues = ["mandatory_costs_unverified"]

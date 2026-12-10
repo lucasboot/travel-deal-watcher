@@ -242,10 +242,8 @@ def _links(fare: FareObservation) -> list[str]:
 
 def _details(fare: FareObservation) -> list[str]:
     segments = fare.segments_outbound + fare.segments_return
-    airlines = (
-        ", ".join(dict.fromkeys(s.airline for s in segments if s.airline)) or "não informadas"
-    )
-    lines = ["Detalhes", f"Companhias: {airlines}"]
+    airlines = ", ".join(dict.fromkeys(s.airline for s in segments if s.airline))
+    lines = [f"Companhias: {airlines}"] if airlines else []
     directions = [
         (
             "Ida",
@@ -268,19 +266,28 @@ def _details(fare: FareObservation) -> list[str]:
     for label, flights, duration, stops, layovers in directions:
         if stops is None and flights:
             stops = max(0, len(flights) - 1)
-        count = (
-            "conexões não informadas"
-            if stops is None
-            else ("sem conexões" if stops == 0 else f"{stops} conexão")
-        )
-        if stops is not None and stops > 1:
-            count = f"{stops} conexões"
-        lines.append(f"{label}: {_duration(duration)} · {count}")
-        for flight in flights:
-            lines.append(
-                f"  {_airport(flight.origin)} → {_airport(flight.destination)}\n"
-                f"  {_timestamp(flight.departure_at)} → {_timestamp(flight.arrival_at)}"
+        known = []
+        if duration is not None:
+            known.append(_duration(duration))
+        if stops is not None:
+            known.append(
+                "sem conexões"
+                if stops == 0
+                else f"{stops} conexão"
+                if stops == 1
+                else f"{stops} conexões"
             )
+        if known:
+            lines.append(f"{label}: {' · '.join(known)}")
+        for flight in flights:
+            lines.append(f"  {_airport(flight.origin)} → {_airport(flight.destination)}")
+            times = []
+            if flight.departure_at is not None:
+                times.append(f"Saída: {_timestamp(flight.departure_at)}")
+            if flight.arrival_at is not None:
+                times.append(f"Chegada: {_timestamp(flight.arrival_at)}")
+            if times:
+                lines.append("  " + " · ".join(times))
         for layover in layovers:
             lines.append(
                 f"  Conexão em {_airport(layover.airport)}: {_duration(layover.duration_minutes)}"
@@ -290,10 +297,10 @@ def _details(fare: FareObservation) -> list[str]:
             f"Bagagem despachada adicional por pessoa: "
             f"{_money(fare.checked_baggage_brl, fare.currency)}"
         )
-    return lines
+    return ["Detalhes", *lines] if lines else []
 
 
-def _fare_block(fare: FareObservation) -> str:
+def _fare_block(fare: FareObservation, complement: str | None = None) -> str:
     summary = [
         *_route(fare),
         "",
@@ -303,21 +310,17 @@ def _fare_block(fare: FareObservation) -> str:
     total = _total_period([fare]) if fare.ticket_kind != "one_way" else None
     if total:
         summary.append(total)
-    return "\n".join([*summary, "", *_links(fare), "", *_details(fare)])
+    blocks = ["\n".join(summary), "\n".join(_links(fare))]
+    if complement:
+        blocks.append(complement)
+    details = _details(fare)
+    if details:
+        blocks.append("\n".join(details))
+    return "\n\n".join(blocks)
 
 
 def format_fare_alert(fare: FareObservation, evaluation: dict) -> str:
-    return "\n\n".join(
-        [
-            "✈️ Oportunidade de passagem",
-            _fare_block(fare),
-            (
-                f"Motivo: abaixo do limite configurado "
-                f"({_money(Decimal(evaluation['price_threshold']), fare.currency)})"
-            ),
-            "Preço observado; confirme disponibilidade e condições no vendedor.",
-        ]
-    )
+    return "✈️ Oportunidade de passagem\n\n" + _fare_block(fare)
 
 
 def format_promotion(post: PromotionPost) -> str:
@@ -427,10 +430,6 @@ def _price_research(inner: FareObservation, comparisons) -> str:
                 "",
             ]
         )
-    lines.append(
-        "Valores encontrados para comparação, sem recomendação de compra. "
-        "Tarifas indicativas e taxas não confirmadas podem alterar o total."
-    )
     return "\n".join(lines)
 
 
@@ -470,16 +469,12 @@ def format_daily_digest(
             else:
                 # An isolated Brazil-Europe fare is not a priced journey to China.
                 continue
-        block = _fare_block(fare)
-        if complement is not None:
-            head, details = block.split("\n\nDetalhes", 1)
-            block = (
-                head
-                + "\n\n"
-                + _complement_line(complement, config.journey.home_airport)
-                + "\n\nDetalhes"
-                + details
-            )
+        block = _fare_block(
+            fare,
+            _complement_line(complement, config.journey.home_airport)
+            if complement is not None
+            else None,
+        )
         rank = (
             (not assessment.recommended, -assessment.score, assessment.total_brl)
             if assessment is not None
@@ -543,70 +538,38 @@ def format_opportunity(opportunity) -> str:
         f"Bilhete {index}\n{_fare_block(ticket)}"
         for index, ticket in enumerate(opportunity.tickets, 1)
     )
-    logistics = [
-        "Logística e custos adicionais",
-        f"Comparação com deslocamentos estimados: {_money(opportunity.effective_brl)}",
-        "Bagagem despachada: "
-        + (
-            f"{_money(opportunity.baggage_total_brl)} total com bagagem"
-            if opportunity.baggage_total_brl is not None
-            else "custo não confirmado"
-        ),
-        "Bilhetes independentes: "
-        + (
-            "sim; imigração, bagagem e novo check-in a verificar"
-            if len(opportunity.tickets) > 1
-            else "ver proteção do bilhete acima"
-        ),
-    ]
+    logistics = []
+    if opportunity.effective_brl != opportunity.total_brl:
+        logistics.append(f"Total com deslocamentos estimados: {_money(opportunity.effective_brl)}")
+    if opportunity.baggage_total_brl is not None:
+        logistics.append(f"Total com bagagem despachada: {_money(opportunity.baggage_total_brl)}")
+    if len(opportunity.tickets) > 1:
+        logistics.append("Bilhetes independentes: sim")
     for window in opportunity.connection_windows:
-        logistics.append(
-            f"Intervalo em {_airport(window['airport'])}: {window['hours']}h · "
-            f"{_label(window['protection'])} · troca de aeroporto: "
-            f"{'sim' if window['airport_change'] else 'não'}"
-        )
+        pieces = [f"Intervalo em {_airport(window['airport'])}: {window['hours']}h"]
+        if window["protection"] != "unknown":
+            pieces.append(_label(window["protection"]))
+        if window["airport_change"]:
+            pieces.append("troca de aeroporto")
+        logistics.append(" · ".join(pieces))
     for stop in opportunity.stopovers:
         logistics.append(
             f"Stopover {'confirmado' if stop['city_visit_confirmed'] else 'candidato'}"
             f" em {_airport(stop['airport'])}: {stop['nights']} noites "
-            f"({stop['hours']}h)\nEntrada no país e acesso à cidade a confirmar."
+            f"({stop['hours']}h)"
         )
     logistics.extend("Posicionamento: " + item for item in opportunity.positioning)
     for transfer in opportunity.transfers:
-        cost = (
-            "custo não informado"
-            if transfer["cost_brl"] is None
-            else _money(Decimal(str(transfer["cost_brl"])))
-        )
-        hours = "tempo não informado" if transfer["hours"] is None else f"{transfer['hours']}h"
-        logistics.append(
-            f"Deslocamento externo: {transfer['route']} · "
-            f"{', '.join(transfer['modes'])}\n{cost} · {hours} · "
-            f"travessia de fronteira: {'sim' if transfer['border_crossing'] else 'não'}\n"
-            f"{transfer['notes']}"
-        )
-    blocks.append("\n".join(logistics))
-    strategies = {
-        "A": "passagem completa",
-        "B": "combinação de passagens de ida e volta",
-        "C": "multidestinos ou trechos independentes",
-        "D": "stopover asiático",
-        "E": "posicionamento doméstico",
-    }
-    strategy = " + ".join(strategies.get(key, key) for key in opportunity.strategy.split("+"))
-    blocks.append(
-        "Classificação\n"
-        + f"Estratégia: {strategy}\n"
-        + f"Pontuação: {opportunity.score}\n"
-        + " · ".join(f"{_label(k)}: {v}" for k, v in opportunity.components.items())
-        + "\nMotivos: "
-        + "; ".join(_label(reason) for reason in opportunity.reasons)
-    )
-    if opportunity.issues:
-        blocks.append("⚠️ Pendências\n" + "\n".join("• " + _label(x) for x in opportunity.issues))
-    if opportunity.warnings:
-        blocks.append("Observações\n" + "\n".join("• " + _label(x) for x in opportunity.warnings))
-    blocks.append(
-        "Preço observado; reconfirmar disponibilidade no vendedor. Custos turísticos não incluídos."
-    )
+        pieces = [f"Deslocamento externo: {transfer['route']}"]
+        if transfer["modes"]:
+            pieces.append(", ".join(transfer["modes"]))
+        if transfer["cost_brl"] is not None:
+            pieces.append(_money(Decimal(str(transfer["cost_brl"]))))
+        if transfer["hours"] is not None:
+            pieces.append(f"{transfer['hours']}h")
+        if transfer["border_crossing"]:
+            pieces.append("travessia de fronteira")
+        logistics.append(" · ".join(pieces))
+    if logistics:
+        blocks.append("Logística\n" + "\n".join(logistics))
     return "\n\n".join(blocks)

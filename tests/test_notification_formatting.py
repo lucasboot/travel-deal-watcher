@@ -131,7 +131,8 @@ def test_missing_return_details_does_not_invent_final_arrival(fare):
     message = format_daily_digest([fare], [])
     assert "(14 dias)" in message
     assert "Período com chegada final" not in message
-    assert "Volta: duração não informada · conexões não informadas" in message
+    assert "Volta: duração não informada" not in message
+    assert "conexões não informadas" not in message
     assert "Taxas obrigatórias incluídas:" not in message
 
 
@@ -162,7 +163,7 @@ def test_generic_promotion_has_no_invented_dates_or_flight_link():
     assert "(0 dias)" not in message and "📅" not in message
 
 
-def test_combination_has_per_ticket_links_and_translated_warnings(fare):
+def test_combination_keeps_ticket_links_without_diagnostic_blocks(fare):
     other = fare.model_copy(update={"origin": "FCO", "link": None})
     opportunity = Opportunity(
         key="test",
@@ -182,8 +183,8 @@ def test_combination_has_per_ticket_links_and_translated_warnings(fare):
     assert "Bilhete 1\n✈️" in message and "Bilhete 2\n✈️" in message
     assert "Roma (FCO)" in message and "2 noites" in message
     assert fare.link in message and "Busca alternativa" in message
-    assert "inclusão das taxas obrigatórias não confirmada" in message
-    assert "custo de acesso à região de interesse não informado: HKG" in message
+    assert "Pendências" not in message and "Observações" not in message
+    assert "Classificação" not in message and "Pontuação" not in message
     for code in ("mandatory_costs_unverified", "budget_tier", "connection_protection_unknown"):
         assert code not in message
 
@@ -242,3 +243,68 @@ def test_existing_structured_google_link_is_preserved(fare):
     message = format_daily_digest([fare], [])
     assert "Consultar passagem na fonte:\n" + fare.link in message
     assert "Busca alternativa" not in message
+
+
+def test_unknown_details_section_is_omitted_entirely(fare):
+    fare.segments_outbound = []
+    fare.segments_return = []
+    fare.duration_outbound_minutes = None
+    fare.duration_return_minutes = None
+    fare.transfers_outbound = None
+    fare.transfers_return = None
+    message = format_daily_digest([fare], [])
+    assert "Detalhes" not in message
+    assert "não informad" not in message
+    assert "Recife (REC)" in message and "(14 dias)" in message
+    assert fare.link in message
+    assert not message.endswith("\n")
+
+
+def test_only_known_duration_or_connection_count_shown(fare):
+    fare.segments_outbound = []
+    fare.segments_return = []
+    fare.transfers_outbound = None
+    fare.transfers_return = 0
+    message = format_daily_digest([fare], [])
+    assert "Ida: 18h30\n" in message
+    assert "Volta: sem conexões" in message
+    assert "Companhias:" not in message and "não informad" not in message
+
+
+def test_opportunity_omits_diagnostics_without_mutating_assessment(fare):
+    fare.segments_outbound = []
+    fare.segments_return = []
+    fare.duration_outbound_minutes = None
+    fare.transfers_outbound = None
+    item = Opportunity(
+        key="clean",
+        strategy="B",
+        tickets=[fare],
+        total_brl=8000,
+        effective_brl=8000,
+        recommended=False,
+        score=27,
+        components={"price": 1},
+        reasons=["budget_tier:excellent"],
+        issues=["mandatory_costs_unverified"],
+        warnings=["checked_baggage_cost_unknown"],
+    )
+    before = item.model_dump()
+    message = format_opportunity(item)
+    for removed in (
+        "Detalhes",
+        "Classificação",
+        "Estratégia:",
+        "Pontuação:",
+        "Motivos:",
+        "Pendências",
+        "Observações",
+        "Preço observado",
+        "Custos turísticos",
+        "custo não confirmado",
+        "Logística",
+    ):
+        assert removed not in message
+    assert "Combinação parcial" in message
+    assert "R$ 8.000,00" in message and fare.link in message
+    assert item.model_dump() == before

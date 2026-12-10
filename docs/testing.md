@@ -263,3 +263,11 @@ de regressão compara a codificação com um link de ida e volta confirmado pelo
 usuário. Links estruturados recebidos da fonte são preservados. O bloco de
 proteção, bagagem não informada, taxas, fonte e última verificação foi retirado dos
 detalhes por passagem; esses dados permanecem no estado e nas validações.
+
+As mensagens omitem campos sem informação e não exibem uma seção `Detalhes`
+vazia. Mostram duração, conexões, companhia e horários somente quando disponíveis.
+A classificação numérica, motivos técnicos, listas de pendências/observações e
+rodapés repetitivos ficam fora do Telegram; os dados, o ranking e as validações
+continuam no monitor. A logística mostra apenas custos e deslocamentos existentes,
+sem repetir o total quando não há custo adicional conhecido. O título continua
+distinguindo combinações parciais de itinerários recomendados.
