@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
 
+from .complements import fresh_fares
 from .evaluation import assess_fare, history_summary
 from .itineraries import assemble_itineraries, availability_rank, should_alert
 from .models import FareObservation, PromotionPost, WatcherConfig
@@ -274,6 +275,11 @@ async def _run_serpapi(
             except (InvalidOperation, KeyError, TypeError, ValueError):
                 continue
             trip_days = (returned - departure).days
+            if query.price_limit_brl is not None and not (
+                date.fromisoformat(query.departure_month) <= departure
+                <= date.fromisoformat(query.return_month) and trip_days == query.trip_days
+            ):
+                continue
             if price > 0 and component_duration_valid(config, query.origin, trip_days):
                 valid_prices.append((price, departure, returned))
         for price, departure, returned in sorted(valid_prices, key=lambda entry: entry[0]):
@@ -286,7 +292,7 @@ async def _run_serpapi(
             (
                 (price, departure, returned)
                 for price, departure, returned in sorted(valid_prices, key=lambda entry: entry[0])
-                if price <= (config.journey.maximum_brl if config.journey.enabled else config.alerts.interesting_price_brl_per_person) * indicative_passengers(config)
+                if price <= (Decimal(query.price_limit_brl) if query.price_limit_brl is not None else (config.journey.maximum_brl if config.journey.enabled else config.alerts.interesting_price_brl_per_person)) * indicative_passengers(config)
             ),
             None,
         )
@@ -860,6 +866,7 @@ async def _run_digest(
         state,
         notifier,
         f"digest:{local_day}",
-        format_daily_digest(fares, promotions),
+        format_daily_digest(fares, promotions, config=config,
+                            all_fares=fresh_fares(state["fares"].values(), config)),
     ):
         counts["alerts"] += 1

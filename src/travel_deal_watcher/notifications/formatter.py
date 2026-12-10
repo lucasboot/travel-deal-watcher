@@ -5,7 +5,8 @@ from decimal import Decimal
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
-from ..models import FareObservation, PromotionPost
+from ..complements import complement_suggestions, fresh_fares, is_inner
+from ..models import FareObservation, PromotionPost, WatcherConfig
 from .flight_links import google_flights_url
 
 # Presentation labels only; unknown airports keep their IATA code.
@@ -336,17 +337,93 @@ def format_promotion(post: PromotionPost) -> str:
     )
 
 
-def format_daily_digest(fares: list[FareObservation], promotions: list[PromotionPost]) -> str:
-    blocks = ["📊 Resumo diário Travel Deal Watcher"]
-    if fares:
-        blocks.append("Preços observados/indicativos — confirme disponibilidade no vendedor.")
-        blocks.extend(
-            _fare_block(fare) for fare in sorted(fares, key=lambda item: item.price_per_person)[:10]
+def _complement_line(item, home_airport: str) -> str:
+    if item.fare is not None:
+        price = _money(item.fare.price_per_person + item.fare.mandatory_extra_brl)
+        status = "tarifa encontrada" if item.assessment.recommended else "preço parcial/indicativo"
+        links = [line for line in _links(item.fare) if line.startswith(("https://", "http://"))]
+    else:
+        price, status = "preço a consultar", "datas sugeridas, horários a confirmar"
+        link = google_flights_url(
+            item.origin,
+            item.destination,
+            item.departure,
+            item.returned,
+            passengers=item.component.passengers,
+            cabin_class=item.component.cabin_class,
         )
+        links = [link]
+    return_airport = (
+        (item.fare.return_destination or item.fare.origin) if item.fare else item.origin
+    )
+    route = (
+        f"{_airport(item.origin)} ↔ {_airport(item.destination)}"
+        if return_airport == item.origin
+        else f"{_airport(item.origin)} → {_airport(item.destination)} → {_airport(return_airport)}"
+    )
+    positioning = (
+        " · exige posicionamento doméstico externo ao orçamento"
+        if item.origin != home_airport or return_airport != home_airport
+        else ""
+    )
+    lines = [
+        (
+            f"🇧🇷 {route} · "
+            f"{item.departure:%d/%m} a {item.returned:%d/%m} · {price} · {status}{positioning}"
+        ),
+        *(f"🔗 {link}" for link in links),
+    ]
+    if item.assessment is not None:
+        label = "Total combinado" if item.assessment.recommended else "Total combinado parcial"
+        lines.append(f"{label}: {_money(item.assessment.total_brl)} por pessoa")
+    else:
+        lines.append(
+            f"Orçamento restante para esse bilhete: até {_money(item.remaining_brl)} por pessoa"
+        )
+    return "\n".join(lines)
+
+
+def format_daily_digest(
+    fares: list[FareObservation],
+    promotions: list[PromotionPost],
+    *,
+    config: WatcherConfig | None = None,
+    all_fares: list[FareObservation] | None = None,
+) -> str:
+    blocks = ["📊 Resumo diário Travel Deal Watcher"]
+    pool = all_fares if all_fares is not None else fares
+    if config is not None and config.journey.enabled:
+        fares = fresh_fares(fares, config)
+        pool = fresh_fares(pool, config)
+    offers = []
+    for fare in sorted(fares, key=lambda item: item.price_per_person):
+        complement = None
+        if config is not None and config.journey.enabled and is_inner(fare, config):
+            suggestions = complement_suggestions(fare, pool, config)
+            if not suggestions:
+                continue
+            complement = suggestions[0]
+        block = _fare_block(fare)
+        if complement is not None:
+            # Keep the short Brazil link next to the component's summary and search link.
+            head, details = block.split("\n\nDetalhes", 1)
+            block = (
+                head
+                + "\n\n"
+                + _complement_line(complement, config.journey.home_airport)
+                + "\n\nDetalhes"
+                + details
+            )
+        offers.append(block)
+        if len(offers) == 10:
+            break
+    if offers:
+        blocks.append("Preços observados/indicativos — confirme disponibilidade no vendedor.")
+        blocks.extend(offers)
     if promotions:
         blocks.append("Publicações recentes ainda não verificadas:")
         blocks.extend(format_promotion(post) for post in promotions[:10])
-    if not fares and not promotions:
+    if not offers and not promotions:
         blocks.append("Nenhuma oportunidade nova registrada no período.")
     return "\n\n".join(blocks)
 

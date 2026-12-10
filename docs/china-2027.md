@@ -83,3 +83,27 @@ travel-deal-watcher --config config.yaml opportunities
 ```
 
 Os testes cobrem orçamento combinado flexível, taxas/bagagem, fusos/Golden Week, turismo versus trânsito, proteção/MCT, self-transfer nos dois sentidos, dois stopovers, open-jaw, quatro bilhetes só de ida, posicionamento com milhas, estimativas desconhecidas, preferências versus restrições, ranking, cache/cota, composição integrada, migração aditiva de estado e entrega/deduplicação de mensagens divididas. Nenhum teste chama fontes externas ou Telegram.
+
+### Complementos saindo do Brasil
+
+O resumo associa cada componente intermediário–China de ida e volta a um bilhete
+Brasil–intermediário. Primeiro consulta o conjunto completo de tarifas recentes
+salvas, incluindo complementos acima do limite individual do resumo. Prefere
+combinações validadas; preços incompletos são identificados como parciais. Sem
+tarifa compatível, mostra uma linha curta com datas sugeridas, link estruturado
+para o Google Flights e orçamento restante. Componentes sem possibilidade de
+complemento no período configurado deixam de ser destacados no resumo.
+
+As datas reservam stopovers na ida e na volta e incluem a chegada final ao Brasil
+no cálculo da duração. `journey.planning_flight_days` (padrão: 1) é a margem em
+dias por deslocamento para planejar consultas quando faltam horários. Ela não
+valida conexões: tarifas encontradas passam pelas regras existentes, inclusive
+feriados, intervalos mínimos e segurança dos bilhetes independentes.
+
+Os ciclos normais alternam consultas complementares nos dois sentidos: a partir
+de Brasil–intermediário buscam China, e a partir de intermediário–China buscam o
+Brasil. Alternam origens, reutilizam cache e substituem um espaço já existente de
+consulta de ida e volta, sem aumentar frequência ou cota. A seleção para buscar
+detalhes usa o orçamento restante após taxas conhecidas; os valores individuais
+de referência não são filtros obrigatórios. O teto de preço local não muda a
+identidade da consulta no cache. Executar `digest` apenas reutiliza dados salvos.

@@ -168,6 +168,7 @@ class JourneyConfig(StrictModel):
     home_airport: str = "NAT"
     stopover_min_nights: int = Field(default=2, ge=1)
     stopover_max_nights: int = Field(default=4, ge=1)
+    planning_flight_days: int = Field(default=1, ge=1, le=3)
     independent_min_hours: Decimal = Field(default=24, ge=24)
     positioning_buffer_hours: Decimal = Field(default=24, ge=0)
     preferred_segment_hours: Decimal = Field(default=13, gt=0)

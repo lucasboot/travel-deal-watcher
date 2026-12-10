@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
+from .complements import complement_suggestions, cost, fresh_fares, is_inner
 from .locations import airport_pairs
 from .models import WatcherConfig
 
@@ -26,10 +27,15 @@ class PlannedQuery:
     outbound_date: str | None = None
     return_date: str | None = None
     ticket_kind: str = "round_trip"
+    price_limit_brl: str | None = None
 
     @property
     def key(self) -> str:
-        payload = json.dumps(asdict(self), sort_keys=True)
+        fields = asdict(self)
+        # The cap is a local selection rule, not part of the provider request.
+        # Keep existing cache keys valid and reuse the same query across components.
+        fields.pop("price_limit_brl")
+        payload = json.dumps(fields, sort_keys=True)
         return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -192,7 +198,9 @@ def plan_serpapi(
         state["cursors"]["one_way"] = cursor
         followups = promising_followups(config, state)
         if followups and next_cursor % 2 == 0:
-            choices = followups[:1]
+            cursor = int(state["cursors"].get("complement_followup", 0))
+            choices = [followups[cursor % len(followups)]]
+            state["cursors"]["complement_followup"] = cursor + 1
         choices = choices[:1] + selected
     return choices
 
@@ -205,42 +213,66 @@ def promising_followups(config: WatcherConfig, state: dict[str, Any]) -> list[Pl
     origins = {o.code for o in config.origins}
     now = datetime.now(UTC)
     result = []
-    for row in sorted(state["fares"].values(), key=lambda row: row.get("observed_at", ""), reverse=True)[:cfg.candidate_limit]:
-        try:
-            observed = datetime.fromisoformat(row["observed_at"])
-            if observed.tzinfo is None or not 0 <= (now - observed).total_seconds() <= cfg.fare_ttl_hours * 3600:
-                continue
-            if row.get("ticket_kind", "round_trip") != "round_trip" or row.get("currency") != "BRL":
-                continue
-            from decimal import Decimal
-            price = Decimal(str(row["total_price"])) / int(row["passengers"])
-            if not 0 < price < cfg.maximum_brl:
-                continue
-            depart = date.fromisoformat(row["departure_date"])
-            returned = date.fromisoformat(row["return_date"])
-            origin, destination = row["origin"], row["destination"]
-        except (KeyError, TypeError, ValueError, ArithmeticError):
+    seen = set()
+    fares = fresh_fares(state["fares"].values(), config)
+    reverse_limit = max(1, cfg.max_combinations // 2)
+    for inner in sorted(fares, key=lambda fare: cost(fare)):
+        if not is_inner(inner, config):
             continue
-        if origin not in origins or destination not in config.intermediate_airports:
+        suggestions = complement_suggestions(inner, fares, config)
+        if suggestions and suggestions[0].assessment and suggestions[0].assessment.recommended:
             continue
-        if not cfg.departure_start <= depart <= cfg.departure_end:
+        for item in suggestions:
+            # Requery an incomplete cached fare on its actual dates, or explore a suggestion.
+            query = PlannedQuery("serpapi", item.origin, item.destination,
+                item.departure.isoformat(), item.departure.isoformat(),
+                trip_days=(item.returned-item.departure).days, query_type="calendar",
+                price_limit_brl=str(item.remaining_brl))
+            expiry = state["query_cache"].get(query.key)
+            if (not expiry or expiry <= now.isoformat()) and query.key not in seen:
+                result.append(query)
+                seen.add(query.key)
+            if len(result) >= reverse_limit:
+                break
+        if len(result) >= reverse_limit:
+            break
+    reverse_count = len(result)
+    for fare in sorted(fares, key=lambda fare: fare.observed_at, reverse=True):
+        if (fare.ticket_kind != "round_trip" or fare.origin not in origins
+                or fare.destination not in config.intermediate_airports
+                or not 0 < cost(fare) < cfg.maximum_brl
+                or not cfg.departure_start <= fare.departure_date <= cfg.departure_end):
             continue
-        # Reserve a day of flying and the configured nights on each side.
-        start = depart + timedelta(days=1 + cfg.stopover_min_nights)
-        end = depart + timedelta(days=1 + cfg.stopover_max_nights)
-        days = (returned - depart).days - 2 * cfg.stopover_min_nights - 2
+        start = fare.departure_date + timedelta(days=cfg.planning_flight_days + cfg.stopover_min_nights)
+        end = fare.departure_date + timedelta(days=cfg.planning_flight_days + cfg.stopover_max_nights)
+        days = ((fare.return_date - fare.departure_date).days
+                - 2 * cfg.stopover_min_nights - 2 * cfg.planning_flight_days)
         if days < 1:
             continue
         for airport in sorted(cfg.destination_priority, key=cfg.destination_priority.get, reverse=True):
-            query = PlannedQuery("serpapi", destination, airport, start.isoformat(),
+            query = PlannedQuery("serpapi", fare.destination, airport, start.isoformat(),
                                  min(end, cfg.return_by - timedelta(days=days)).isoformat(),
-                                 trip_days=days, query_type="calendar")
+                                 trip_days=days, query_type="calendar",
+                                 price_limit_brl=str(cfg.maximum_brl - cost(fare)))
             if query.departure_month > query.return_month:
                 continue
             expiry = state["query_cache"].get(query.key)
-            if not expiry or expiry <= now.isoformat():
+            if (not expiry or expiry <= now.isoformat()) and query.key not in seen:
                 result.append(query)
-    return result
+                seen.add(query.key)
+            if len(result) >= cfg.max_combinations:
+                break
+        if len(result) >= cfg.max_combinations:
+            break
+    # Alternate the two directions so a large reverse queue cannot starve China follow-ups.
+    reverse, forward = result[:reverse_count], result[reverse_count:]
+    combined = []
+    for index in range(max(len(reverse), len(forward))):
+        if index < len(reverse):
+            combined.append(reverse[index])
+        if index < len(forward):
+            combined.append(forward[index])
+    return combined[:cfg.max_combinations]
 
 
 def serapi_queries_used(state: dict[str, Any], month: str | None = None) -> int:

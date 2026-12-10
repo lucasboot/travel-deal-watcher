@@ -103,6 +103,7 @@ journey:
   return_by: '2027-11-10'
   preferred_arrival_from: '2027-10-10'
   home_airport: NAT
+  planning_flight_days: 1
   stopover_min_nights: 2
   stopover_max_nights: 4
   independent_min_hours: 24
