@@ -86,24 +86,31 @@ Os testes cobrem orçamento combinado flexível, taxas/bagagem, fusos/Golden Wee
 
 ### Complementos saindo do Brasil
 
-O resumo associa cada componente intermediário–China de ida e volta a um bilhete
-Brasil–intermediário. Primeiro consulta o conjunto completo de tarifas recentes
-salvas, incluindo complementos acima do limite individual do resumo. Prefere
-combinações validadas; preços incompletos são identificados como parciais. Sem
-tarifa compatível, mostra uma linha curta com datas sugeridas, link estruturado
-para o Google Flights e orçamento restante. Componentes sem possibilidade de
-complemento no período configurado deixam de ser destacados no resumo.
+O resumo só destaca um componente intermediário–China quando há também uma
+tarifa Brasil–intermediário compatível, dentro do orçamento combinado. A ausência
+de preço não gera link de Natal por padrão: esses componentes são contados em
+uma linha de pendências. A classificação considera os dois preços e as mesmas
+preferências de segurança e logística. Valores indicativos continuam marcados
+como parciais, e ausência de resultado não comprova ausência de voos.
+
+A comparação pesquisa três origens por ciclo (`comparison_origins_per_cycle`),
+começando por NAT/REC/GRU e depois GIG/SSA/FOR, mantendo o mesmo componente para
+as duas rodadas antes de explorar o próximo. Reutiliza cache, tarifas salvas e
+outros intermediários descobertos. A cobertura depende dos resultados e das
+execuções; não se apresenta uma comparação parcial como pesquisa exaustiva.
 
 As datas reservam stopovers na ida e na volta e incluem a chegada final ao Brasil
 no cálculo da duração. `journey.planning_flight_days` (padrão: 1) é a margem em
-dias por deslocamento para planejar consultas quando faltam horários. Ela não
-valida conexões: tarifas encontradas passam pelas regras existentes, inclusive
-feriados, intervalos mínimos e segurança dos bilhetes independentes.
+dias para planejar consultas quando faltam horários. Tarifas encontradas passam
+pelas validações existentes, inclusive feriados e segurança dos bilhetes.
 
-Os ciclos normais alternam consultas complementares nos dois sentidos: a partir
-de Brasil–intermediário buscam China, e a partir de intermediário–China buscam o
-Brasil. Alternam origens, reutilizam cache e substituem um espaço já existente de
-consulta de ida e volta, sem aumentar frequência ou cota. A seleção para buscar
-detalhes usa o orçamento restante após taxas conhecidas; os valores individuais
-de referência não são filtros obrigatórios. O teto de preço local não muda a
-identidade da consulta no cache. Executar `digest` apenas reutiliza dados salvos.
+A SerpApi roda automaticamente uma vez por dia. O ciclo consulta primeiro os
+calendários (três origens e uma exploração quando há componente promissor) e só
+depois gasta o saldo em detalhes das melhores combinações. O teto é de 6 consultas
+por ciclo, incluindo detalhes. São até 186 automáticas em 31 dias, mais uma reserva
+configurável de 14 consultas manuais, dentro do teto local de 200. O ritmo diário
+é reduzido conforme os dias restantes, o histórico local e o saldo gratuito
+verificado no provedor. Fontes pagas continuam bloqueadas. Execuções manuais
+`fares`/`all` podem usar a reserva, com o mesmo teto de 6 por ciclo e sem ultrapassar
+o saldo do provedor nem o teto mensal. `source-check` mantém seus próprios limites
+existentes e também conta no teto mensal. `digest` não consulta voos.

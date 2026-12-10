@@ -106,6 +106,8 @@ class ScheduleConfig(StrictModel):
     discovery_interval_hours: int = Field(default=2, ge=1)
     serpapi_cycles_per_day: int = Field(default=4, ge=1, le=24)
     serpapi_max_queries_per_month: int = Field(default=200, ge=1, le=250)
+    serpapi_cycle_query_limit: int = Field(default=6, ge=1, le=10)
+    serpapi_manual_reserve: int = Field(default=14, ge=0, le=50)
     travelpayouts_max_queries_per_cycle: int = Field(default=8, ge=1, le=100)
     history_days: int = Field(default=400, ge=30, le=2000)
     daily_digest_hour_fortaleza: int = Field(default=8, ge=0, le=23)
@@ -168,6 +170,7 @@ class JourneyConfig(StrictModel):
     home_airport: str = "NAT"
     stopover_min_nights: int = Field(default=2, ge=1)
     stopover_max_nights: int = Field(default=4, ge=1)
+    comparison_origins_per_cycle: int = Field(default=3, ge=1, le=6)
     planning_flight_days: int = Field(default=1, ge=1, le=3)
     independent_min_hours: Decimal = Field(default=24, ge=24)
     positioning_buffer_hours: Decimal = Field(default=24, ge=0)

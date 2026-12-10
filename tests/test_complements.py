@@ -64,11 +64,11 @@ def test_pending_complement_dates_include_both_stopovers_and_final_arrival(confi
     assert first.remaining_brl == 4500
     assert first.fare is None
     message = format_daily_digest([fare], [], config=config, all_fares=[fare])
-    assert "🇧🇷 Natal (NAT) ↔ Roma (FCO) · 11/10 a 31/10 · preço a consultar" in message
-    assert "datas sugeridas" in message
-    url = next(
-        line.removeprefix("🔗 ") for line in message.splitlines() if line.startswith("🔗 https")
-    )
+    assert "Em análise:" in message
+    assert "🇧🇷" not in message and "✈️ Roma" not in message
+    from travel_deal_watcher.notifications.flight_links import google_flights_url
+
+    url = google_flights_url(first.origin, first.destination, first.departure, first.returned)
     token = parse_qs(urlsplit(url).query)["tfs"][0]
     payload = urlsafe_b64decode(token + "=" * (-len(token) % 4))
     for value in (b"NAT", b"FCO", b"2027-10-11", b"2027-10-31"):
@@ -161,8 +161,8 @@ def test_reverse_followups_rotate_origins_without_extra_slots_and_respect_cache(
     for index in range(6):
         state["cursors"]["serpapi"] = 1  # Existing follow-up slot on alternating cycles.
         chosen = plan_serpapi(config, state)
-        assert len(chosen) == 2 and chosen[1].ticket_kind == "one_way"
-        origins.append(chosen[0].origin)
+        assert len(chosen) <= 4
+        origins.extend(q.origin for q in chosen if q.destination == "FCO" and q.price_limit_brl)
     assert set(origins) == {"REC", "GRU", "GIG", "SSA", "FOR"}
 
 

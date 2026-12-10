@@ -35,6 +35,7 @@ from .planner import (
     record_run,
     reserve_query,
     serapi_queries_used,
+    serpapi_cycle_allowance,
 )
 from .providers.base import ProviderConfigurationError
 from .providers.rss import MelhoresDestinosRSS
@@ -116,7 +117,7 @@ async def run(config: WatcherConfig, store: StateStore, mode: str = "due") -> di
         if mode in {"due", "all", "fares"}:
             interval = timedelta(hours=24 / config.schedule.serpapi_cycles_per_day)
             if force or mode == "fares" or (mode == "due" and is_due(state, "serpapi", interval, now)):
-                await _run_serpapi(config, state, store, notifier, counts)
+                await _run_serpapi(config, state, store, notifier, counts, manual=mode in {"fares", "all"})
                 record_run(state, "serpapi", now)
                 store.save(state)
 
@@ -214,6 +215,7 @@ async def _run_serpapi(
     store: StateStore,
     notifier: TelegramNotifier,
     counts: dict[str, int],
+    *, manual: bool = False,
 ) -> None:
     source = config.sources.get("serpapi")
     if not source or not source.enabled:
@@ -238,8 +240,15 @@ async def _run_serpapi(
     if not free:
         return
 
+    provider_remaining = min(provider_remaining, serpapi_cycle_allowance(config, state, manual=manual,
+                                       provider_remaining=provider_remaining))
+    LOGGER.info("provider=serpapi cycle_query_allowance=%s manual=%s", provider_remaining, manual)
+    if provider_remaining <= 0:
+        return
+    pending_round_trips = []
+    pending_directional = []
     queries_reserved = 0
-    for query in plan_serpapi(config, state):
+    for query in plan_serpapi(config, state, None, provider_remaining):
         if queries_reserved >= provider_remaining:
             LOGGER.info("provider=serpapi calendar skipped reason=provider_quota_exhausted")
             break
@@ -262,8 +271,9 @@ async def _run_serpapi(
         if query.ticket_kind == "one_way":
             used = await _record_directional_calendar(
                 provider, query, prices, config, state, store, counts,
-                provider_remaining - queries_reserved,
+                0,
             )
+            pending_directional.append((query, prices))
             queries_reserved += used
             continue
         valid_prices = []
@@ -296,9 +306,14 @@ async def _run_serpapi(
             ),
             None,
         )
-        if not promising:
-            continue
-        price, departure, returned = promising
+        if promising:
+            pending_round_trips.append((query, promising))
+
+    # Calendar comparisons run first; detailed lookups cannot starve other origins.
+    for query, (price, departure, returned) in sorted(pending_round_trips,
+            key=lambda item: (item[0].price_limit_brl is None,
+                              item[1][0] / indicative_passengers(config)
+                              - Decimal(item[0].price_limit_brl or "0"))):
         detail_queries = [
             plan_details_query(query, departure.isoformat(), returned.isoformat(), direction)
             for direction in ("outbound", "return")
@@ -368,9 +383,14 @@ async def _run_serpapi(
             LOGGER.info("provider=serpapi details were incomplete or failed itinerary validation")
         store.save(state)
 
+    for query, prices in pending_directional:
+        queries_reserved += await _record_directional_calendar(
+            provider, query, prices, config, state, store, counts,
+            provider_remaining - queries_reserved, record=False)
+
 
 async def _record_directional_calendar(provider, query, prices, config, state, store,
-                                       counts, remaining):
+                                       counts, remaining, *, record=True):
     candidates = []
     for item in prices:
         try:
@@ -384,7 +404,8 @@ async def _record_directional_calendar(provider, query, prices, config, state, s
         fare = _calendar_observation(query, price, departure, departure, config)
         if fare:
             fare.ticket_kind = "one_way"
-            await _record_fare(fare, config, state, counts)
+            if record:
+                await _record_fare(fare, config, state, counts)
             candidates.append((price, departure))
     if not candidates or remaining < 1:
         return 0
@@ -844,7 +865,7 @@ async def _run_digest(
             observed = datetime.fromisoformat(row["observed_at"])
             if observed.tzinfo is None:
                 observed = observed.replace(tzinfo=UTC)
-            if observed >= since and Decimal(str(row["total_price"])) / int(row["passengers"]) <= config.alerts.interesting_price_brl_per_person:
+            if observed >= since and Decimal(str(row["total_price"])) / int(row["passengers"]) <= (config.journey.maximum_brl if config.journey.enabled else config.alerts.interesting_price_brl_per_person):
                 fare_fields = FareObservation.model_fields
                 fares.append(FareObservation.model_validate({key: value for key, value in row.items() if key in fare_fields}))
         except (KeyError, TypeError, ValueError, ValidationError):

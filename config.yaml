@@ -78,7 +78,9 @@ alerts:
 schedule:
   promotions_interval_minutes: 180
   discovery_interval_hours: 6
-  serpapi_cycles_per_day: 2
+  serpapi_cycles_per_day: 1
+  serpapi_cycle_query_limit: 6
+  serpapi_manual_reserve: 14
   serpapi_max_queries_per_month: 200
   travelpayouts_max_queries_per_cycle: 8
   history_days: 400
@@ -103,6 +105,7 @@ journey:
   return_by: '2027-11-10'
   preferred_arrival_from: '2027-10-10'
   home_airport: NAT
+  comparison_origins_per_cycle: 3
   planning_flight_days: 1
   stopover_min_nights: 2
   stopover_max_nights: 4

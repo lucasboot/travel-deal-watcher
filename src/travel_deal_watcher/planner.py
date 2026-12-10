@@ -145,7 +145,8 @@ def plan_travelpayouts(
 
 
 def plan_serpapi(
-    config: WatcherConfig, state: dict[str, Any], today: date | None = None
+    config: WatcherConfig, state: dict[str, Any], today: date | None = None,
+    calendar_limit: int | None = None,
 ) -> list[PlannedQuery]:
     base_date = today or datetime.now(UTC).date()
     pairs = search_pairs(config)
@@ -196,13 +197,81 @@ def plan_serpapi(
                 ))
         selected, cursor = _rotate(directional, int(state["cursors"].get("one_way", 0)), 1)
         state["cursors"]["one_way"] = cursor
-        followups = promising_followups(config, state)
-        if followups and next_cursor % 2 == 0:
-            cursor = int(state["cursors"].get("complement_followup", 0))
-            choices = [followups[cursor % len(followups)]]
-            state["cursors"]["complement_followup"] = cursor + 1
-        choices = choices[:1] + selected
+        comparisons = comparison_queries(config, state, calendar_limit=calendar_limit)
+        if comparisons:
+            # Compare several Brazilian origins for the same China component before details.
+            round_number = int(state["cursors"].get("comparison_round", 1))
+            exploration = selected if round_number % 2 == 0 else choices[:1]
+            choices = comparisons + [q for q in exploration
+                                     if q.key not in {item.key for item in comparisons}][:1]
+        else:
+            followups = promising_followups(config, state)
+            if followups and next_cursor % 2 == 0:
+                cursor = int(state["cursors"].get("complement_followup", 0))
+                choices = [followups[cursor % len(followups)]]
+                state["cursors"]["complement_followup"] = cursor + 1
+            choices = choices[:1] + selected
     return choices
+
+
+def comparison_queries(config: WatcherConfig, state: dict[str, Any], *,
+                       calendar_limit: int | None = None) -> list[PlannedQuery]:
+    fares = fresh_fares(state["fares"].values(), config)
+    anchors = [(fare, complement_suggestions(fare, fares, config))
+               for fare in sorted(fares, key=cost) if is_inner(fare, config)]
+    anchors = [(fare, options) for fare, options in anchors if options]
+    if not anchors:
+        return []
+    origins = sorted(config.origins, key=lambda origin: origin.role != "primary")
+    batch = min(config.journey.comparison_origins_per_cycle, len(origins),
+                calendar_limit or config.schedule.serpapi_cycle_query_limit)
+    tick = int(state["cursors"].get("comparison_round", 0))
+    anchor_key = state["cursors"].get("comparison_anchor")
+    def identity(fare):
+        return f"{fare.origin}:{fare.destination}:{fare.departure_date}:{fare.return_date}"
+    start = int(state["cursors"].get("comparison_origin_offset", 0))
+    anchor_round = int(state["cursors"].get("comparison_anchor_round", 0))
+    if start and anchor_key:
+        anchors.sort(key=lambda pair: identity(pair[0]) != anchor_key)
+        anchor, options = anchors[0]
+    else:
+        anchor, options = anchors[anchor_round % len(anchors)]
+    chosen = origins[start:start + batch]
+    result = []
+    for origin in chosen:
+        item = next((item for item in options if item.origin == origin.code), None)
+        if item is None:
+            continue
+        query = PlannedQuery("serpapi", item.origin, item.destination,
+            item.departure.isoformat(), item.departure.isoformat(),
+            trip_days=(item.returned - item.departure).days, query_type="calendar",
+            price_limit_brl=str(item.remaining_brl))
+        expiry = state["query_cache"].get(query.key)
+        if not expiry or expiry <= datetime.now(UTC).isoformat():
+            result.append(query)
+    next_origin = start + len(chosen)
+    state["cursors"]["comparison_origin_offset"] = next_origin % len(origins)
+    if next_origin >= len(origins):
+        state["cursors"]["comparison_anchor_round"] = anchor_round + 1
+    state["cursors"]["comparison_round"] = tick + 1
+    state["cursors"]["comparison_anchor"] = identity(anchor)
+    return result
+
+
+def serpapi_cycle_allowance(config: WatcherConfig, state: dict[str, Any], *,
+                            manual: bool = False, now: datetime | None = None,
+                            provider_remaining: int | None = None) -> int:
+    now = now or datetime.now(UTC)
+    remaining = max(0, config.schedule.serpapi_max_queries_per_month
+                    - serapi_queries_used(state, now.strftime("%Y-%m")))
+    if provider_remaining is not None:
+        remaining = min(remaining, max(0, provider_remaining))
+    limit = config.schedule.serpapi_cycle_query_limit
+    if manual:
+        return min(limit, remaining)
+    days = calendar.monthrange(now.year, now.month)[1] - now.day + 1
+    paced = max(0, remaining - config.schedule.serpapi_manual_reserve) // days
+    return min(limit, paced // config.schedule.serpapi_cycles_per_day)
 
 
 def promising_followups(config: WatcherConfig, state: dict[str, Any]) -> list[PlannedQuery]:

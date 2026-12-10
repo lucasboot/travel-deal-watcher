@@ -171,7 +171,7 @@ Na aba **Actions**:
 2. Abra **Monitor → Run workflow**, selecione a branch `main` e o modo `digest`. Confira a entrega no Telegram e o passo `Persist sanitized state`.
 3. Rode **Monitor** com modo `source-check`. Confira os logs e `validation` em `data/state.json` na branch `watcher-state`.
 4. Depois da validação, rode **Monitor** com modo `due`. Confira consultas, falhas e gravação do estado.
-5. Acompanhe as próximas execuções agendadas na aba Actions. O cron solicita uma rodada a cada 3 horas; a aplicação aplica os intervalos de cada tarefa: promoções a cada 3 horas, Travelpayouts a cada 6 horas e SerpApi a cada 12 horas, respeitando cache, cotas e validação das fontes.
+5. Acompanhe as próximas execuções agendadas na aba Actions. O cron solicita uma rodada a cada 3 horas; a aplicação aplica os intervalos de cada tarefa: promoções a cada 3 horas, Travelpayouts a cada 6 horas e SerpApi a cada 24 horas, respeitando cache, cotas e validação das fontes.
 
 Cada comando local executa um ciclo e termina; ele não fica monitorando em segundo plano. Para monitoramento contínuo, use o agendamento do Actions.
 

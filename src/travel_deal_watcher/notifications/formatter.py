@@ -5,7 +5,8 @@ from decimal import Decimal
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
-from ..complements import complement_suggestions, fresh_fares, is_inner
+from ..complements import INCOMPLETE, complement_suggestions, fresh_fares, is_inner
+from ..itineraries import evaluate_itinerary
 from ..models import FareObservation, PromotionPost, WatcherConfig
 from .flight_links import google_flights_url
 
@@ -395,35 +396,47 @@ def format_daily_digest(
     if config is not None and config.journey.enabled:
         fares = fresh_fares(fares, config)
         pool = fresh_fares(pool, config)
-    offers = []
+    candidates = []
+    pending = 0
     for fare in sorted(fares, key=lambda item: item.price_per_person):
         complement = None
-        if config is not None and config.journey.enabled and is_inner(fare, config):
-            suggestions = complement_suggestions(fare, pool, config)
-            if not suggestions:
+        assessment = None
+        if config is not None and config.journey.enabled:
+            if is_inner(fare, config):
+                suggestions = complement_suggestions(fare, pool, config)
+                priced = [item for item in suggestions if item.fare is not None]
+                if not priced:
+                    pending += 1
+                    continue
+                complement = priced[0]
+                assessment = complement.assessment
+            elif (fare.origin in {origin.code for origin in config.origins}
+                    and fare.destination in config.journey.destination_priority):
+                assessment = evaluate_itinerary([fare], config)
+                if set(assessment.issues) - INCOMPLETE:
+                    continue
+            else:
+                # An isolated Brazil-Europe fare is not a priced journey to China.
                 continue
-            complement = suggestions[0]
         block = _fare_block(fare)
         if complement is not None:
-            # Keep the short Brazil link next to the component's summary and search link.
             head, details = block.split("\n\nDetalhes", 1)
-            block = (
-                head
-                + "\n\n"
-                + _complement_line(complement, config.journey.home_airport)
-                + "\n\nDetalhes"
-                + details
-            )
-        offers.append(block)
-        if len(offers) == 10:
-            break
+            block = head + "\n\n" + _complement_line(
+                complement, config.journey.home_airport) + "\n\nDetalhes" + details
+        rank = ((not assessment.recommended, -assessment.score, assessment.total_brl)
+                if assessment is not None else (True, 0, fare.price_per_person))
+        candidates.append((rank, block))
+    offers = [block for _, block in sorted(candidates, key=lambda item: item[0])[:10]]
     if offers:
         blocks.append("Preços observados/indicativos — confirme disponibilidade no vendedor.")
         blocks.extend(offers)
+    if pending:
+        blocks.append(f"Em análise: {pending} componentes para a China ainda sem tarifa "
+                      "complementar compatível no orçamento. Não são ofertas completas.")
     if promotions:
         blocks.append("Publicações recentes ainda não verificadas:")
         blocks.extend(format_promotion(post) for post in promotions[:10])
-    if not offers and not promotions:
+    if not offers and not promotions and not pending:
         blocks.append("Nenhuma oportunidade nova registrada no período.")
     return "\n\n".join(blocks)
 
