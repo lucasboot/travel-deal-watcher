@@ -241,7 +241,13 @@
     }
   },
   "promotions": {},
-  "deliveries": {},
+  "deliveries": {
+    "telegram-test:be42a4d8dc51476f83383b81bc9bd11f:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-10T13:17:50.389807+00:00",
+      "detail": null
+    }
+  },
   "last_alert_prices": {},
   "validation": {
     "travelpayouts": {
