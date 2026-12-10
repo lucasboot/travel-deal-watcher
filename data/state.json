@@ -2,7 +2,7 @@
   "schema_version": 1,
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
-    "daily_digest": "2026-12-10T14:11:00.616263+00:00",
+    "daily_digest": "2026-12-10T14:36:02.934706+00:00",
     "serpapi": "2026-12-10T14:30:54.686735+00:00"
   },
   "cursors": {
@@ -4708,6 +4708,11 @@
     "opportunity:12a97c823aa92bdcdf329a79:2dbae425ac08562f:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-10T14:31:15.415464+00:00",
+      "detail": null
+    },
+    "digest:2026-12-10:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-10T14:36:03.517002+00:00",
       "detail": null
     }
   },
