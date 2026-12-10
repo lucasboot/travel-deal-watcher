@@ -21,7 +21,7 @@ from .notifications.formatter import (
     format_opportunity,
     format_promotion,
 )
-from .notifications.telegram import DeliveryResult, TelegramNotifier
+from .notifications.telegram import DeliveryResult, TelegramNotifier, split_message
 from .planner import (
     PlannedQuery,
     candidate_month_pairs,
@@ -761,18 +761,7 @@ async def _deliver(
     message: str,
 ) -> DeliveryOutcome:
     if len(message.encode("utf-16-le")) // 2 > 4000:
-        parts = []
-        current = ""
-        units = 0
-        for character in message:
-            size = len(character.encode("utf-16-le")) // 2
-            if units + size > 3800:
-                parts.append(current)
-                current, units = "", 0
-            current += character
-            units += size
-        if current:
-            parts.append(current)
+        parts = split_message(message)
         delivered = True
         newly_sent = False
         for index, part in enumerate(parts, 1):

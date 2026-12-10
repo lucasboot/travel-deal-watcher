@@ -13,6 +13,32 @@ import httpx
 LOGGER = logging.getLogger(__name__)
 
 
+def split_message(message: str, max_units: int = 3800) -> list[str]:
+    """Keep lines (especially clickable URLs) intact within Telegram's UTF-16 limit."""
+    parts = []
+    current = ""
+    units = 0
+    for line in message.splitlines(keepends=True):
+        line_units = len(line.encode("utf-16-le")) // 2
+        if line_units <= max_units:
+            if units + line_units > max_units:
+                parts.append(current)
+                current, units = "", 0
+            current += line
+            units += line_units
+        else:
+            for character in line:
+                size = len(character.encode("utf-16-le")) // 2
+                if units + size > max_units:
+                    parts.append(current)
+                    current, units = "", 0
+                current += character
+                units += size
+    if current:
+        parts.append(current)
+    return parts
+
+
 @dataclass(frozen=True)
 class DeliveryResult:
     recipient_key: str

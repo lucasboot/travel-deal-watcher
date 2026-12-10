@@ -238,3 +238,21 @@ Também apaga os contadores locais; isso não reinicia as cotas do provedor.
 Um resultado `sent` no `telegram-test` significa que a API aceitou a mensagem
 para o destino configurado em `TELEGRAM_CHAT_IDS`, não que o usuário confirmou
 a visualização no chat esperado.
+
+## Apresentação das mensagens
+
+Alertas e resumos separam cada passagem em blocos: cidades e aeroportos da ida e
+volta, período, valor por pessoa e link, seguidos dos detalhes logísticos.
+`11/10/2027 a 25/10/2027 (14 dias)` conta a diferença entre a saída na ida e a
+saída na volta. A chegada final aparece em outro período quando os horários
+necessários estão disponíveis. Somente ida mostra apenas a data de saída;
+stopovers continuam em noites.
+
+O link da fonte tem preferência. Sem ele, a mensagem oferece uma busca alternativa
+no Google Flights com rota e datas, sem garantir a mesma tarifa. Open-jaw e
+multidestinos oferecem buscas separadas de ida e volta quando falta um link
+completo. Publicações genéricas apontam para a publicação original, sem inventar
+datas. Mensagens longas são numeradas e divididas preservando linhas e links que
+cabem em uma parte. O modo `digest` permite conferir a apresentação com os dados
+já salvos, sem consumir consultas de voos; um resumo já enviado no dia continua
+sujeito à deduplicação.
