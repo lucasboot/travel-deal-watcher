@@ -4680,21 +4680,6 @@
       "updated_at": "2026-12-10T13:17:50.389807+00:00",
       "detail": null
     },
-    "digest:2026-12-10:part:1:telegram:c579fa81cb749a29774e": {
-      "status": "sent",
-      "updated_at": "2026-12-10T14:11:01.382822+00:00",
-      "detail": null
-    },
-    "digest:2026-12-10:part:2:telegram:c579fa81cb749a29774e": {
-      "status": "sent",
-      "updated_at": "2026-12-10T14:11:02.012028+00:00",
-      "detail": null
-    },
-    "digest:2026-12-10:part:3:telegram:c579fa81cb749a29774e": {
-      "status": "sent",
-      "updated_at": "2026-12-10T14:11:02.617638+00:00",
-      "detail": null
-    },
     "opportunity:46cc838d04d8f23896e2a03a:d70d99c1ff066cc8:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-10T14:29:41.245689+00:00",
