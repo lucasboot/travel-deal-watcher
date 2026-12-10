@@ -3,7 +3,9 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-10T14:36:02.934706+00:00",
-    "serpapi": "2026-12-10T14:30:54.686735+00:00"
+    "serpapi": "2026-12-10T14:30:54.686735+00:00",
+    "promotions": "2026-12-10T17:47:18.502909+00:00",
+    "travelpayouts": "2026-12-10T17:47:18.502909+00:00"
   },
   "cursors": {
     "serpapi": 2,
@@ -205,19 +207,7 @@
     "93f23f21abea8cb06264bd80a3c75bcd4f58ad6789917f90d4c09ecac1a87e4c": "2026-12-11T13:16:25.931046+00:00",
     "19c2dc74204df5365ef6491d60d893172b7512b74716f8ae8103a449bdcb0864": "2026-12-11T13:16:26.038000+00:00",
     "ffb298fbbec4e39a54f0a7f44ecfc94b0d693662c5fb353ed0158809786d15ef": "2026-12-11T13:16:26.281401+00:00",
-    "15aa91b3dfed339717f3668c6abbf30dd7507af235961057b9b2ff7a65c3c03a": "2026-12-11T13:16:26.825458+00:00",
-    "fd9999d5c0a493fb35c41a98b40ea9454c046e91e50e50d479b1647309413539": "2026-12-10T15:29:10.511567+00:00",
-    "644d401f4deffa5732874246128cb2988d8e95ec208060a72742e5d3a3572de9": "2026-12-10T15:29:12.768724+00:00",
-    "70e6acece137d5df07caabd09b0600ad62769ed0d569401f322e397964778b2e": "2026-12-10T15:29:17.703394+00:00",
-    "3b0eac7afbce44c355e50bee442f62c41e93e0539c3d145803bb543c9f8a0c3d": "2026-12-10T15:29:19.347679+00:00",
-    "06976ab0c79066c902d4f4ac96909730203e65d1e2cfb156ada7527e07b01eb3": "2026-12-10T15:29:28.675826+00:00",
-    "bfd0d577ead1e681bee036f2978addf200485977530fdad75cf620f7ecb9199c": "2026-12-10T15:29:28.675925+00:00",
-    "db0104e5d596959cea581e9df9bcefd7b5098875353351944367673cec0d030b": "2026-12-10T15:30:54.781496+00:00",
-    "df3fee95fcb7a8fdc152562cb8e0efa1f3812fd64fc71e1f1fe897e6efc16c5b": "2026-12-10T15:30:55.928607+00:00",
-    "680e6577f798e8dcbdb864aefcf22bdaffffaf828e3848ba93b5e4093f32b774": "2026-12-10T15:31:00.239226+00:00",
-    "5c94a179c6129eb55306616b196a4db771e958e413c1e3f399e1cfdb924bc5d6": "2026-12-10T15:31:02.598759+00:00",
-    "b8381af0d86e615a4a5957d66ea2540c52831010fc23da5b415dfb686ac9198f": "2026-12-10T15:31:04.085396+00:00",
-    "f7c758286bbd1c6e9a62d52683f1d3cce4e14f9392e249547a5b819dcacd0c13": "2026-12-10T15:31:04.085456+00:00"
+    "15aa91b3dfed339717f3668c6abbf30dd7507af235961057b9b2ff7a65c3c03a": "2026-12-11T13:16:26.825458+00:00"
   },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
@@ -4668,7 +4658,7 @@
       "title": "Turquia muito bom! Voos da Air France para Istambul a partir de R$ 3.655 ida e volta saindo de Salvador",
       "url": "https://www.melhoresdestinos.com.br/promocao/turquia-muito-bom-voos-air-france-istambul-3-655",
       "published_at": "2026-12-08T21:04:17Z",
-      "discovered_at": "2026-12-10T08:49:51.562720Z",
+      "discovered_at": "2026-12-10T17:47:18.882829Z",
       "destination_match": "istambul",
       "mentioned_price": "3655",
       "currency": "BRL"
@@ -4739,10 +4729,10 @@
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -4752,18 +4742,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -4815,45 +4853,70 @@
       "effective_brl": "9701",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "28.87",
+      "score": "17.27",
       "components": {
         "arrival": "0.00",
         "price": "3.04",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:desired"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "2a0db9a178aa3f6640d23428": {
       "key": "2a0db9a178aa3f6640d23428",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -4863,18 +4926,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -4926,45 +5037,70 @@
       "effective_brl": "9976",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "27.83",
+      "score": "16.23",
       "components": {
         "arrival": "0.00",
         "price": "2.00",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:desired"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "243daf0cd0919307c9325075": {
       "key": "243daf0cd0919307c9325075",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -4974,18 +5110,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5037,45 +5221,70 @@
       "effective_brl": "9987",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "27.78",
+      "score": "16.18",
       "components": {
         "arrival": "0.00",
         "price": "1.95",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:desired"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "e6ee9f3926ef7898876983da": {
       "key": "e6ee9f3926ef7898876983da",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -5085,18 +5294,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5148,156 +5405,70 @@
       "effective_brl": "9987",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "27.78",
+      "score": "16.18",
       "components": {
         "arrival": "0.00",
         "price": "1.95",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:desired"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
-    },
-    "07d3b45d80ea08bec1f516cf": {
-      "key": "07d3b45d80ea08bec1f516cf",
-      "strategy": "B",
-      "tickets": [
+      "connection_windows": [
         {
-          "observation_id": "serp-calendar:SSA:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:31:00.232609Z",
-          "source_found_at": null,
-          "origin": "SSA",
-          "destination": "FCO",
-          "departure_date": "2027-10-11",
-          "return_date": "2027-10-31",
-          "total_price": "5245",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
-          "baggage_notes": [],
-          "link": null,
-          "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
-          ],
-          "viable_stopover_airports": [],
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
           "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
+          "airport_change": false
         },
         {
-          "observation_id": "serp-calendar:FCO:SZX:2027-10-14:2027-10-28",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621411Z",
-          "source_found_at": null,
-          "origin": "FCO",
-          "destination": "SZX",
-          "departure_date": "2027-10-14",
-          "return_date": "2027-10-28",
-          "total_price": "4890",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
-          "baggage_notes": [],
-          "link": null,
-          "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
-          ],
-          "viable_stopover_airports": [],
+          "airport": "FCO",
+          "hours": "453.25",
           "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
         }
       ],
-      "total_brl": "10135",
-      "effective_brl": "10135",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "27.22",
-      "components": {
-        "arrival": "0.00",
-        "price": "1.39",
-        "destination": "0.00",
-        "origin": "0.00",
-        "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
-        "access": "5.00",
-        "quality": "0.83"
-      },
-      "reasons": [
-        "budget_tier:maximum"
-      ],
-      "issues": [
-        "indicative_price",
-        "mandatory_costs_unverified",
-        "ticket_details_missing",
-        "airport_local_times_missing"
-      ],
-      "warnings": [
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [],
-      "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "12a97c823aa92bdcdf329a79": {
       "key": "12a97c823aa92bdcdf329a79",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -5307,18 +5478,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5370,45 +5589,70 @@
       "effective_brl": "10141",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "27.20",
+      "score": "15.60",
       "components": {
         "arrival": "0.00",
         "price": "1.37",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "fdcb0ebd1f63a58e7a6f58ae": {
       "key": "fdcb0ebd1f63a58e7a6f58ae",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -5418,18 +5662,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5481,45 +5773,70 @@
       "effective_brl": "10141",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "27.20",
+      "score": "15.60",
       "components": {
         "arrival": "0.00",
         "price": "1.37",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "b7b60eff402fb9a07ccff988": {
       "key": "b7b60eff402fb9a07ccff988",
       "strategy": "B",
       "tickets": [
         {
-          "observation_id": "serp-calendar:REC:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:29:17.680616Z",
+          "observation_id": "serp:REC:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:29:40.729357Z",
           "source_found_at": null,
           "origin": "REC",
           "destination": "FCO",
@@ -5529,18 +5846,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 795,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-11T17:00:00",
+              "arrival_at": "2027-10-12T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T08:45:00",
+              "arrival_at": "2027-10-12T11:15:00",
+              "airline": "Iberia",
+              "flight_number": "IB 647",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-10-31T07:30:00",
+              "arrival_at": "2027-10-31T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-10-31T12:05:00",
+              "arrival_at": "2027-10-31T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 160
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5592,51 +5957,160 @@
       "effective_brl": "10296",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "26.61",
+      "score": "15.01",
       "components": {
         "arrival": "0.00",
         "price": "0.78",
         "destination": "0.00",
-        "origin": "0.00",
+        "origin": "5.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "2.48",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:453.25h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "2.6666666666666665",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "453.25",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
-    "fe5059ba2e82962d27d4112c": {
-      "key": "fe5059ba2e82962d27d4112c",
-      "strategy": "B",
+    "07d3b45d80ea08bec1f516cf": {
+      "key": "07d3b45d80ea08bec1f516cf",
+      "strategy": "B+E",
       "tickets": [
         {
-          "observation_id": "serp-calendar:SSA:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:31:00.232609Z",
+          "observation_id": "serp:SSA:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:31:14.089969Z",
           "source_found_at": null,
           "origin": "SSA",
           "destination": "FCO",
           "departure_date": "2027-10-11",
           "return_date": "2027-10-31",
           "total_price": "5245",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 1150,
+          "duration_return_minutes": 1425,
+          "segments_outbound": [
+            {
+              "origin": "SSA",
+              "destination": "CDG",
+              "departure_at": "2027-10-11T17:30:00",
+              "arrival_at": "2027-10-12T08:15:00",
+              "airline": "Air France",
+              "flight_number": "AF 465",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T15:35:00",
+              "arrival_at": "2027-10-12T17:40:00",
+              "airline": "Air France",
+              "flight_number": "AF 1604",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "CDG",
+              "departure_at": "2027-10-31T20:45:00",
+              "arrival_at": "2027-10-31T23:00:00",
+              "airline": "Air France",
+              "flight_number": "AF 1405",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "SSA",
+              "departure_at": "2027-11-01T10:20:00",
+              "arrival_at": "2027-11-01T16:30:00",
+              "airline": "Air France",
+              "flight_number": "AF 562",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 440
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 680
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDU1NBcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNTU0FAAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp-calendar:FCO:SZX:2027-10-14:2027-10-28",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-10T08:50:06.621411Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "SZX",
+          "departure_date": "2027-10-14",
+          "return_date": "2027-10-28",
+          "total_price": "4890",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -5652,6 +6126,154 @@
           "link": null,
           "notes": [
             "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "10135",
+      "effective_brl": "10135",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "9.79",
+      "components": {
+        "arrival": "0.00",
+        "price": "1.39",
+        "destination": "0.00",
+        "origin": "0.00",
+        "stopover": "0.00",
+        "duration": "1.65",
+        "connections": "1.25",
+        "protection": "0.00",
+        "access": "5.00",
+        "quality": "0.50"
+      },
+      "reasons": [
+        "budget_tier:maximum"
+      ],
+      "issues": [
+        "mandatory_costs_unverified",
+        "indicative_price",
+        "ticket_details_missing",
+        "unsafe_connection",
+        "china_visit_missing"
+      ],
+      "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:460.0833333333333h",
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [
+        {
+          "airport": "CDG",
+          "hours": "7.333333333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "460.0833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "CDG",
+          "hours": "11.333333333333334",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ SSA: externo; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
+    },
+    "fe5059ba2e82962d27d4112c": {
+      "key": "fe5059ba2e82962d27d4112c",
+      "strategy": "B+E",
+      "tickets": [
+        {
+          "observation_id": "serp:SSA:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:31:14.089969Z",
+          "source_found_at": null,
+          "origin": "SSA",
+          "destination": "FCO",
+          "departure_date": "2027-10-11",
+          "return_date": "2027-10-31",
+          "total_price": "5245",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 1150,
+          "duration_return_minutes": 1425,
+          "segments_outbound": [
+            {
+              "origin": "SSA",
+              "destination": "CDG",
+              "departure_at": "2027-10-11T17:30:00",
+              "arrival_at": "2027-10-12T08:15:00",
+              "airline": "Air France",
+              "flight_number": "AF 465",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T15:35:00",
+              "arrival_at": "2027-10-12T17:40:00",
+              "airline": "Air France",
+              "flight_number": "AF 1604",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "CDG",
+              "departure_at": "2027-10-31T20:45:00",
+              "arrival_at": "2027-10-31T23:00:00",
+              "airline": "Air France",
+              "flight_number": "AF 1405",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "SSA",
+              "departure_at": "2027-11-01T10:20:00",
+              "arrival_at": "2027-11-01T16:30:00",
+              "airline": "Air France",
+              "flight_number": "AF 562",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 440
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 680
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDU1NBcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNTU0FAAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5703,45 +6325,70 @@
       "effective_brl": "10410",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "26.17",
+      "score": "8.74",
       "components": {
         "arrival": "0.00",
         "price": "0.34",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "1.65",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:460.0833333333333h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "CDG",
+          "hours": "7.333333333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "460.0833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "CDG",
+          "hours": "11.333333333333334",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ SSA: externo; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "05806902b538ae409a057d26": {
       "key": "05806902b538ae409a057d26",
-      "strategy": "B",
+      "strategy": "B+E",
       "tickets": [
         {
-          "observation_id": "serp-calendar:SSA:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:31:00.232609Z",
+          "observation_id": "serp:SSA:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:31:14.089969Z",
           "source_found_at": null,
           "origin": "SSA",
           "destination": "FCO",
@@ -5751,18 +6398,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 1150,
+          "duration_return_minutes": 1425,
+          "segments_outbound": [
+            {
+              "origin": "SSA",
+              "destination": "CDG",
+              "departure_at": "2027-10-11T17:30:00",
+              "arrival_at": "2027-10-12T08:15:00",
+              "airline": "Air France",
+              "flight_number": "AF 465",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T15:35:00",
+              "arrival_at": "2027-10-12T17:40:00",
+              "airline": "Air France",
+              "flight_number": "AF 1604",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "CDG",
+              "departure_at": "2027-10-31T20:45:00",
+              "arrival_at": "2027-10-31T23:00:00",
+              "airline": "Air France",
+              "flight_number": "AF 1405",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "SSA",
+              "departure_at": "2027-11-01T10:20:00",
+              "arrival_at": "2027-11-01T16:30:00",
+              "airline": "Air France",
+              "flight_number": "AF 562",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 440
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 680
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDU1NBcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNTU0FAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5814,45 +6509,70 @@
       "effective_brl": "10421",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "26.13",
+      "score": "8.70",
       "components": {
         "arrival": "0.00",
         "price": "0.30",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "1.65",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:460.0833333333333h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "CDG",
+          "hours": "7.333333333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "460.0833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "CDG",
+          "hours": "11.333333333333334",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ SSA: externo; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     },
     "df0bf1fa03d830a4340c7f83": {
       "key": "df0bf1fa03d830a4340c7f83",
-      "strategy": "B",
+      "strategy": "B+E",
       "tickets": [
         {
-          "observation_id": "serp-calendar:SSA:FCO:2027-10-11:2027-10-31",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T14:31:00.232609Z",
+          "observation_id": "serp:SSA:FCO:2027-10-11:2027-10-31",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-10T14:31:14.089969Z",
           "source_found_at": null,
           "origin": "SSA",
           "destination": "FCO",
@@ -5862,18 +6582,66 @@
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 1150,
+          "duration_return_minutes": 1425,
+          "segments_outbound": [
+            {
+              "origin": "SSA",
+              "destination": "CDG",
+              "departure_at": "2027-10-11T17:30:00",
+              "arrival_at": "2027-10-12T08:15:00",
+              "airline": "Air France",
+              "flight_number": "AF 465",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "FCO",
+              "departure_at": "2027-10-12T15:35:00",
+              "arrival_at": "2027-10-12T17:40:00",
+              "airline": "Air France",
+              "flight_number": "AF 1604",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "CDG",
+              "departure_at": "2027-10-31T20:45:00",
+              "arrival_at": "2027-10-31T23:00:00",
+              "airline": "Air France",
+              "flight_number": "AF 1405",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "CDG",
+              "destination": "SSA",
+              "departure_at": "2027-11-01T10:20:00",
+              "arrival_at": "2027-11-01T16:30:00",
+              "airline": "Air France",
+              "flight_number": "AF 562",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 440
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "CDG",
+              "duration_minutes": 680
+            }
+          ],
           "baggage_notes": [],
-          "link": null,
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTExagcIARIDU1NBcgcIARIDRkNPGh4SCjIwMjctMTAtMzFqBwgBEgNGQ09yBwgBEgNTU0FAAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
           "viable_stopover_airports": [],
           "protection": "unknown",
@@ -5925,35 +6693,60 @@
       "effective_brl": "10421",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "26.13",
+      "score": "8.70",
       "components": {
         "arrival": "0.00",
         "price": "0.30",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
+        "duration": "1.65",
+        "connections": "1.25",
+        "protection": "0.00",
         "access": "5.00",
-        "quality": "0.83"
+        "quality": "0.50"
       },
       "reasons": [
         "budget_tier:maximum"
       ],
       "issues": [
-        "indicative_price",
         "mandatory_costs_unverified",
+        "indicative_price",
         "ticket_details_missing",
-        "airport_local_times_missing"
+        "unsafe_connection",
+        "china_visit_missing"
       ],
       "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:460.0833333333333h",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
       "transfers": [],
-      "connection_windows": [],
-      "positioning": []
+      "connection_windows": [
+        {
+          "airport": "CDG",
+          "hours": "7.333333333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "460.0833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "CDG",
+          "hours": "11.333333333333334",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ SSA: externo; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
     }
   },
   "opportunity_alerts": {
