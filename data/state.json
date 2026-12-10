@@ -2945,16 +2945,6 @@
       "status": "sent",
       "updated_at": "2026-12-10T13:17:50.389807+00:00",
       "detail": null
-    },
-    "digest:2026-12-10:part:1:telegram:c579fa81cb749a29774e": {
-      "status": "sent",
-      "updated_at": "2026-12-10T13:51:41.690916+00:00",
-      "detail": null
-    },
-    "digest:2026-12-10:part:2:telegram:c579fa81cb749a29774e": {
-      "status": "sent",
-      "updated_at": "2026-12-10T13:51:42.340051+00:00",
-      "detail": null
     }
   },
   "last_alert_prices": {},
