@@ -256,3 +256,10 @@ datas. Mensagens longas são numeradas e divididas preservando linhas e links qu
 cabem em uma parte. O modo `digest` permite conferir a apresentação com os dados
 já salvos, sem consumir consultas de voos; um resumo já enviado no dia continua
 sujeito à deduplicação.
+
+Os links alternativos usam o parâmetro estruturado `tfs` do Google Flights para
+preencher aeroportos e datas; uma busca textual com `q` não é suficiente. O teste
+de regressão compara a codificação com um link de ida e volta confirmado pelo
+usuário. Links estruturados recebidos da fonte são preservados. O bloco de
+proteção, bagagem não informada, taxas, fonte e última verificação foi retirado dos
+detalhes por passagem; esses dados permanecem no estado e nas validações.

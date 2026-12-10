@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from base64 import urlsafe_b64decode
 from datetime import UTC, datetime
 from decimal import Decimal
 from urllib.parse import parse_qs, urlsplit
@@ -35,7 +36,7 @@ def fare():
         currency="BRL",
         passengers=1,
         cabin_class="economy",
-        link="https://www.google.com/travel/flights?exact-result=1",
+        link="https://example.com/booking?exact-result=1",
         duration_outbound_minutes=1110,
         transfers_outbound=1,
         segments_outbound=[
@@ -67,8 +68,15 @@ def test_fare_summary_route_period_link_before_details(fare):
     assert "\n\n🔗 Consultar passagem na fonte:\n" + fare.link in message
     assert message.index(fare.link) < message.index("Detalhes")
     assert "18h30 · 1 conexão" in message
-    assert "10/12/2026 10:00 (Fortaleza)" in message
-    assert "proteção não confirmada" in message
+    for removed in (
+        "Proteção:",
+        "Bagagem: condições não informadas",
+        "Taxas adicionais conhecidas por pessoa:",
+        "Taxas obrigatórias incluídas:",
+        "Fonte:",
+        "Última verificação:",
+    ):
+        assert removed not in message
     assert "recent_query" not in message
 
 
@@ -80,11 +88,16 @@ def test_open_jaw_fallback_searches_have_correct_routes_and_dates(fare):
     assert "↩️ Hong Kong (HKG) → São Paulo (GRU)" in message
     urls = [line for line in message.splitlines() if line.startswith("https://")]
     assert len(urls) == 2
-    queries = [parse_qs(urlsplit(url).query)["q"][0] for url in urls]
-    assert queries == [
-        "Flights from REC to SZX on 2027-10-11",
-        "Flights from HKG to GRU on 2027-10-25",
-    ]
+
+    def decode(url):
+        token = parse_qs(urlsplit(url).query)["tfs"][0]
+        return urlsafe_b64decode(token + "=" * (-len(token) % 4))
+
+    assert b"REC" in decode(urls[0]) and b"SZX" in decode(urls[0])
+    assert b"2027-10-11" in decode(urls[0])
+    assert b"HKG" in decode(urls[1]) and b"GRU" in decode(urls[1])
+    assert b"2027-10-25" in decode(urls[1])
+    assert all(decode(url).endswith(b"\x98\x01\x02") for url in urls)
     assert "mesma tarifa não garantida" in message
 
 
@@ -92,9 +105,11 @@ def test_round_trip_fallback_and_unsafe_link(fare):
     fare.link = "javascript:alert(1)"
     message = format_daily_digest([fare], [])
     url = next(line for line in message.splitlines() if line.startswith("https://"))
-    assert parse_qs(urlsplit(url).query)["q"] == [
-        "Flights from REC to SZX on 2027-10-11 returning 2027-10-25"
-    ]
+    token = parse_qs(urlsplit(url).query)["tfs"][0]
+    payload = urlsafe_b64decode(token + "=" * (-len(token) % 4))
+    assert b"2027-10-11" in payload and b"2027-10-25" in payload
+    assert payload.endswith(b"\x98\x01\x01")
+    assert "q" not in parse_qs(urlsplit(url).query)
     assert "javascript:" not in message
 
 
@@ -117,7 +132,7 @@ def test_missing_return_details_does_not_invent_final_arrival(fare):
     assert "(14 dias)" in message
     assert "Período com chegada final" not in message
     assert "Volta: duração não informada · conexões não informadas" in message
-    assert "Taxas obrigatórias incluídas: não confirmado" in message
+    assert "Taxas obrigatórias incluídas:" not in message
 
 
 def test_digest_separates_offers_and_preserves_links(fare):
@@ -208,4 +223,22 @@ def test_period_across_months_and_multi_city_fallback(fare):
     assert "20/10/2027 a 03/11/2027 (14 dias)" in message
     urls = [line for line in message.splitlines() if line.startswith("https://")]
     assert len(urls) == 2
-    assert "2027-11-03" in urls[-1]
+    token = parse_qs(urlsplit(urls[-1]).query)["tfs"][0]
+    assert b"2027-11-03" in urlsafe_b64decode(token + "=" * (-len(token) % 4))
+
+
+def test_existing_google_text_search_is_replaced_with_structured_search(fare):
+    fare.link = "https://www.google.com/travel/flights?q=Flights+from+REC+to+SZX"
+    message = format_daily_digest([fare], [])
+    assert fare.link not in message
+    assert "tfs=" in message
+    assert "Busca alternativa" in message
+
+
+def test_existing_structured_google_link_is_preserved(fare):
+    from travel_deal_watcher.notifications.formatter import _search_url
+
+    fare.link = _search_url(fare.origin, fare.destination, fare.departure_date, fare.return_date)
+    message = format_daily_digest([fare], [])
+    assert "Consultar passagem na fonte:\n" + fare.link in message
+    assert "Busca alternativa" not in message

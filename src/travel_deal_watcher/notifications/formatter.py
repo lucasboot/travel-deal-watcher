@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from decimal import Decimal
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 from ..models import FareObservation, PromotionPost
+from .flight_links import google_flights_url
 
 # Presentation labels only; unknown airports keep their IATA code.
 AIRPORT_CITIES = {
@@ -178,19 +179,31 @@ def _total_period(tickets: list[FareObservation]) -> str | None:
 
 
 def _search_url(
-    origin: str, destination: str, departure: date, returned: date | None = None
+    origin: str, destination: str, departure: date, returned: date | None = None, **preferences
 ) -> str:
-    query = f"Flights from {origin} to {destination} on {departure.isoformat()}"
-    if returned:
-        query += f" returning {returned.isoformat()}"
-    return "https://www.google.com/travel/flights?" + urlencode(
-        {"q": query, "curr": "BRL", "hl": "pt-BR"}
-    )
+    return google_flights_url(origin, destination, departure, returned, **preferences)
 
 
 def _links(fare: FareObservation) -> list[str]:
-    if fare.link and urlsplit(fare.link).scheme in {"http", "https"} and urlsplit(fare.link).netloc:
-        return ["🔗 Consultar passagem na fonte:", fare.link]
+    if fare.link:
+        try:
+            parsed = urlsplit(fare.link)
+            google_search = parsed.hostname in {"www.google.com", "google.com"} and (
+                parsed.path.startswith("/travel/flights")
+            )
+            if (
+                parsed.scheme in {"http", "https"}
+                and parsed.netloc
+                and (not google_search or parse_qs(parsed.query).get("tfs"))
+            ):
+                return ["🔗 Consultar passagem na fonte:", fare.link]
+        except ValueError:
+            pass
+    preferences = {
+        "passengers": fare.passengers,
+        "cabin_class": fare.cabin_class,
+        "currency": fare.currency,
+    }
     lines = ["🔎 Busca alternativa no Google Flights (mesma tarifa não garantida):"]
     open_jaw = (fare.return_origin or fare.destination) != fare.destination or (
         fare.return_destination or fare.origin
@@ -205,7 +218,7 @@ def _links(fare: FareObservation) -> list[str]:
                 fare.return_date,
             ),
         ):
-            lines.extend([f"{label}:", _search_url(origin, destination, departure)])
+            lines.extend([f"{label}:", _search_url(origin, destination, departure, **preferences)])
     else:
         lines.append(
             _search_url(
@@ -213,6 +226,7 @@ def _links(fare: FareObservation) -> list[str]:
                 fare.destination,
                 fare.departure_date,
                 None if fare.ticket_kind == "one_way" else fare.return_date,
+                **preferences,
             )
         )
     return lines
@@ -263,17 +277,6 @@ def _details(fare: FareObservation) -> list[str]:
             lines.append(
                 f"  Conexão em {_airport(layover.airport)}: {_duration(layover.duration_minutes)}"
             )
-    lines.extend(
-        [
-            f"Proteção: {_label(fare.protection)}",
-            "Bagagem: " + ("; ".join(fare.baggage_notes) or "condições não informadas"),
-            f"Taxas adicionais conhecidas por pessoa: {_money(fare.mandatory_extra_brl, fare.currency)}",
-            "Taxas obrigatórias incluídas: "
-            + {True: "sim", False: "não", None: "não confirmado"}[fare.mandatory_costs_included],
-            f"Fonte: {fare.source} · {_label(fare.confidence)}",
-            f"Última verificação: {_verified(fare.observed_at)}",
-        ]
-    )
     if fare.checked_baggage_brl is not None:
         lines.append(
             f"Bagagem despachada adicional por pessoa: "

@@ -252,7 +252,7 @@ def test_notification_explains_full_and_partial(config):
     result = evaluate_itinerary(nested(), config)
     message = format_opportunity(result)
     for text in ("completo recomendado", "Bilhete 1", "Bilhete 2", "2 noites", "Pontuação",
-                 "Fonte:", "Bagagem", "Posicionamento", "independentes"):
+                 "Bagagem", "Posicionamento", "independentes"):
         assert text in message
     result.recommended = False
     result.issues = ["mandatory_costs_unverified"]
