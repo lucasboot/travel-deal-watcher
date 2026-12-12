@@ -3,17 +3,17 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-12T12:00:33.977298+00:00",
-    "serpapi": "2026-12-11T15:00:30.186508+00:00",
-    "promotions": "2026-12-12T12:00:33.977298+00:00",
-    "travelpayouts": "2026-12-12T09:00:28.353510+00:00"
+    "serpapi": "2026-12-12T18:00:35.486586+00:00",
+    "promotions": "2026-12-12T18:00:35.486586+00:00",
+    "travelpayouts": "2026-12-12T18:00:35.486586+00:00"
   },
   "cursors": {
-    "serpapi": 3,
-    "one_way": 3,
-    "comparison_origin_offset": 3,
-    "comparison_round": 3,
+    "serpapi": 4,
+    "one_way": 4,
+    "comparison_origin_offset": 0,
+    "comparison_round": 4,
     "comparison_anchor": "FCO:SZX:2027-10-12:2027-10-26",
-    "comparison_anchor_round": 1
+    "comparison_anchor_round": 2
   },
   "query_log": [
     {
@@ -239,9 +239,42 @@
       "query_key": "bc7689308a409da9aa2b2b6833091ff06554c71baeb66e9f520af572d2b737e0",
       "status": "success",
       "created_at": "2026-12-11T15:00:50.254043+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "a0d36b9444b2c78b4db53f64f4162b9bf26f273e3c0746176851fc022c609270",
+      "status": "success",
+      "created_at": "2026-12-12T18:00:35.844464+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "e68fcc38a237b74b8f7e1a41806d391a0c0617ce7710ceea29cfcae81d484cb5",
+      "status": "success",
+      "created_at": "2026-12-12T18:00:36.924750+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "4524e295fccc0c4e94379e86f33a4bbe5be2322a95b374bc0c466dd5e5e924b1",
+      "status": "empty",
+      "created_at": "2026-12-12T18:00:45.149056+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "4d06e30fc4bf5f8f3b320966d3c253ec5f4641546b768b3f4861069ae8acd6a8",
+      "status": "empty",
+      "created_at": "2026-12-12T18:00:47.552475+00:00"
     }
   ],
-  "query_cache": {},
+  "query_cache": {
+    "a0d36b9444b2c78b4db53f64f4162b9bf26f273e3c0746176851fc022c609270": "2026-12-12T19:00:35.844464+00:00",
+    "e68fcc38a237b74b8f7e1a41806d391a0c0617ce7710ceea29cfcae81d484cb5": "2026-12-12T19:00:36.924750+00:00",
+    "4524e295fccc0c4e94379e86f33a4bbe5be2322a95b374bc0c466dd5e5e924b1": "2026-12-12T19:00:45.149056+00:00",
+    "4d06e30fc4bf5f8f3b320966d3c253ec5f4641546b768b3f4861069ae8acd6a8": "2026-12-12T19:00:47.552475+00:00"
+  },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -6072,6 +6105,94 @@
         "comparable_observations": 1,
         "median_price_per_person": null
       }
+    },
+    "serp-calendar:GIG:FCO:2027-10-09:2027-10-29@2026-12-12": {
+      "observation_id": "serp-calendar:GIG:FCO:2027-10-09:2027-10-29",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-12T18:00:36.916350Z",
+      "source_found_at": null,
+      "origin": "GIG",
+      "destination": "FCO",
+      "departure_date": "2027-10-09",
+      "return_date": "2027-10-29",
+      "total_price": "6244",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SSA:FCO:2027-10-09:2027-10-29@2026-12-12": {
+      "observation_id": "serp-calendar:SSA:FCO:2027-10-09:2027-10-29",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-12T18:00:45.140437Z",
+      "source_found_at": null,
+      "origin": "SSA",
+      "destination": "FCO",
+      "departure_date": "2027-10-09",
+      "return_date": "2027-10-29",
+      "total_price": "5711",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
     }
   },
   "promotions": {
@@ -6114,7 +6235,7 @@
       "title": "Europa com a Latam! Voos diretos para Lisboa, Madri, Roma e mais destinos a partir de R$ 3.797 ida e volta",
       "url": "https://www.melhoresdestinos.com.br/promocao/europa-com-a-latam-voos-diretos-11dez26",
       "published_at": "2026-12-11T14:39:49Z",
-      "discovered_at": "2026-12-12T12:00:34.197408Z",
+      "discovered_at": "2026-12-12T18:00:35.762827Z",
       "destination_match": "lisboa",
       "mentioned_price": "3797",
       "currency": "BRL"
