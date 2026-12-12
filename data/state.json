@@ -4,8 +4,8 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-11T12:00:31.510547+00:00",
     "serpapi": "2026-12-11T15:00:30.186508+00:00",
-    "promotions": "2026-12-12T03:00:25.935028+00:00",
-    "travelpayouts": "2026-12-12T03:00:25.935028+00:00"
+    "promotions": "2026-12-12T09:00:28.353510+00:00",
+    "travelpayouts": "2026-12-12T09:00:28.353510+00:00"
   },
   "cursors": {
     "serpapi": 3,
@@ -6114,7 +6114,7 @@
       "title": "Europa com a Latam! Voos diretos para Lisboa, Madri, Roma e mais destinos a partir de R$ 3.797 ida e volta",
       "url": "https://www.melhoresdestinos.com.br/promocao/europa-com-a-latam-voos-diretos-11dez26",
       "published_at": "2026-12-11T14:39:49Z",
-      "discovered_at": "2026-12-12T03:00:26.212608Z",
+      "discovered_at": "2026-12-12T09:00:28.584360Z",
       "destination_match": "lisboa",
       "mentioned_price": "3797",
       "currency": "BRL"
@@ -6277,13 +6277,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-14:2027-10-28",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621411Z",
+          "observed_at": "2026-12-11T15:00:50.238482Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-14",
           "return_date": "2027-10-28",
-          "total_price": "4890",
+          "total_price": "4914",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -6310,14 +6310,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "9701",
-      "effective_brl": "9701",
+      "total_brl": "9725",
+      "effective_brl": "9725",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "17.27",
+      "score": "17.18",
       "components": {
         "arrival": "0.00",
-        "price": "3.04",
+        "price": "2.95",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -6461,13 +6461,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-12:2027-10-26",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621449Z",
+          "observed_at": "2026-12-11T15:00:50.238538Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-12",
           "return_date": "2027-10-26",
-          "total_price": "5165",
+          "total_price": "5191",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -6494,14 +6494,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "9976",
-      "effective_brl": "9976",
+      "total_brl": "10002",
+      "effective_brl": "10002",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "16.23",
+      "score": "16.13",
       "components": {
         "arrival": "0.00",
-        "price": "2.00",
+        "price": "1.90",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -6512,7 +6512,7 @@
         "quality": "0.50"
       },
       "reasons": [
-        "budget_tier:desired"
+        "budget_tier:maximum"
       ],
       "issues": [
         "mandatory_costs_unverified",
@@ -6645,13 +6645,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-13:2027-10-27",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621568Z",
+          "observed_at": "2026-12-11T15:00:50.238759Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-13",
           "return_date": "2027-10-27",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -6678,14 +6678,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "9987",
-      "effective_brl": "9987",
+      "total_brl": "10012",
+      "effective_brl": "10012",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "16.18",
+      "score": "16.09",
       "components": {
         "arrival": "0.00",
-        "price": "1.95",
+        "price": "1.86",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -6696,7 +6696,7 @@
         "quality": "0.50"
       },
       "reasons": [
-        "budget_tier:desired"
+        "budget_tier:maximum"
       ],
       "issues": [
         "mandatory_costs_unverified",
@@ -6829,13 +6829,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-11:2027-10-25",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621545Z",
+          "observed_at": "2026-12-11T15:00:50.238716Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-11",
           "return_date": "2027-10-25",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -6862,14 +6862,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "9987",
-      "effective_brl": "9987",
+      "total_brl": "10012",
+      "effective_brl": "10012",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "16.18",
+      "score": "16.09",
       "components": {
         "arrival": "0.00",
-        "price": "1.95",
+        "price": "1.86",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -6880,7 +6880,7 @@
         "quality": "0.50"
       },
       "reasons": [
-        "budget_tier:desired"
+        "budget_tier:maximum"
       ],
       "issues": [
         "mandatory_costs_unverified",
@@ -7013,13 +7013,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-14:2027-10-28",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621411Z",
+          "observed_at": "2026-12-11T15:00:50.238482Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-14",
           "return_date": "2027-10-28",
-          "total_price": "4890",
+          "total_price": "4914",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7046,14 +7046,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10042",
-      "effective_brl": "10042",
+      "total_brl": "10066",
+      "effective_brl": "10066",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "15.98",
+      "score": "15.89",
       "components": {
         "arrival": "0.00",
-        "price": "1.74",
+        "price": "1.65",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -7197,13 +7197,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-17:2027-10-31",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621837Z",
+          "observed_at": "2026-12-11T15:00:50.239284Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-17",
           "return_date": "2027-10-31",
-          "total_price": "5330",
+          "total_price": "5357",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7230,14 +7230,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10141",
-      "effective_brl": "10141",
+      "total_brl": "10168",
+      "effective_brl": "10168",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "15.60",
+      "score": "15.49",
       "components": {
         "arrival": "0.00",
-        "price": "1.37",
+        "price": "1.26",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -7381,13 +7381,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-15:2027-10-29",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621812Z",
+          "observed_at": "2026-12-11T15:00:50.239237Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-15",
           "return_date": "2027-10-29",
-          "total_price": "5330",
+          "total_price": "5357",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7414,14 +7414,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10141",
-      "effective_brl": "10141",
+      "total_brl": "10168",
+      "effective_brl": "10168",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "15.60",
+      "score": "15.49",
       "components": {
         "arrival": "0.00",
-        "price": "1.37",
+        "price": "1.26",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -7565,13 +7565,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-16:2027-10-30",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621941Z",
+          "observed_at": "2026-12-11T15:00:50.239478Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-16",
           "return_date": "2027-10-30",
-          "total_price": "5485",
+          "total_price": "5512",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7598,14 +7598,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10296",
-      "effective_brl": "10296",
+      "total_brl": "10323",
+      "effective_brl": "10323",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "15.01",
+      "score": "14.90",
       "components": {
         "arrival": "0.00",
-        "price": "0.78",
+        "price": "0.67",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -7749,13 +7749,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-12:2027-10-26",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621449Z",
+          "observed_at": "2026-12-11T15:00:50.238538Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-12",
           "return_date": "2027-10-26",
-          "total_price": "5165",
+          "total_price": "5191",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7782,14 +7782,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10317",
-      "effective_brl": "10317",
+      "total_brl": "10343",
+      "effective_brl": "10343",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "14.94",
+      "score": "14.84",
       "components": {
         "arrival": "0.00",
-        "price": "0.70",
+        "price": "0.60",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -7933,13 +7933,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-13:2027-10-27",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621568Z",
+          "observed_at": "2026-12-11T15:00:50.238759Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-13",
           "return_date": "2027-10-27",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -7966,14 +7966,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10328",
-      "effective_brl": "10328",
+      "total_brl": "10353",
+      "effective_brl": "10353",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "14.90",
+      "score": "14.80",
       "components": {
         "arrival": "0.00",
-        "price": "0.66",
+        "price": "0.56",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -8117,13 +8117,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-11:2027-10-25",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621545Z",
+          "observed_at": "2026-12-11T15:00:50.238716Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-11",
           "return_date": "2027-10-25",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -8150,382 +8150,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10328",
-      "effective_brl": "10328",
+      "total_brl": "10353",
+      "effective_brl": "10353",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "14.90",
+      "score": "14.80",
       "components": {
         "arrival": "0.00",
-        "price": "0.66",
-        "destination": "0.00",
-        "origin": "5.00",
-        "stopover": "0.00",
-        "duration": "2.49",
-        "connections": "1.25",
-        "protection": "0.00",
-        "access": "5.00",
-        "quality": "0.50"
-      },
-      "reasons": [
-        "budget_tier:maximum"
-      ],
-      "issues": [
-        "mandatory_costs_unverified",
-        "indicative_price",
-        "ticket_details_missing",
-        "unsafe_connection",
-        "china_visit_missing"
-      ],
-      "warnings": [
-        "connection_protection_unknown",
-        "self_transfer:imigração, retirada de bagagem e novo check-in",
-        "long_connection_not_preferred_stopover:FCO:452.25h",
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [],
-      "transfers": [],
-      "connection_windows": [
-        {
-          "airport": "LIS",
-          "hours": "2.75",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "FCO",
-          "hours": "452.25",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "LIS",
-          "hours": "2.0833333333333335",
-          "protection": "unknown",
-          "airport_change": false
-        }
-      ],
-      "positioning": [
-        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
-      ]
-    },
-    "8cf60a5467d34bd2ee520517": {
-      "key": "8cf60a5467d34bd2ee520517",
-      "strategy": "B",
-      "tickets": [
-        {
-          "observation_id": "serp:REC:FCO:2027-10-09:2027-10-29",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-11T15:00:58.336405Z",
-          "source_found_at": null,
-          "origin": "REC",
-          "destination": "FCO",
-          "departure_date": "2027-10-09",
-          "return_date": "2027-10-29",
-          "total_price": "5152",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": 1,
-          "transfers_return": 1,
-          "duration_outbound_minutes": 800,
-          "duration_return_minutes": 775,
-          "segments_outbound": [
-            {
-              "origin": "REC",
-              "destination": "LIS",
-              "departure_at": "2027-10-09T22:25:00",
-              "arrival_at": "2027-10-10T10:00:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 12",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "LIS",
-              "destination": "FCO",
-              "departure_at": "2027-10-10T12:45:00",
-              "arrival_at": "2027-10-10T16:45:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 834",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "segments_return": [
-            {
-              "origin": "FCO",
-              "destination": "LIS",
-              "departure_at": "2027-10-29T13:00:00",
-              "arrival_at": "2027-10-29T15:10:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 833",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "LIS",
-              "destination": "REC",
-              "departure_at": "2027-10-29T17:15:00",
-              "arrival_at": "2027-10-29T20:55:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 11",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "layovers_outbound": [
-            {
-              "airport": "LIS",
-              "duration_minutes": 165
-            }
-          ],
-          "layovers_return": [
-            {
-              "airport": "LIS",
-              "duration_minutes": 125
-            }
-          ],
-          "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTA5agcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMjlqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
-          "notes": [
-            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        },
-        {
-          "observation_id": "serp-calendar:FCO:SZX:2027-10-15:2027-10-29",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621812Z",
-          "source_found_at": null,
-          "origin": "FCO",
-          "destination": "SZX",
-          "departure_date": "2027-10-15",
-          "return_date": "2027-10-29",
-          "total_price": "5330",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
-          "baggage_notes": [],
-          "link": null,
-          "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        }
-      ],
-      "total_brl": "10482",
-      "effective_brl": "10482",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "14.31",
-      "components": {
-        "arrival": "0.00",
-        "price": "0.07",
-        "destination": "0.00",
-        "origin": "5.00",
-        "stopover": "0.00",
-        "duration": "2.49",
-        "connections": "1.25",
-        "protection": "0.00",
-        "access": "5.00",
-        "quality": "0.50"
-      },
-      "reasons": [
-        "budget_tier:maximum"
-      ],
-      "issues": [
-        "mandatory_costs_unverified",
-        "indicative_price",
-        "ticket_details_missing",
-        "unsafe_connection",
-        "china_visit_missing"
-      ],
-      "warnings": [
-        "connection_protection_unknown",
-        "self_transfer:imigração, retirada de bagagem e novo check-in",
-        "long_connection_not_preferred_stopover:FCO:452.25h",
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [],
-      "transfers": [],
-      "connection_windows": [
-        {
-          "airport": "LIS",
-          "hours": "2.75",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "FCO",
-          "hours": "452.25",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "LIS",
-          "hours": "2.0833333333333335",
-          "protection": "unknown",
-          "airport_change": false
-        }
-      ],
-      "positioning": [
-        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
-      ]
-    },
-    "5154814cf903de1250bd84c9": {
-      "key": "5154814cf903de1250bd84c9",
-      "strategy": "B",
-      "tickets": [
-        {
-          "observation_id": "serp:REC:FCO:2027-10-09:2027-10-29",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-11T15:00:58.336405Z",
-          "source_found_at": null,
-          "origin": "REC",
-          "destination": "FCO",
-          "departure_date": "2027-10-09",
-          "return_date": "2027-10-29",
-          "total_price": "5152",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": 1,
-          "transfers_return": 1,
-          "duration_outbound_minutes": 800,
-          "duration_return_minutes": 775,
-          "segments_outbound": [
-            {
-              "origin": "REC",
-              "destination": "LIS",
-              "departure_at": "2027-10-09T22:25:00",
-              "arrival_at": "2027-10-10T10:00:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 12",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "LIS",
-              "destination": "FCO",
-              "departure_at": "2027-10-10T12:45:00",
-              "arrival_at": "2027-10-10T16:45:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 834",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "segments_return": [
-            {
-              "origin": "FCO",
-              "destination": "LIS",
-              "departure_at": "2027-10-29T13:00:00",
-              "arrival_at": "2027-10-29T15:10:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 833",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "LIS",
-              "destination": "REC",
-              "departure_at": "2027-10-29T17:15:00",
-              "arrival_at": "2027-10-29T20:55:00",
-              "airline": "Tap Air Portugal",
-              "flight_number": "TP 11",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "layovers_outbound": [
-            {
-              "airport": "LIS",
-              "duration_minutes": 165
-            }
-          ],
-          "layovers_return": [
-            {
-              "airport": "LIS",
-              "duration_minutes": 125
-            }
-          ],
-          "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTA5agcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTAtMjlqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
-          "notes": [
-            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        },
-        {
-          "observation_id": "serp-calendar:FCO:SZX:2027-10-10:2027-10-24",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621787Z",
-          "source_found_at": null,
-          "origin": "FCO",
-          "destination": "SZX",
-          "departure_date": "2027-10-10",
-          "return_date": "2027-10-24",
-          "total_price": "5330",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
-          "baggage_notes": [],
-          "link": null,
-          "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        }
-      ],
-      "total_brl": "10482",
-      "effective_brl": "10482",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "14.31",
-      "components": {
-        "arrival": "0.00",
-        "price": "0.07",
+        "price": "0.56",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -8669,13 +8301,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-14:2027-10-28",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621411Z",
+          "observed_at": "2026-12-11T15:00:50.238482Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-14",
           "return_date": "2027-10-28",
-          "total_price": "4890",
+          "total_price": "4914",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -8702,14 +8334,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10135",
-      "effective_brl": "10135",
+      "total_brl": "10159",
+      "effective_brl": "10159",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "9.79",
+      "score": "9.70",
       "components": {
         "arrival": "0.00",
-        "price": "1.39",
+        "price": "1.30",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
@@ -8853,13 +8485,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-12:2027-10-26",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621449Z",
+          "observed_at": "2026-12-11T15:00:50.238538Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-12",
           "return_date": "2027-10-26",
-          "total_price": "5165",
+          "total_price": "5191",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -8886,14 +8518,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10410",
-      "effective_brl": "10410",
+      "total_brl": "10436",
+      "effective_brl": "10436",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "8.74",
+      "score": "8.64",
       "components": {
         "arrival": "0.00",
-        "price": "0.34",
+        "price": "0.24",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
@@ -9037,13 +8669,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-13:2027-10-27",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621568Z",
+          "observed_at": "2026-12-11T15:00:50.238759Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-13",
           "return_date": "2027-10-27",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -9070,14 +8702,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10421",
-      "effective_brl": "10421",
+      "total_brl": "10446",
+      "effective_brl": "10446",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "8.70",
+      "score": "8.61",
       "components": {
         "arrival": "0.00",
-        "price": "0.30",
+        "price": "0.21",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
@@ -9221,13 +8853,13 @@
           "observation_id": "serp-calendar:FCO:SZX:2027-10-11:2027-10-25",
           "source": "serpapi_google_flights_calendar",
           "confidence": "cached_indicative",
-          "observed_at": "2026-12-10T08:50:06.621545Z",
+          "observed_at": "2026-12-11T15:00:50.238716Z",
           "source_found_at": null,
           "origin": "FCO",
           "destination": "SZX",
           "departure_date": "2027-10-11",
           "return_date": "2027-10-25",
-          "total_price": "5176",
+          "total_price": "5201",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -9254,14 +8886,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10421",
-      "effective_brl": "10421",
+      "total_brl": "10446",
+      "effective_brl": "10446",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "8.70",
+      "score": "8.61",
       "components": {
         "arrival": "0.00",
-        "price": "0.30",
+        "price": "0.21",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
