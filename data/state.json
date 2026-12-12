@@ -2,9 +2,9 @@
   "schema_version": 1,
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
-    "daily_digest": "2026-12-11T12:00:31.510547+00:00",
+    "daily_digest": "2026-12-12T12:00:33.977298+00:00",
     "serpapi": "2026-12-11T15:00:30.186508+00:00",
-    "promotions": "2026-12-12T09:00:28.353510+00:00",
+    "promotions": "2026-12-12T12:00:33.977298+00:00",
     "travelpayouts": "2026-12-12T09:00:28.353510+00:00"
   },
   "cursors": {
@@ -6114,7 +6114,7 @@
       "title": "Europa com a Latam! Voos diretos para Lisboa, Madri, Roma e mais destinos a partir de R$ 3.797 ida e volta",
       "url": "https://www.melhoresdestinos.com.br/promocao/europa-com-a-latam-voos-diretos-11dez26",
       "published_at": "2026-12-11T14:39:49Z",
-      "discovered_at": "2026-12-12T09:00:28.584360Z",
+      "discovered_at": "2026-12-12T12:00:34.197408Z",
       "destination_match": "lisboa",
       "mentioned_price": "3797",
       "currency": "BRL"
@@ -6164,6 +6164,11 @@
     "digest:2026-12-11:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-11T12:00:32.796361+00:00",
+      "detail": null
+    },
+    "digest:2026-12-12:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-12T12:00:35.324464+00:00",
       "detail": null
     }
   },
