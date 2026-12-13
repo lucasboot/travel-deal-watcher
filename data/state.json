@@ -3,13 +3,13 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-13T12:00:28.133221+00:00",
-    "serpapi": "2026-12-12T18:00:35.486586+00:00",
-    "promotions": "2026-12-13T18:00:27.368616+00:00",
+    "serpapi": "2026-12-13T21:00:30.895859+00:00",
+    "promotions": "2026-12-13T21:00:30.895859+00:00",
     "travelpayouts": "2026-12-13T18:00:27.368616+00:00"
   },
   "cursors": {
-    "serpapi": 4,
-    "one_way": 4,
+    "serpapi": 5,
+    "one_way": 5,
     "comparison_origin_offset": 0,
     "comparison_round": 4,
     "comparison_anchor": "FCO:SZX:2027-10-12:2027-10-26",
@@ -267,9 +267,26 @@
       "query_key": "4d06e30fc4bf5f8f3b320966d3c253ec5f4641546b768b3f4861069ae8acd6a8",
       "status": "empty",
       "created_at": "2026-12-12T18:00:47.552475+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "905a57bc02e9bb588f906185497ffe8ae3ebce552816a71074d7c8df43abfbdf",
+      "status": "empty",
+      "created_at": "2026-12-13T21:00:31.388159+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "ed78a19263c5354409556642b7d3d85dfd450a3fdd55fdb9d6cd09d5b081550b",
+      "status": "empty",
+      "created_at": "2026-12-13T21:00:32.630999+00:00"
     }
   ],
-  "query_cache": {},
+  "query_cache": {
+    "905a57bc02e9bb588f906185497ffe8ae3ebce552816a71074d7c8df43abfbdf": "2026-12-13T22:00:31.388159+00:00",
+    "ed78a19263c5354409556642b7d3d85dfd450a3fdd55fdb9d6cd09d5b081550b": "2026-12-13T22:00:32.630999+00:00"
+  },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -6230,7 +6247,7 @@
       "title": "Europa com a Latam! Voos diretos para Lisboa, Madri, Roma e mais destinos a partir de R$ 3.797 ida e volta",
       "url": "https://www.melhoresdestinos.com.br/promocao/europa-com-a-latam-voos-diretos-11dez26",
       "published_at": "2026-12-11T14:39:49Z",
-      "discovered_at": "2026-12-13T18:00:27.563384Z",
+      "discovered_at": "2026-12-13T21:00:31.221585Z",
       "destination_match": "lisboa",
       "mentioned_price": "3797",
       "currency": "BRL"
