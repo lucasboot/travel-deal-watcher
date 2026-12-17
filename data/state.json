@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-16T12:00:59.267427+00:00",
     "serpapi": "2026-12-17T01:24:26.818520+00:00",
-    "promotions": "2026-12-17T00:00:34.275641+00:00",
+    "promotions": "2026-12-17T06:00:33.866182+00:00",
     "travelpayouts": "2026-12-17T01:24:26.818520+00:00"
   },
   "cursors": {
@@ -8782,6 +8782,28 @@
       "discovered_at": "2026-12-14T06:00:34.308733Z",
       "destination_match": "lisboa",
       "mentioned_price": "3797",
+      "currency": "BRL"
+    },
+    "md:0c91877a7ce1a4830987540bbb81dbbe83bf6b7fda95e961d63ad63814168dee": {
+      "promotion_id": "md:0c91877a7ce1a4830987540bbb81dbbe83bf6b7fda95e961d63ad63814168dee",
+      "source": "melhores_destinos_rss",
+      "title": "Itália 🇮🇹 Passagens aéreas para Milão, Roma e outras cidades a partir de R$ 3.565 ida e volta",
+      "url": "https://www.melhoresdestinos.com.br/promocao/passagens-aereas-italia-16-12-26",
+      "published_at": "2026-12-16T19:55:02Z",
+      "discovered_at": "2026-12-17T06:00:34.145116Z",
+      "destination_match": "milão",
+      "mentioned_price": "3565",
+      "currency": "BRL"
+    },
+    "md:62404c9ba723704651346b3237e6d6ad6e9c1918bf895261dc3ad2b7ba66d848": {
+      "promotion_id": "md:62404c9ba723704651346b3237e6d6ad6e9c1918bf895261dc3ad2b7ba66d848",
+      "source": "melhores_destinos_rss",
+      "title": "Espanha + China! Combine promos e viaje para Madri e Pequim desde R$ 6.525 ida e volta saindo de SP",
+      "url": "https://www.melhoresdestinos.com.br/promocao/espanha-china-madri-pequim-6525",
+      "published_at": "2026-12-16T17:56:10Z",
+      "discovered_at": "2026-12-17T06:00:34.145116Z",
+      "destination_match": "pequim",
+      "mentioned_price": "6525",
       "currency": "BRL"
     }
   },
