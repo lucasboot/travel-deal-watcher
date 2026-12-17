@@ -3,17 +3,18 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-16T12:00:59.267427+00:00",
-    "serpapi": "2026-12-16T00:00:39.157977+00:00",
+    "serpapi": "2026-12-17T01:24:26.818520+00:00",
     "promotions": "2026-12-17T00:00:34.275641+00:00",
-    "travelpayouts": "2026-12-16T18:54:56.368501+00:00"
+    "travelpayouts": "2026-12-17T01:24:26.818520+00:00"
   },
   "cursors": {
-    "serpapi": 7,
-    "one_way": 7,
+    "serpapi": 8,
+    "one_way": 8,
     "comparison_origin_offset": 3,
     "comparison_round": 5,
     "comparison_anchor": "CDG:SZX:2027-10-13:2027-10-27",
-    "comparison_anchor_round": 2
+    "comparison_anchor_round": 2,
+    "complement_followup": 1
   },
   "query_log": [
     {
@@ -337,9 +338,26 @@
       "query_key": "c87647df3d3dd85191b416bf1fddef3f891c284046e3fc29dc5d12b37407dbf4",
       "status": "success",
       "created_at": "2026-12-16T00:00:46.245378+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "4978d0bbc4469cd54d893be6a699dc253dc76529968004e83e9e438f8b433f4c",
+      "status": "empty",
+      "created_at": "2026-12-17T01:24:27.006882+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "77a4e9778a29053943d4c4788eb886f147e443e88f39911a5dd75b3b1c90c5bb",
+      "status": "empty",
+      "created_at": "2026-12-17T01:24:27.664003+00:00"
     }
   ],
-  "query_cache": {},
+  "query_cache": {
+    "4978d0bbc4469cd54d893be6a699dc253dc76529968004e83e9e438f8b433f4c": "2026-12-17T02:24:27.006882+00:00",
+    "77a4e9778a29053943d4c4788eb886f147e443e88f39911a5dd75b3b1c90c5bb": "2026-12-17T02:24:27.664003+00:00"
+  },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
