@@ -4,8 +4,8 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-18T11:14:26.209440+00:00",
     "serpapi": "2026-12-18T02:14:28.659805+00:00",
-    "promotions": "2026-12-18T15:00:38.959372+00:00",
-    "travelpayouts": "2026-12-18T12:00:32.822549+00:00"
+    "promotions": "2026-12-18T18:51:34.968447+00:00",
+    "travelpayouts": "2026-12-18T18:51:34.968447+00:00"
   },
   "cursors": {
     "serpapi": 9,
@@ -9992,7 +9992,7 @@
       "title": "Itália 🇮🇹 Passagens aéreas para Milão, Roma e outras cidades a partir de R$ 3.565 ida e volta",
       "url": "https://www.melhoresdestinos.com.br/promocao/passagens-aereas-italia-16-12-26",
       "published_at": "2026-12-16T19:55:02Z",
-      "discovered_at": "2026-12-18T15:00:39.328322Z",
+      "discovered_at": "2026-12-18T18:51:35.204846Z",
       "destination_match": "milão",
       "mentioned_price": "3565",
       "currency": "BRL"
@@ -10003,7 +10003,7 @@
       "title": "Espanha + China! Combine promos e viaje para Madri e Pequim desde R$ 6.525 ida e volta saindo de SP",
       "url": "https://www.melhoresdestinos.com.br/promocao/espanha-china-madri-pequim-6525",
       "published_at": "2026-12-16T17:56:10Z",
-      "discovered_at": "2026-12-18T15:00:39.328322Z",
+      "discovered_at": "2026-12-18T18:51:35.204846Z",
       "destination_match": "pequim",
       "mentioned_price": "6525",
       "currency": "BRL"
