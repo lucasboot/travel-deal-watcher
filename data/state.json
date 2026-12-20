@@ -2,7 +2,7 @@
   "schema_version": 1,
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
-    "daily_digest": "2026-12-19T12:00:33.909417+00:00",
+    "daily_digest": "2026-12-20T12:00:30.334096+00:00",
     "serpapi": "2026-12-20T06:00:37.010303+00:00",
     "promotions": "2026-12-20T09:00:51.501371+00:00",
     "travelpayouts": "2026-12-20T06:00:37.010303+00:00"
@@ -14761,6 +14761,11 @@
     "digest:2026-12-19:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-19T12:00:34.703024+00:00",
+      "detail": null
+    },
+    "digest:2026-12-20:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-20T12:00:30.995240+00:00",
       "detail": null
     }
   },
