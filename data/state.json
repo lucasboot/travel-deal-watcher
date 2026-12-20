@@ -4,8 +4,8 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-20T12:00:30.334096+00:00",
     "serpapi": "2026-12-20T06:00:37.010303+00:00",
-    "promotions": "2026-12-20T09:00:51.501371+00:00",
-    "travelpayouts": "2026-12-20T06:00:37.010303+00:00"
+    "promotions": "2026-12-20T14:27:41.561853+00:00",
+    "travelpayouts": "2026-12-20T14:27:41.561853+00:00"
   },
   "cursors": {
     "serpapi": 11,
@@ -14650,7 +14650,7 @@
       "title": "Espanha 🇪🇸 Passagens aéreas para Madri ou Barcelona a partir de R$ 3.451 ida e volta, com bagagem!",
       "url": "https://www.melhoresdestinos.com.br/promocao/passagens-aereas-espanha-madri-barcelona-18-12-26",
       "published_at": "2026-12-18T17:22:29Z",
-      "discovered_at": "2026-12-20T09:00:51.640140Z",
+      "discovered_at": "2026-12-20T14:27:41.711872Z",
       "destination_match": "madri",
       "mentioned_price": "3451",
       "currency": "BRL"
@@ -14661,7 +14661,7 @@
       "title": "Disney de Paris comemora 35 anos em 2027 com programação especial e nova atração de Up: Altas Aventuras",
       "url": "https://www.melhoresdestinos.com.br/disney-paris-programacao-especial-2027.html",
       "published_at": "2026-12-18T15:16:09Z",
-      "discovered_at": "2026-12-20T09:00:51.640140Z",
+      "discovered_at": "2026-12-20T14:27:41.711872Z",
       "destination_match": "paris",
       "mentioned_price": null,
       "currency": null
