@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-21T12:00:33.821585+00:00",
     "serpapi": "2026-12-21T08:48:36.419479+00:00",
-    "promotions": "2026-12-21T09:00:47.392330+00:00",
+    "promotions": "2026-12-21T15:00:34.426796+00:00",
     "travelpayouts": "2026-12-21T09:00:47.392330+00:00"
   },
   "cursors": {
@@ -16917,7 +16917,7 @@
       "title": "Espanha 🇪🇸 Passagens aéreas para Madri ou Barcelona a partir de R$ 3.451 ida e volta, com bagagem!",
       "url": "https://www.melhoresdestinos.com.br/promocao/passagens-aereas-espanha-madri-barcelona-18-12-26",
       "published_at": "2026-12-18T17:22:29Z",
-      "discovered_at": "2026-12-21T09:00:47.815252Z",
+      "discovered_at": "2026-12-21T15:00:34.624834Z",
       "destination_match": "madri",
       "mentioned_price": "3451",
       "currency": "BRL"
@@ -16928,7 +16928,7 @@
       "title": "Disney de Paris comemora 35 anos em 2027 com programação especial e nova atração de Up: Altas Aventuras",
       "url": "https://www.melhoresdestinos.com.br/disney-paris-programacao-especial-2027.html",
       "published_at": "2026-12-18T15:16:09Z",
-      "discovered_at": "2026-12-21T09:00:47.815252Z",
+      "discovered_at": "2026-12-21T15:00:34.624834Z",
       "destination_match": "paris",
       "mentioned_price": null,
       "currency": null
@@ -17083,6 +17083,21 @@
     "digest:2026-12-21:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-21T12:00:36.201248+00:00",
+      "detail": null
+    },
+    "opportunity:a990b3fd710886849f70d5f6:eabc495956d6cc25:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-21T15:00:35.184176+00:00",
+      "detail": null
+    },
+    "opportunity:fee2b232aa939c28b63a8e46:4fd2697fcf66bf6e:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-21T15:00:35.697547+00:00",
+      "detail": null
+    },
+    "opportunity:4af5b309fa91494210047884:cee448bd02ebbaa3:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-21T15:00:36.204200+00:00",
       "detail": null
     }
   },
@@ -18795,6 +18810,27 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-21T12:00:35.606608+00:00"
+    },
+    "a990b3fd710886849f70d5f6": {
+      "total_brl": "9930",
+      "score": "12.92",
+      "recommended": false,
+      "availability_rank": 4,
+      "sent_at": "2026-12-21T15:00:35.216502+00:00"
+    },
+    "fee2b232aa939c28b63a8e46": {
+      "total_brl": "10122",
+      "score": "12.13",
+      "recommended": false,
+      "availability_rank": 2,
+      "sent_at": "2026-12-21T15:00:35.729935+00:00"
+    },
+    "4af5b309fa91494210047884": {
+      "total_brl": "10332",
+      "score": "11.33",
+      "recommended": false,
+      "availability_rank": 2,
+      "sent_at": "2026-12-21T15:00:36.236555+00:00"
     }
   }
 }
