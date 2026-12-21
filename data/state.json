@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-20T12:00:30.334096+00:00",
     "serpapi": "2026-12-20T06:00:37.010303+00:00",
-    "promotions": "2026-12-21T00:00:36.099867+00:00",
+    "promotions": "2026-12-21T06:00:34.585338+00:00",
     "travelpayouts": "2026-12-21T03:00:35.292158+00:00"
   },
   "cursors": {
@@ -14650,7 +14650,7 @@
       "title": "Espanha 🇪🇸 Passagens aéreas para Madri ou Barcelona a partir de R$ 3.451 ida e volta, com bagagem!",
       "url": "https://www.melhoresdestinos.com.br/promocao/passagens-aereas-espanha-madri-barcelona-18-12-26",
       "published_at": "2026-12-18T17:22:29Z",
-      "discovered_at": "2026-12-21T00:00:36.493658Z",
+      "discovered_at": "2026-12-21T06:00:34.834332Z",
       "destination_match": "madri",
       "mentioned_price": "3451",
       "currency": "BRL"
@@ -14661,7 +14661,7 @@
       "title": "Disney de Paris comemora 35 anos em 2027 com programação especial e nova atração de Up: Altas Aventuras",
       "url": "https://www.melhoresdestinos.com.br/disney-paris-programacao-especial-2027.html",
       "published_at": "2026-12-18T15:16:09Z",
-      "discovered_at": "2026-12-21T00:00:36.493658Z",
+      "discovered_at": "2026-12-21T06:00:34.834332Z",
       "destination_match": "paris",
       "mentioned_price": null,
       "currency": null
@@ -14786,230 +14786,7 @@
       "reason": "complete round-trip details validated"
     }
   },
-  "opportunities": {
-    "8246bb9770db35814a12efea": {
-      "key": "8246bb9770db35814a12efea",
-      "strategy": "A",
-      "tickets": [
-        {
-          "observation_id": "serp:GIG:SZX:2027-10-13:2027-10-27",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-19T03:00:58.269639Z",
-          "source_found_at": null,
-          "origin": "GIG",
-          "destination": "SZX",
-          "departure_date": "2027-10-13",
-          "return_date": "2027-10-27",
-          "total_price": "9986",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": 2,
-          "transfers_return": 2,
-          "duration_outbound_minutes": 2855,
-          "duration_return_minutes": 2960,
-          "segments_outbound": [
-            {
-              "origin": "GIG",
-              "destination": "JFK",
-              "departure_at": "2027-10-13T21:55:00",
-              "arrival_at": "2027-10-14T06:55:00",
-              "airline": "Gol",
-              "flight_number": "G3 7000",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "JFK",
-              "destination": "AUH",
-              "departure_at": "2027-10-14T15:45:00",
-              "arrival_at": "2027-10-15T12:25:00",
-              "airline": "Etihad",
-              "flight_number": "EY 2",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "AUH",
-              "destination": "SZX",
-              "departure_at": "2027-10-15T21:05:00",
-              "arrival_at": "2027-10-16T08:30:00",
-              "airline": "Etihad",
-              "flight_number": "EY 892",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "segments_return": [
-            {
-              "origin": "SZX",
-              "destination": "AUH",
-              "departure_at": "2027-10-27T19:35:00",
-              "arrival_at": "2027-10-28T00:25:00",
-              "airline": "Etihad",
-              "flight_number": "EY 893",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "AUH",
-              "destination": "JFK",
-              "departure_at": "2027-10-28T09:40:00",
-              "arrival_at": "2027-10-28T16:00:00",
-              "airline": "Etihad",
-              "flight_number": "EY 3",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "JFK",
-              "destination": "GIG",
-              "departure_at": "2027-10-28T23:00:00",
-              "arrival_at": "2027-10-29T09:55:00",
-              "airline": "Gol",
-              "flight_number": "G3 7001",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "layovers_outbound": [
-            {
-              "airport": "JFK",
-              "duration_minutes": 530
-            },
-            {
-              "airport": "AUH",
-              "duration_minutes": 520
-            }
-          ],
-          "layovers_return": [
-            {
-              "airport": "AUH",
-              "duration_minutes": 555
-            },
-            {
-              "airport": "JFK",
-              "duration_minutes": 420
-            }
-          ],
-          "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTEzagcIARIDR0lHcgcIARIDU1pYGh4SCjIwMjctMTAtMjdqBwgBEgNTWlhyBwgBEgNHSUdAAUgBcAGYAQE&tfu=EgIIAg",
-          "notes": [
-            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        }
-      ],
-      "total_brl": "9986",
-      "effective_brl": "9986",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "28.21",
-      "components": {
-        "arrival": "0.00",
-        "price": "1.96",
-        "destination": "0.00",
-        "origin": "0.00",
-        "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
-        "access": "5.00",
-        "quality": "1.25"
-      },
-      "reasons": [
-        "budget_tier:desired"
-      ],
-      "issues": [
-        "mandatory_costs_unverified",
-        "airport_local_times_missing"
-      ],
-      "warnings": [
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [],
-      "transfers": [],
-      "connection_windows": [],
-      "positioning": []
-    },
-    "19a11405acb8e6822f9e0ce8": {
-      "key": "19a11405acb8e6822f9e0ce8",
-      "strategy": "A",
-      "tickets": [
-        {
-          "observation_id": "serp-calendar:GIG:SZX:2027-10-15:2027-10-29",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-19T03:00:38.737980Z",
-          "source_found_at": null,
-          "origin": "GIG",
-          "destination": "SZX",
-          "departure_date": "2027-10-15",
-          "return_date": "2027-10-29",
-          "total_price": "10091",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": null,
-          "transfers_return": null,
-          "duration_outbound_minutes": null,
-          "duration_return_minutes": null,
-          "segments_outbound": [],
-          "segments_return": [],
-          "layovers_outbound": [],
-          "layovers_return": [],
-          "baggage_notes": [],
-          "link": null,
-          "notes": [
-            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        }
-      ],
-      "total_brl": "10091",
-      "effective_brl": "10091",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "27.39",
-      "components": {
-        "arrival": "0.00",
-        "price": "1.56",
-        "destination": "0.00",
-        "origin": "0.00",
-        "stopover": "0.00",
-        "duration": "5.00",
-        "connections": "5.00",
-        "protection": "10.00",
-        "access": "5.00",
-        "quality": "0.83"
-      },
-      "reasons": [
-        "budget_tier:maximum"
-      ],
-      "issues": [
-        "indicative_price",
-        "mandatory_costs_unverified",
-        "ticket_details_missing",
-        "airport_local_times_missing"
-      ],
-      "warnings": [
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [],
-      "transfers": [],
-      "connection_windows": [],
-      "positioning": []
-    }
-  },
+  "opportunities": {},
   "opportunity_alerts": {
     "46cc838d04d8f23896e2a03a": {
       "total_brl": "9701",
