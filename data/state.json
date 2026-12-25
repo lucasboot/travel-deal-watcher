@@ -4,8 +4,8 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-25T12:00:30.590805+00:00",
     "serpapi": "2026-12-25T12:00:30.590805+00:00",
-    "promotions": "2026-12-25T09:00:35.796938+00:00",
-    "travelpayouts": "2026-12-25T06:00:33.533875+00:00"
+    "promotions": "2026-12-25T15:00:40.479541+00:00",
+    "travelpayouts": "2026-12-25T15:00:40.479541+00:00"
   },
   "cursors": {
     "serpapi": 16,
@@ -620,13 +620,7 @@
       "created_at": "2026-12-25T12:00:36.875374+00:00"
     }
   ],
-  "query_cache": {
-    "486bba101f8b7fbb8238f0e140f599c8634786637a31c80e333851ad9880e056": "2026-12-25T13:00:30.799582+00:00",
-    "db7b286ae1ee27b6c28ca4bebc360b068f344c014e583caac39fbd93f4338503": "2026-12-25T13:00:31.909052+00:00",
-    "cab3c8e30096ef2280f711fe04296aef9a8d1b23b2878b7aea6b83875ec0b737": "2026-12-25T13:00:32.837984+00:00",
-    "19861afaa21db7b008c70facb68c562213c7789b8cf69f93c533794f5bac6675": "2026-12-25T13:00:35.417074+00:00",
-    "d9e08b9daaf46ae25fa8e0894eb579ade7f4fd6b36b9a2334a2f5b98b909e444": "2026-12-25T13:00:36.875374+00:00"
-  },
+  "query_cache": {},
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -24911,7 +24905,7 @@
       "title": "Prometido para janeiro pelo governo, primeiro voo internacional de Cuiabá ainda não tem data de estreia",
       "url": "https://www.melhoresdestinos.com.br/voos-cuiaba-buenos-aires.html",
       "published_at": "2026-12-23T21:01:04Z",
-      "discovered_at": "2026-12-25T09:00:36.219340Z",
+      "discovered_at": "2026-12-25T15:00:40.694745Z",
       "destination_match": "rome",
       "mentioned_price": null,
       "currency": null
