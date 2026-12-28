@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-28T12:00:58.435061+00:00",
     "serpapi": "2026-12-28T12:00:58.435061+00:00",
-    "promotions": "2026-12-28T15:00:35.839473+00:00",
+    "promotions": "2026-12-28T18:00:37.232828+00:00",
     "travelpayouts": "2026-12-28T12:00:58.435061+00:00"
   },
   "cursors": {
@@ -30412,7 +30412,7 @@
       "title": "Prometido para janeiro pelo governo, primeiro voo internacional de Cuiabá ainda não tem data de estreia",
       "url": "https://www.melhoresdestinos.com.br/voos-cuiaba-buenos-aires.html",
       "published_at": "2026-12-23T21:01:04Z",
-      "discovered_at": "2026-12-28T15:00:36.188455Z",
+      "discovered_at": "2026-12-28T18:00:37.511200Z",
       "destination_match": "rome",
       "mentioned_price": null,
       "currency": null
@@ -30742,6 +30742,21 @@
     "opportunity:f346e6e6d7b37ae69428778d:c35948784c5687c0:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-28T15:00:37.864774+00:00",
+      "detail": null
+    },
+    "opportunity:5e7d450c8643d93a90ab7e72:c35948784c5687c0:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-28T18:00:38.138474+00:00",
+      "detail": null
+    },
+    "opportunity:ac879a9558a4f868bb00289c:c35948784c5687c0:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-28T18:00:38.758807+00:00",
+      "detail": null
+    },
+    "opportunity:1350f90b5b614bca0ee29af0:c35948784c5687c0:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-28T18:00:39.445445+00:00",
       "detail": null
     }
   },
@@ -33117,6 +33132,27 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-28T15:00:37.919481+00:00"
+    },
+    "5e7d450c8643d93a90ab7e72": {
+      "total_brl": "7859",
+      "score": "35.89",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-28T18:00:38.168246+00:00"
+    },
+    "ac879a9558a4f868bb00289c": {
+      "total_brl": "7859",
+      "score": "35.89",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-28T18:00:38.800469+00:00"
+    },
+    "1350f90b5b614bca0ee29af0": {
+      "total_brl": "7859",
+      "score": "35.89",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-28T18:00:39.476665+00:00"
     }
   }
 }
