@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-28T12:00:58.435061+00:00",
     "serpapi": "2026-12-28T12:00:58.435061+00:00",
-    "promotions": "2026-12-28T21:29:12.598030+00:00",
+    "promotions": "2026-12-29T03:00:34.319330+00:00",
     "travelpayouts": "2026-12-28T21:00:36.995684+00:00"
   },
   "cursors": {
@@ -30412,7 +30412,7 @@
       "title": "Prometido para janeiro pelo governo, primeiro voo internacional de Cuiabá ainda não tem data de estreia",
       "url": "https://www.melhoresdestinos.com.br/voos-cuiaba-buenos-aires.html",
       "published_at": "2026-12-23T21:01:04Z",
-      "discovered_at": "2026-12-28T21:29:12.978071Z",
+      "discovered_at": "2026-12-29T03:00:34.542919Z",
       "destination_match": "rome",
       "mentioned_price": null,
       "currency": null
@@ -30802,6 +30802,11 @@
     "opportunity:cac04bf2afa3cf288cfe9c5d:e2f99cf093c203aa:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-29T00:00:39.129331+00:00",
+      "detail": null
+    },
+    "opportunity:ba96d6da657b0686beaafdd8:e2f99cf093c203aa:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T03:00:35.383883+00:00",
       "detail": null
     }
   },
@@ -33261,6 +33266,13 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-29T00:00:39.172006+00:00"
+    },
+    "ba96d6da657b0686beaafdd8": {
+      "total_brl": "9988",
+      "score": "27.78",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T03:00:35.482001+00:00"
     }
   }
 }
