@@ -767,13 +767,7 @@
       "created_at": "2026-12-29T13:28:56.792996+00:00"
     }
   ],
-  "query_cache": {
-    "27ad5b217ec28b8a493f5be9b2c9d46da120eefe16d1163d85f1859ec36d2e8d": "2026-12-29T14:28:22.938346+00:00",
-    "3f28ff730f68cfa0363009e86082474db0c3e660da3eb0d42eb592f3b7200da0": "2026-12-29T14:28:26.785950+00:00",
-    "d98028db20ee80919cbcbb3c4685332906d36dd2fbfe62c05126246688d9a2e0": "2026-12-29T14:28:30.008585+00:00",
-    "efeec79e37b52272920d326667f9ac4b3a56d87af05192c96f12910886047fcd": "2026-12-29T14:28:30.008723+00:00",
-    "fe7a775510e3c186377d29c009cd4666a353d480ca5c55c5d696f97d03c2643b": "2026-12-29T14:28:56.792996+00:00"
-  },
+  "query_cache": {},
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -33126,6 +33120,16 @@
       "status": "sent",
       "updated_at": "2026-12-29T13:29:03.996013+00:00",
       "detail": null
+    },
+    "opportunity:cdb2e40fe024b93b9e6d1d4a:ebdfe8035058d271:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T15:00:32.971564+00:00",
+      "detail": null
+    },
+    "opportunity:35021cf329dba4bae8ff39b1:5926a3f164573ae9:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T15:00:33.467795+00:00",
+      "detail": null
     }
   },
   "last_alert_prices": {},
@@ -36221,6 +36225,20 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-29T13:29:04.055751+00:00"
+    },
+    "cdb2e40fe024b93b9e6d1d4a": {
+      "total_brl": "10087",
+      "score": "27.40",
+      "recommended": false,
+      "availability_rank": 2,
+      "sent_at": "2026-12-29T15:00:33.007913+00:00"
+    },
+    "35021cf329dba4bae8ff39b1": {
+      "total_brl": "10087",
+      "score": "27.40",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T15:00:33.502934+00:00"
     }
   }
 }
