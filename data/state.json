@@ -3,18 +3,18 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-29T12:00:34.653838+00:00",
-    "serpapi": "2026-12-28T12:00:58.435061+00:00",
+    "serpapi": "2026-12-29T13:28:22.704550+00:00",
     "promotions": "2026-12-29T12:00:34.653838+00:00",
     "travelpayouts": "2026-12-29T12:00:34.653838+00:00"
   },
   "cursors": {
-    "serpapi": 19,
-    "one_way": 19,
+    "serpapi": 20,
+    "one_way": 20,
     "comparison_origin_offset": 3,
     "comparison_round": 9,
     "comparison_anchor": "FCO:CKG:2027-10-21:2027-10-29",
     "comparison_anchor_round": 4,
-    "complement_followup": 4
+    "complement_followup": 5
   },
   "query_log": [
     {
@@ -730,9 +730,50 @@
       "query_key": "3b2efdb8e9a527856de53400c2e0a374605c4dc5fecfc729ab8232d7d83d2475",
       "status": "success",
       "created_at": "2026-12-28T12:01:10.564105+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "27ad5b217ec28b8a493f5be9b2c9d46da120eefe16d1163d85f1859ec36d2e8d",
+      "status": "success",
+      "created_at": "2026-12-29T13:28:22.938346+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "3f28ff730f68cfa0363009e86082474db0c3e660da3eb0d42eb592f3b7200da0",
+      "status": "success",
+      "created_at": "2026-12-29T13:28:26.785950+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "outbound_details",
+      "query_key": "d98028db20ee80919cbcbb3c4685332906d36dd2fbfe62c05126246688d9a2e0",
+      "status": "success",
+      "created_at": "2026-12-29T13:28:30.008585+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "return_details",
+      "query_key": "efeec79e37b52272920d326667f9ac4b3a56d87af05192c96f12910886047fcd",
+      "status": "success",
+      "created_at": "2026-12-29T13:28:30.008723+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "one_way_details",
+      "query_key": "fe7a775510e3c186377d29c009cd4666a353d480ca5c55c5d696f97d03c2643b",
+      "status": "success",
+      "created_at": "2026-12-29T13:28:56.792996+00:00"
     }
   ],
-  "query_cache": {},
+  "query_cache": {
+    "27ad5b217ec28b8a493f5be9b2c9d46da120eefe16d1163d85f1859ec36d2e8d": "2026-12-29T14:28:22.938346+00:00",
+    "3f28ff730f68cfa0363009e86082474db0c3e660da3eb0d42eb592f3b7200da0": "2026-12-29T14:28:26.785950+00:00",
+    "d98028db20ee80919cbcbb3c4685332906d36dd2fbfe62c05126246688d9a2e0": "2026-12-29T14:28:30.008585+00:00",
+    "efeec79e37b52272920d326667f9ac4b3a56d87af05192c96f12910886047fcd": "2026-12-29T14:28:30.008723+00:00",
+    "fe7a775510e3c186377d29c009cd4666a353d480ca5c55c5d696f97d03c2643b": "2026-12-29T14:28:56.792996+00:00"
+  },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -30315,6 +30356,2258 @@
         "comparable_observations": 1,
         "median_price_per_person": null
       }
+    },
+    "serp-calendar:FCO:TFU:2027-10-22:2027-10-30@2026-12-29": {
+      "observation_id": "serp-calendar:FCO:TFU:2027-10-22:2027-10-30",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:26.730283Z",
+      "source_found_at": null,
+      "origin": "FCO",
+      "destination": "TFU",
+      "departure_date": "2027-10-22",
+      "return_date": "2027-10-30",
+      "total_price": "4016",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:FCO:TFU:2027-10-23:2027-10-31@2026-12-29": {
+      "observation_id": "serp-calendar:FCO:TFU:2027-10-23:2027-10-31",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:26.730495Z",
+      "source_found_at": null,
+      "origin": "FCO",
+      "destination": "TFU",
+      "departure_date": "2027-10-23",
+      "return_date": "2027-10-31",
+      "total_price": "4016",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:FCO:TFU:2027-10-21:2027-10-29@2026-12-29": {
+      "observation_id": "serp-calendar:FCO:TFU:2027-10-21:2027-10-29",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:26.730576Z",
+      "source_found_at": null,
+      "origin": "FCO",
+      "destination": "TFU",
+      "departure_date": "2027-10-21",
+      "return_date": "2027-10-29",
+      "total_price": "4434",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-01:2027-10-01@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-01:2027-10-01",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.003771Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-01",
+      "return_date": "2027-10-01",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-02:2027-10-02@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-02:2027-10-02",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004016Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-02",
+      "return_date": "2027-10-02",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-03:2027-10-03@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-03:2027-10-03",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004108Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-03",
+      "return_date": "2027-10-03",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-04:2027-10-04@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-04:2027-10-04",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004182Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-04",
+      "return_date": "2027-10-04",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-05:2027-10-05@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-05:2027-10-05",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004254Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-05",
+      "return_date": "2027-10-05",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-06:2027-10-06@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-06:2027-10-06",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004324Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-06",
+      "return_date": "2027-10-06",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-07:2027-10-07@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-07:2027-10-07",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004391Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-07",
+      "return_date": "2027-10-07",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-08:2027-10-08@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-08:2027-10-08",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004459Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-08",
+      "return_date": "2027-10-08",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-09:2027-10-09@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-09:2027-10-09",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004527Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-09",
+      "return_date": "2027-10-09",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-10:2027-10-10@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-10:2027-10-10",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004597Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-10",
+      "return_date": "2027-10-10",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-11:2027-10-11@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-11:2027-10-11",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004666Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-11",
+      "return_date": "2027-10-11",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-12:2027-10-12@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-12:2027-10-12",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004754Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-12",
+      "return_date": "2027-10-12",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-13:2027-10-13@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-13:2027-10-13",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004828Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-13",
+      "return_date": "2027-10-13",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-14:2027-10-14@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-14:2027-10-14",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004897Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-14",
+      "return_date": "2027-10-14",
+      "total_price": "6533",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-15:2027-10-15@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-15:2027-10-15",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.004973Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-15",
+      "return_date": "2027-10-15",
+      "total_price": "6533",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-16:2027-10-16@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-16:2027-10-16",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005042Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-16",
+      "return_date": "2027-10-16",
+      "total_price": "6533",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-17:2027-10-17@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-17:2027-10-17",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005111Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-17",
+      "return_date": "2027-10-17",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-18:2027-10-18@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-18:2027-10-18",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005180Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-18",
+      "return_date": "2027-10-18",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-19:2027-10-19@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-19:2027-10-19",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005251Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-19",
+      "return_date": "2027-10-19",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-20:2027-10-20@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-20:2027-10-20",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005321Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-20",
+      "return_date": "2027-10-20",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-21:2027-10-21@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-21:2027-10-21",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005392Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-21",
+      "return_date": "2027-10-21",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-22:2027-10-22@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-22:2027-10-22",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005462Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-22",
+      "return_date": "2027-10-22",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-23:2027-10-23@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-23:2027-10-23",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005534Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-23",
+      "return_date": "2027-10-23",
+      "total_price": "6533",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-24:2027-10-24@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-24:2027-10-24",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005611Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-24",
+      "return_date": "2027-10-24",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-25:2027-10-25@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-25:2027-10-25",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005686Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-25",
+      "return_date": "2027-10-25",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-26:2027-10-26@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-26:2027-10-26",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005785Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-26",
+      "return_date": "2027-10-26",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-27:2027-10-27@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-27:2027-10-27",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005861Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-27",
+      "return_date": "2027-10-27",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-28:2027-10-28@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-28:2027-10-28",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.005936Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-28",
+      "return_date": "2027-10-28",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-29:2027-10-29@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-29:2027-10-29",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006011Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-29",
+      "return_date": "2027-10-29",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-30:2027-10-30@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-30:2027-10-30",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006086Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-30",
+      "return_date": "2027-10-30",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-10-31:2027-10-31@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-10-31:2027-10-31",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006162Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-31",
+      "return_date": "2027-10-31",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-01:2027-11-01@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-01:2027-11-01",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006241Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-01",
+      "return_date": "2027-11-01",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-02:2027-11-02@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-02:2027-11-02",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006318Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-02",
+      "return_date": "2027-11-02",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-03:2027-11-03@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-03:2027-11-03",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006395Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-03",
+      "return_date": "2027-11-03",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-04:2027-11-04@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-04:2027-11-04",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006472Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-04",
+      "return_date": "2027-11-04",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-05:2027-11-05@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-05:2027-11-05",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006549Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-05",
+      "return_date": "2027-11-05",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-06:2027-11-06@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-06:2027-11-06",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006627Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-06",
+      "return_date": "2027-11-06",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-07:2027-11-07@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-07:2027-11-07",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006720Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-07",
+      "return_date": "2027-11-07",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-08:2027-11-08@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-08:2027-11-08",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.006819Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-08",
+      "return_date": "2027-11-08",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-09:2027-11-09@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-09:2027-11-09",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.008327Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-09",
+      "return_date": "2027-11-09",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:SZX:GIG:2027-11-10:2027-11-10@2026-12-29": {
+      "observation_id": "serp-calendar:SZX:GIG:2027-11-10:2027-11-10",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2026-12-29T13:28:30.008424Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-11-10",
+      "return_date": "2027-11-10",
+      "total_price": "6350",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp:FCO:TFU:2027-10-22:2027-10-30@2026-12-29": {
+      "observation_id": "serp:FCO:TFU:2027-10-22:2027-10-30",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-29T13:28:56.733137Z",
+      "source_found_at": null,
+      "origin": "FCO",
+      "destination": "TFU",
+      "departure_date": "2027-10-22",
+      "return_date": "2027-10-30",
+      "total_price": "4016",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": 1,
+      "transfers_return": 1,
+      "duration_outbound_minutes": 810,
+      "duration_return_minutes": 935,
+      "segments_outbound": [
+        {
+          "origin": "FCO",
+          "destination": "AUH",
+          "departure_at": "2027-10-22T11:35:00",
+          "arrival_at": "2027-10-22T19:40:00",
+          "airline": "Etihad",
+          "flight_number": "EY 86",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "AUH",
+          "destination": "TFU",
+          "departure_at": "2027-10-22T20:50:00",
+          "arrival_at": "2027-10-23T07:05:00",
+          "airline": "Etihad",
+          "flight_number": "EY 884",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [
+        {
+          "origin": "TFU",
+          "destination": "AUH",
+          "departure_at": "2027-10-30T20:50:00",
+          "arrival_at": "2027-10-31T00:30:00",
+          "airline": "Etihad",
+          "flight_number": "EY 885",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "AUH",
+          "destination": "FCO",
+          "departure_at": "2027-10-31T02:15:00",
+          "arrival_at": "2027-10-31T05:25:00",
+          "airline": "Etihad",
+          "flight_number": "EY 85",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "layovers_outbound": [
+        {
+          "airport": "AUH",
+          "duration_minutes": 70
+        }
+      ],
+      "layovers_return": [
+        {
+          "airport": "AUH",
+          "duration_minutes": 105
+        }
+      ],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIyagcIARIDRkNPcgcIARIDVEZVGh4SCjIwMjctMTAtMzBqBwgBEgNURlVyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
+      "notes": [
+        "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 1,
+        "median_price_per_person": null
+      }
+    },
+    "serp-one:SZX:GIG:2027-10-01:0@2026-12-29": {
+      "observation_id": "serp-one:SZX:GIG:2027-10-01:0",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-29T13:29:01.591792Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-01",
+      "return_date": "2027-10-01",
+      "total_price": "7669",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": 2025,
+      "duration_return_minutes": null,
+      "segments_outbound": [
+        {
+          "origin": "SZX",
+          "destination": "DXB",
+          "departure_at": "2027-10-01T00:45:00",
+          "arrival_at": "2027-10-01T04:20:00",
+          "airline": "Emirates",
+          "flight_number": "EK 329",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "GRU",
+          "departure_at": "2027-10-01T09:05:00",
+          "arrival_at": "2027-10-01T17:40:00",
+          "airline": "Emirates",
+          "flight_number": "EK 261",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "GRU",
+          "destination": "GIG",
+          "departure_at": "2027-10-01T22:30:00",
+          "arrival_at": "2027-10-01T23:30:00",
+          "airline": "Gol",
+          "flight_number": "G3 1380",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [],
+      "layovers_outbound": [
+        {
+          "airport": "DXB",
+          "duration_minutes": 285
+        },
+        {
+          "airport": "GRU",
+          "duration_minutes": 290
+        }
+      ],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTAxagcIARIDU1pYcgcIARIDR0lHQAFIAXABmAEC&tfu=EgIIAQ",
+      "notes": [],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 1,
+        "median_price_per_person": null
+      }
+    },
+    "serp-one:SZX:GIG:2027-10-01:1@2026-12-29": {
+      "observation_id": "serp-one:SZX:GIG:2027-10-01:1",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-29T13:29:01.591865Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-01",
+      "return_date": "2027-10-01",
+      "total_price": "9490",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": 2200,
+      "duration_return_minutes": null,
+      "segments_outbound": [
+        {
+          "origin": "SZX",
+          "destination": "TPE",
+          "departure_at": "2027-10-01T18:05:00",
+          "arrival_at": "2027-10-01T20:00:00",
+          "airline": "China Airlines",
+          "flight_number": "CI 528",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "TPE",
+          "destination": "AMS",
+          "departure_at": "2027-10-02T00:05:00",
+          "arrival_at": "2027-10-02T08:10:00",
+          "airline": "KLM",
+          "flight_number": "KL 808",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "AMS",
+          "destination": "GIG",
+          "departure_at": "2027-10-02T12:50:00",
+          "arrival_at": "2027-10-02T19:45:00",
+          "airline": "KLM",
+          "flight_number": "KL 705",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [],
+      "layovers_outbound": [
+        {
+          "airport": "TPE",
+          "duration_minutes": 245
+        },
+        {
+          "airport": "AMS",
+          "duration_minutes": 280
+        }
+      ],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTAxagcIARIDU1pYcgcIARIDR0lHQAFIAXABmAEC&tfu=EgIIAQ",
+      "notes": [],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 1,
+        "median_price_per_person": null
+      }
+    },
+    "serp-one:SZX:GIG:2027-10-01:2@2026-12-29": {
+      "observation_id": "serp-one:SZX:GIG:2027-10-01:2",
+      "source": "serpapi_google_flights",
+      "confidence": "recent_query",
+      "observed_at": "2026-12-29T13:29:01.591902Z",
+      "source_found_at": null,
+      "origin": "SZX",
+      "destination": "GIG",
+      "departure_date": "2027-10-01",
+      "return_date": "2027-10-01",
+      "total_price": "11528",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": 1580,
+      "duration_return_minutes": null,
+      "segments_outbound": [
+        {
+          "origin": "SZX",
+          "destination": "DXB",
+          "departure_at": "2027-10-01T00:45:00",
+          "arrival_at": "2027-10-01T04:20:00",
+          "airline": "Emirates",
+          "flight_number": "EK 329",
+          "minimum_connection_minutes": null
+        },
+        {
+          "origin": "DXB",
+          "destination": "GIG",
+          "departure_at": "2027-10-01T08:05:00",
+          "arrival_at": "2027-10-01T16:05:00",
+          "airline": "Emirates",
+          "flight_number": "EK 247",
+          "minimum_connection_minutes": null
+        }
+      ],
+      "segments_return": [],
+      "layovers_outbound": [
+        {
+          "airport": "DXB",
+          "duration_minutes": 225
+        }
+      ],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTAxagcIARIDU1pYcgcIARIDR0lHQAFIAXABmAEC&tfu=EgIIAQ",
+      "notes": [],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "one_way",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 1,
+        "median_price_per_person": null
+      }
     }
   },
   "promotions": {
@@ -30817,6 +33110,21 @@
     "digest:2026-12-29:part:2:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-29T12:00:36.165149+00:00",
+      "detail": null
+    },
+    "opportunity:0ffa22b4da5f0ba3d718e9fc:cdaaeef0b8c4573c:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T13:29:02.582137+00:00",
+      "detail": null
+    },
+    "opportunity:8911ba9565a3f37ad6f9bb34:dfc3ab06d049cc45:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T13:29:03.290475+00:00",
+      "detail": null
+    },
+    "opportunity:e13667e2f96eca0a3cafe0c0:0ac0614ce6a8fa35:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T13:29:03.996013+00:00",
       "detail": null
     }
   },
@@ -31888,271 +34196,6 @@
       "connection_windows": [],
       "positioning": []
     },
-    "5b42daf76c018f3cc9f09bfc": {
-      "key": "5b42daf76c018f3cc9f09bfc",
-      "strategy": "B",
-      "tickets": [
-        {
-          "observation_id": "serp:REC:FCO:2027-10-18:2027-11-01",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-28T12:01:16.431678Z",
-          "source_found_at": null,
-          "origin": "REC",
-          "destination": "FCO",
-          "departure_date": "2027-10-18",
-          "return_date": "2027-11-01",
-          "total_price": "4793",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": 1,
-          "transfers_return": 1,
-          "duration_outbound_minutes": 955,
-          "duration_return_minutes": 795,
-          "segments_outbound": [
-            {
-              "origin": "REC",
-              "destination": "MAD",
-              "departure_at": "2027-10-18T17:00:00",
-              "arrival_at": "2027-10-19T06:05:00",
-              "airline": "Iberia",
-              "flight_number": "IB 140",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "MAD",
-              "destination": "FCO",
-              "departure_at": "2027-10-19T11:30:00",
-              "arrival_at": "2027-10-19T13:55:00",
-              "airline": "Iberia",
-              "flight_number": "IB 649",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "segments_return": [
-            {
-              "origin": "FCO",
-              "destination": "MAD",
-              "departure_at": "2027-11-01T07:30:00",
-              "arrival_at": "2027-11-01T10:05:00",
-              "airline": "Iberia",
-              "flight_number": "IB 658",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "MAD",
-              "destination": "REC",
-              "departure_at": "2027-11-01T12:05:00",
-              "arrival_at": "2027-11-01T16:45:00",
-              "airline": "Iberia",
-              "flight_number": "IB 139",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "layovers_outbound": [
-            {
-              "airport": "MAD",
-              "duration_minutes": 325
-            }
-          ],
-          "layovers_return": [
-            {
-              "airport": "MAD",
-              "duration_minutes": 120
-            }
-          ],
-          "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTE4agcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTEtMDFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
-          "notes": [
-            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        },
-        {
-          "observation_id": "serp:FCO:CKG:2027-10-23:2027-10-31",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-27T12:01:19.595812Z",
-          "source_found_at": null,
-          "origin": "FCO",
-          "destination": "CKG",
-          "departure_date": "2027-10-23",
-          "return_date": "2027-10-31",
-          "total_price": "4742",
-          "currency": "BRL",
-          "passengers": 1,
-          "cabin_class": "economy",
-          "transfers_outbound": 1,
-          "transfers_return": 1,
-          "duration_outbound_minutes": 1150,
-          "duration_return_minutes": 1745,
-          "segments_outbound": [
-            {
-              "origin": "FCO",
-              "destination": "PVG",
-              "departure_at": "2027-10-23T21:10:00",
-              "arrival_at": "2027-10-24T14:45:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 788",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "SHA",
-              "destination": "CKG",
-              "departure_at": "2027-10-24T19:10:00",
-              "arrival_at": "2027-10-24T22:20:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 5431",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "segments_return": [
-            {
-              "origin": "CKG",
-              "destination": "PVG",
-              "departure_at": "2027-10-31T20:35:00",
-              "arrival_at": "2027-10-31T23:00:00",
-              "airline": "Shanghai Airlines",
-              "flight_number": "FM 9426",
-              "minimum_connection_minutes": null
-            },
-            {
-              "origin": "PVG",
-              "destination": "FCO",
-              "departure_at": "2027-11-01T12:40:00",
-              "arrival_at": "2027-11-01T18:40:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 787",
-              "minimum_connection_minutes": null
-            }
-          ],
-          "layovers_outbound": [
-            {
-              "airport": "PVG",
-              "duration_minutes": 265
-            }
-          ],
-          "layovers_return": [
-            {
-              "airport": "PVG",
-              "duration_minutes": 820
-            }
-          ],
-          "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIzagcIARIDRkNPcgcIARIDQ0tHGh4SCjIwMjctMTAtMzFqBwgBEgNDS0dyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
-          "notes": [
-            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
-          ],
-          "viable_stopover_airports": [],
-          "protection": "unknown",
-          "mandatory_costs_included": null,
-          "mandatory_extra_brl": "0",
-          "checked_baggage_brl": null,
-          "return_origin": null,
-          "return_destination": null,
-          "ticket_kind": "round_trip"
-        }
-      ],
-      "total_brl": "9535",
-      "effective_brl": "9535",
-      "baggage_total_brl": null,
-      "recommended": false,
-      "score": "30.46",
-      "components": {
-        "arrival": "5.00",
-        "price": "3.68",
-        "destination": "13.00",
-        "origin": "5.00",
-        "stopover": "0.00",
-        "duration": "0.00",
-        "connections": "0.83",
-        "protection": "0.00",
-        "access": "2.50",
-        "quality": "0.45"
-      },
-      "reasons": [
-        "arrival_after_preferred_date",
-        "budget_tier:desired"
-      ],
-      "issues": [
-        "mandatory_costs_unverified",
-        "ticket_airport_change_unverified",
-        "unsafe_connection",
-        "airport_change_unverified",
-        "overlapping_flights"
-      ],
-      "warnings": [
-        "connection_protection_unknown",
-        "self_transfer:imigração, retirada de bagagem e novo check-in",
-        "stopover_entry_and_city_access_unverified:FCO",
-        "regional_access_cost_unknown:CKG",
-        "checked_baggage_cost_unknown"
-      ],
-      "stopovers": [
-        {
-          "airport": "FCO",
-          "nights": 4,
-          "hours": "103.25",
-          "city_visit_confirmed": false
-        }
-      ],
-      "transfers": [
-        {
-          "route": "CKG ↔ região de interesse",
-          "modes": [
-            "rail",
-            "flight"
-          ],
-          "cost_brl": null,
-          "hours": null,
-          "border_crossing": false,
-          "notes": "Deslocamento adicional até Shenzhen; cotação e duração pendentes."
-        }
-      ],
-      "connection_windows": [
-        {
-          "airport": "MAD",
-          "hours": "5.416666666666667",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "FCO",
-          "hours": "103.25",
-          "protection": "independent",
-          "airport_change": false
-        },
-        {
-          "airport": "PVG",
-          "hours": "4.416666666666667",
-          "protection": "unknown",
-          "airport_change": true
-        },
-        {
-          "airport": "PVG",
-          "hours": "13.666666666666666",
-          "protection": "unknown",
-          "airport_change": false
-        },
-        {
-          "airport": "MAD",
-          "hours": "2.0",
-          "protection": "unknown",
-          "airport_change": false
-        }
-      ],
-      "positioning": [
-        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
-      ]
-    },
     "b8cca7b06eac2050095d4afe": {
       "key": "b8cca7b06eac2050095d4afe",
       "strategy": "A",
@@ -32202,6 +34245,276 @@
       "components": {
         "arrival": "0.00",
         "price": "3.57",
+        "destination": "0.00",
+        "origin": "0.00",
+        "stopover": "0.00",
+        "duration": "5.00",
+        "connections": "5.00",
+        "protection": "10.00",
+        "access": "5.00",
+        "quality": "0.83"
+      },
+      "reasons": [
+        "budget_tier:desired"
+      ],
+      "issues": [
+        "indicative_price",
+        "mandatory_costs_unverified",
+        "ticket_details_missing",
+        "airport_local_times_missing"
+      ],
+      "warnings": [
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [],
+      "positioning": []
+    },
+    "0ffa22b4da5f0ba3d718e9fc": {
+      "key": "0ffa22b4da5f0ba3d718e9fc",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp-calendar:GRU:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-28T12:01:06.638391Z",
+          "source_found_at": null,
+          "origin": "GRU",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "5627",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp:FCO:TFU:2027-10-22:2027-10-30",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-29T13:28:56.733137Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-22",
+          "return_date": "2027-10-30",
+          "total_price": "4016",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 810,
+          "duration_return_minutes": 935,
+          "segments_outbound": [
+            {
+              "origin": "FCO",
+              "destination": "AUH",
+              "departure_at": "2027-10-22T11:35:00",
+              "arrival_at": "2027-10-22T19:40:00",
+              "airline": "Etihad",
+              "flight_number": "EY 86",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "AUH",
+              "destination": "TFU",
+              "departure_at": "2027-10-22T20:50:00",
+              "arrival_at": "2027-10-23T07:05:00",
+              "airline": "Etihad",
+              "flight_number": "EY 884",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "TFU",
+              "destination": "AUH",
+              "departure_at": "2027-10-30T20:50:00",
+              "arrival_at": "2027-10-31T00:30:00",
+              "airline": "Etihad",
+              "flight_number": "EY 885",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "AUH",
+              "destination": "FCO",
+              "departure_at": "2027-10-31T02:15:00",
+              "arrival_at": "2027-10-31T05:25:00",
+              "airline": "Etihad",
+              "flight_number": "EY 85",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "AUH",
+              "duration_minutes": 70
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "AUH",
+              "duration_minutes": 105
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIyagcIARIDRkNPcgcIARIDVEZVGh4SCjIwMjctMTAtMzBqBwgBEgNURlVyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "9643",
+      "effective_brl": "9643",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "29.09",
+      "components": {
+        "arrival": "0.00",
+        "price": "3.26",
+        "destination": "0.00",
+        "origin": "0.00",
+        "stopover": "0.00",
+        "duration": "5.00",
+        "connections": "5.00",
+        "protection": "10.00",
+        "access": "5.00",
+        "quality": "0.83"
+      },
+      "reasons": [
+        "budget_tier:desired"
+      ],
+      "issues": [
+        "indicative_price",
+        "mandatory_costs_unverified",
+        "ticket_details_missing",
+        "airport_local_times_missing"
+      ],
+      "warnings": [
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [],
+      "positioning": []
+    },
+    "8911ba9565a3f37ad6f9bb34": {
+      "key": "8911ba9565a3f37ad6f9bb34",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp-calendar:GRU:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-28T12:01:06.638391Z",
+          "source_found_at": null,
+          "origin": "GRU",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "5627",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp-calendar:FCO:TFU:2027-10-23:2027-10-31",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-29T13:28:26.730495Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-23",
+          "return_date": "2027-10-31",
+          "total_price": "4016",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "9643",
+      "effective_brl": "9643",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "29.09",
+      "components": {
+        "arrival": "0.00",
+        "price": "3.26",
         "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
@@ -32528,8 +34841,8 @@
       "connection_windows": [],
       "positioning": []
     },
-    "0d1d626b119ac5c2896279c9": {
-      "key": "0d1d626b119ac5c2896279c9",
+    "e13667e2f96eca0a3cafe0c0": {
+      "key": "e13667e2f96eca0a3cafe0c0",
       "strategy": "B",
       "tickets": [
         {
@@ -32569,77 +34882,188 @@
           "ticket_kind": "round_trip"
         },
         {
-          "observation_id": "serp:FCO:CKG:2027-10-23:2027-10-31",
-          "source": "serpapi_google_flights",
-          "confidence": "recent_query",
-          "observed_at": "2026-12-27T12:01:19.595812Z",
+          "observation_id": "serp-calendar:FCO:TFU:2027-10-21:2027-10-29",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-29T13:28:26.730576Z",
           "source_found_at": null,
           "origin": "FCO",
-          "destination": "CKG",
-          "departure_date": "2027-10-23",
-          "return_date": "2027-10-31",
-          "total_price": "4742",
+          "destination": "TFU",
+          "departure_date": "2027-10-21",
+          "return_date": "2027-10-29",
+          "total_price": "4434",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "10061",
+      "effective_brl": "10061",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "27.50",
+      "components": {
+        "arrival": "0.00",
+        "price": "1.67",
+        "destination": "0.00",
+        "origin": "0.00",
+        "stopover": "0.00",
+        "duration": "5.00",
+        "connections": "5.00",
+        "protection": "10.00",
+        "access": "5.00",
+        "quality": "0.83"
+      },
+      "reasons": [
+        "budget_tier:maximum"
+      ],
+      "issues": [
+        "indicative_price",
+        "mandatory_costs_unverified",
+        "ticket_details_missing",
+        "airport_local_times_missing"
+      ],
+      "warnings": [
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [],
+      "positioning": []
+    },
+    "cdb2e40fe024b93b9e6d1d4a": {
+      "key": "cdb2e40fe024b93b9e6d1d4a",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp-calendar:NAT:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-28T12:01:02.282586Z",
+          "source_found_at": null,
+          "origin": "NAT",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "6071",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp:FCO:TFU:2027-10-22:2027-10-30",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-29T13:28:56.733137Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-22",
+          "return_date": "2027-10-30",
+          "total_price": "4016",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
           "transfers_outbound": 1,
           "transfers_return": 1,
-          "duration_outbound_minutes": 1150,
-          "duration_return_minutes": 1745,
+          "duration_outbound_minutes": 810,
+          "duration_return_minutes": 935,
           "segments_outbound": [
             {
               "origin": "FCO",
-              "destination": "PVG",
-              "departure_at": "2027-10-23T21:10:00",
-              "arrival_at": "2027-10-24T14:45:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 788",
+              "destination": "AUH",
+              "departure_at": "2027-10-22T11:35:00",
+              "arrival_at": "2027-10-22T19:40:00",
+              "airline": "Etihad",
+              "flight_number": "EY 86",
               "minimum_connection_minutes": null
             },
             {
-              "origin": "SHA",
-              "destination": "CKG",
-              "departure_at": "2027-10-24T19:10:00",
-              "arrival_at": "2027-10-24T22:20:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 5431",
+              "origin": "AUH",
+              "destination": "TFU",
+              "departure_at": "2027-10-22T20:50:00",
+              "arrival_at": "2027-10-23T07:05:00",
+              "airline": "Etihad",
+              "flight_number": "EY 884",
               "minimum_connection_minutes": null
             }
           ],
           "segments_return": [
             {
-              "origin": "CKG",
-              "destination": "PVG",
-              "departure_at": "2027-10-31T20:35:00",
-              "arrival_at": "2027-10-31T23:00:00",
-              "airline": "Shanghai Airlines",
-              "flight_number": "FM 9426",
+              "origin": "TFU",
+              "destination": "AUH",
+              "departure_at": "2027-10-30T20:50:00",
+              "arrival_at": "2027-10-31T00:30:00",
+              "airline": "Etihad",
+              "flight_number": "EY 885",
               "minimum_connection_minutes": null
             },
             {
-              "origin": "PVG",
+              "origin": "AUH",
               "destination": "FCO",
-              "departure_at": "2027-11-01T12:40:00",
-              "arrival_at": "2027-11-01T18:40:00",
-              "airline": "China Eastern",
-              "flight_number": "MU 787",
+              "departure_at": "2027-10-31T02:15:00",
+              "arrival_at": "2027-10-31T05:25:00",
+              "airline": "Etihad",
+              "flight_number": "EY 85",
               "minimum_connection_minutes": null
             }
           ],
           "layovers_outbound": [
             {
-              "airport": "PVG",
-              "duration_minutes": 265
+              "airport": "AUH",
+              "duration_minutes": 70
             }
           ],
           "layovers_return": [
             {
-              "airport": "PVG",
-              "duration_minutes": 820
+              "airport": "AUH",
+              "duration_minutes": 105
             }
           ],
           "baggage_notes": [],
-          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIzagcIARIDRkNPcgcIARIDQ0tHGh4SCjIwMjctMTAtMzFqBwgBEgNDS0dyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIyagcIARIDRkNPcgcIARIDVEZVGh4SCjIwMjctMTAtMzBqBwgBEgNURlVyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
           "notes": [
             "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
           ],
@@ -32653,75 +35077,153 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10369",
-      "effective_brl": "10369",
+      "total_brl": "10087",
+      "effective_brl": "10087",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "25.64",
+      "score": "27.40",
       "components": {
-        "arrival": "5.00",
-        "price": "0.50",
-        "destination": "13.00",
+        "arrival": "0.00",
+        "price": "1.57",
+        "destination": "0.00",
         "origin": "0.00",
         "stopover": "0.00",
-        "duration": "2.59",
-        "connections": "1.67",
-        "protection": "0.00",
-        "access": "2.50",
-        "quality": "0.38"
+        "duration": "5.00",
+        "connections": "5.00",
+        "protection": "10.00",
+        "access": "5.00",
+        "quality": "0.83"
       },
       "reasons": [
-        "arrival_after_preferred_date",
         "budget_tier:maximum"
       ],
       "issues": [
         "indicative_price",
         "mandatory_costs_unverified",
         "ticket_details_missing",
-        "ticket_airport_change_unverified",
-        "international_trip_not_closed",
-        "trip_duration_out_of_range",
-        "airport_change_unverified",
-        "unsafe_connection"
+        "airport_local_times_missing"
       ],
       "warnings": [
-        "connection_protection_unknown",
-        "self_transfer:imigração, retirada de bagagem e novo check-in",
-        "regional_access_cost_unknown:CKG",
         "checked_baggage_cost_unknown"
       ],
       "stopovers": [],
-      "transfers": [
-        {
-          "route": "CKG ↔ região de interesse",
-          "modes": [
-            "rail",
-            "flight"
-          ],
-          "cost_brl": null,
-          "hours": null,
-          "border_crossing": false,
-          "notes": "Deslocamento adicional até Shenzhen; cotação e duração pendentes."
-        }
-      ],
-      "connection_windows": [
-        {
-          "airport": "PVG",
-          "hours": "4.416666666666667",
-          "protection": "unknown",
-          "airport_change": true
-        },
-        {
-          "airport": "PVG",
-          "hours": "13.666666666666666",
-          "protection": "unknown",
-          "airport_change": false
-        }
-      ],
+      "transfers": [],
+      "connection_windows": [],
       "positioning": []
     },
-    "f192708badc465dd85a84bff": {
-      "key": "f192708badc465dd85a84bff",
+    "35021cf329dba4bae8ff39b1": {
+      "key": "35021cf329dba4bae8ff39b1",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp-calendar:NAT:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-28T12:01:02.282586Z",
+          "source_found_at": null,
+          "origin": "NAT",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "6071",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp-calendar:FCO:TFU:2027-10-23:2027-10-31",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-29T13:28:26.730495Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-23",
+          "return_date": "2027-10-31",
+          "total_price": "4016",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "10087",
+      "effective_brl": "10087",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "27.40",
+      "components": {
+        "arrival": "0.00",
+        "price": "1.57",
+        "destination": "0.00",
+        "origin": "0.00",
+        "stopover": "0.00",
+        "duration": "5.00",
+        "connections": "5.00",
+        "protection": "10.00",
+        "access": "5.00",
+        "quality": "0.83"
+      },
+      "reasons": [
+        "budget_tier:maximum"
+      ],
+      "issues": [
+        "indicative_price",
+        "mandatory_costs_unverified",
+        "ticket_details_missing",
+        "airport_local_times_missing"
+      ],
+      "warnings": [
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [],
+      "positioning": []
+    },
+    "09b10d40f69f0664bfbd7a2c": {
+      "key": "09b10d40f69f0664bfbd7a2c",
       "strategy": "B",
       "tickets": [
         {
@@ -32809,16 +35311,247 @@
           "ticket_kind": "round_trip"
         },
         {
-          "observation_id": "serp-calendar:FCO:CKG:2027-10-21:2027-10-29",
-          "source": "serpapi_google_flights_calendar",
-          "confidence": "cached_indicative",
-          "observed_at": "2026-12-27T12:00:57.643436Z",
+          "observation_id": "serp:FCO:TFU:2027-10-22:2027-10-30",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-29T13:28:56.733137Z",
           "source_found_at": null,
           "origin": "FCO",
-          "destination": "CKG",
-          "departure_date": "2027-10-21",
-          "return_date": "2027-10-29",
-          "total_price": "5438",
+          "destination": "TFU",
+          "departure_date": "2027-10-22",
+          "return_date": "2027-10-30",
+          "total_price": "4016",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 810,
+          "duration_return_minutes": 935,
+          "segments_outbound": [
+            {
+              "origin": "FCO",
+              "destination": "AUH",
+              "departure_at": "2027-10-22T11:35:00",
+              "arrival_at": "2027-10-22T19:40:00",
+              "airline": "Etihad",
+              "flight_number": "EY 86",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "AUH",
+              "destination": "TFU",
+              "departure_at": "2027-10-22T20:50:00",
+              "arrival_at": "2027-10-23T07:05:00",
+              "airline": "Etihad",
+              "flight_number": "EY 884",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "TFU",
+              "destination": "AUH",
+              "departure_at": "2027-10-30T20:50:00",
+              "arrival_at": "2027-10-31T00:30:00",
+              "airline": "Etihad",
+              "flight_number": "EY 885",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "AUH",
+              "destination": "FCO",
+              "departure_at": "2027-10-31T02:15:00",
+              "arrival_at": "2027-10-31T05:25:00",
+              "airline": "Etihad",
+              "flight_number": "EY 85",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "AUH",
+              "duration_minutes": 70
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "AUH",
+              "duration_minutes": 105
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTIyagcIARIDRkNPcgcIARIDVEZVGh4SCjIwMjctMTAtMzBqBwgBEgNURlVyBwgBEgNGQ09AAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "8809",
+      "effective_brl": "8809",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "20.59",
+      "components": {
+        "arrival": "0.00",
+        "price": "6.44",
+        "destination": "0.00",
+        "origin": "5.00",
+        "stopover": "0.00",
+        "duration": "2.34",
+        "connections": "1.25",
+        "protection": "0.00",
+        "access": "5.00",
+        "quality": "0.56"
+      },
+      "reasons": [
+        "budget_tier:good"
+      ],
+      "issues": [
+        "mandatory_costs_unverified",
+        "airport_local_times_missing",
+        "unsafe_connection",
+        "china_visit_missing"
+      ],
+      "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:306.5833333333333h",
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "5.416666666666667",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "306.5833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
+    },
+    "9adb39f0d944ef97c5b3103e": {
+      "key": "9adb39f0d944ef97c5b3103e",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp:REC:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-28T12:01:16.431678Z",
+          "source_found_at": null,
+          "origin": "REC",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "4793",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 955,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-18T17:00:00",
+              "arrival_at": "2027-10-19T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-19T11:30:00",
+              "arrival_at": "2027-10-19T13:55:00",
+              "airline": "Iberia",
+              "flight_number": "IB 649",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-11-01T07:30:00",
+              "arrival_at": "2027-11-01T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-11-01T12:05:00",
+              "arrival_at": "2027-11-01T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 325
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTE4agcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTEtMDFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp-calendar:FCO:TFU:2027-10-23:2027-10-31",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-29T13:28:26.730495Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-23",
+          "return_date": "2027-10-31",
+          "total_price": "4016",
           "currency": "BRL",
           "passengers": 1,
           "cabin_class": "economy",
@@ -32845,14 +35578,14 @@
           "ticket_kind": "round_trip"
         }
       ],
-      "total_brl": "10231",
-      "effective_brl": "10231",
+      "total_brl": "8809",
+      "effective_brl": "8809",
       "baggage_total_brl": null,
       "recommended": false,
-      "score": "15.11",
+      "score": "20.53",
       "components": {
         "arrival": "0.00",
-        "price": "1.02",
+        "price": "6.44",
         "destination": "0.00",
         "origin": "5.00",
         "stopover": "0.00",
@@ -32863,7 +35596,191 @@
         "quality": "0.50"
       },
       "reasons": [
-        "budget_tier:maximum"
+        "budget_tier:good"
+      ],
+      "issues": [
+        "mandatory_costs_unverified",
+        "indicative_price",
+        "ticket_details_missing",
+        "unsafe_connection",
+        "china_visit_missing"
+      ],
+      "warnings": [
+        "connection_protection_unknown",
+        "self_transfer:imigração, retirada de bagagem e novo check-in",
+        "long_connection_not_preferred_stopover:FCO:306.5833333333333h",
+        "checked_baggage_cost_unknown"
+      ],
+      "stopovers": [],
+      "transfers": [],
+      "connection_windows": [
+        {
+          "airport": "MAD",
+          "hours": "5.416666666666667",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "FCO",
+          "hours": "306.5833333333333",
+          "protection": "unknown",
+          "airport_change": false
+        },
+        {
+          "airport": "MAD",
+          "hours": "2.0",
+          "protection": "unknown",
+          "airport_change": false
+        }
+      ],
+      "positioning": [
+        "NAT ↔ REC: ônibus; custo externo ao orçamento, planejar chegada com 24h de antecedência. Disponibilidade e taxas não confirmadas; reservar margem também no retorno."
+      ]
+    },
+    "70db12d2df8a810dc97e4606": {
+      "key": "70db12d2df8a810dc97e4606",
+      "strategy": "B",
+      "tickets": [
+        {
+          "observation_id": "serp:REC:FCO:2027-10-18:2027-11-01",
+          "source": "serpapi_google_flights",
+          "confidence": "recent_query",
+          "observed_at": "2026-12-28T12:01:16.431678Z",
+          "source_found_at": null,
+          "origin": "REC",
+          "destination": "FCO",
+          "departure_date": "2027-10-18",
+          "return_date": "2027-11-01",
+          "total_price": "4793",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": 1,
+          "transfers_return": 1,
+          "duration_outbound_minutes": 955,
+          "duration_return_minutes": 795,
+          "segments_outbound": [
+            {
+              "origin": "REC",
+              "destination": "MAD",
+              "departure_at": "2027-10-18T17:00:00",
+              "arrival_at": "2027-10-19T06:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 140",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "FCO",
+              "departure_at": "2027-10-19T11:30:00",
+              "arrival_at": "2027-10-19T13:55:00",
+              "airline": "Iberia",
+              "flight_number": "IB 649",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "segments_return": [
+            {
+              "origin": "FCO",
+              "destination": "MAD",
+              "departure_at": "2027-11-01T07:30:00",
+              "arrival_at": "2027-11-01T10:05:00",
+              "airline": "Iberia",
+              "flight_number": "IB 658",
+              "minimum_connection_minutes": null
+            },
+            {
+              "origin": "MAD",
+              "destination": "REC",
+              "departure_at": "2027-11-01T12:05:00",
+              "arrival_at": "2027-11-01T16:45:00",
+              "airline": "Iberia",
+              "flight_number": "IB 139",
+              "minimum_connection_minutes": null
+            }
+          ],
+          "layovers_outbound": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 325
+            }
+          ],
+          "layovers_return": [
+            {
+              "airport": "MAD",
+              "duration_minutes": 120
+            }
+          ],
+          "baggage_notes": [],
+          "link": "https://www.google.com/travel/flights?hl=pt&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTEwLTE4agcIARIDUkVDcgcIARIDRkNPGh4SCjIwMjctMTEtMDFqBwgBEgNGQ09yBwgBEgNSRUNAAUgBcAGYAQE&tfu=EgIIAg",
+          "notes": [
+            "Consulta recente; preço e disponibilidade devem ser reconfirmados no vendedor."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        },
+        {
+          "observation_id": "serp-calendar:FCO:TFU:2027-10-21:2027-10-29",
+          "source": "serpapi_google_flights_calendar",
+          "confidence": "cached_indicative",
+          "observed_at": "2026-12-29T13:28:26.730576Z",
+          "source_found_at": null,
+          "origin": "FCO",
+          "destination": "TFU",
+          "departure_date": "2027-10-21",
+          "return_date": "2027-10-29",
+          "total_price": "4434",
+          "currency": "BRL",
+          "passengers": 1,
+          "cabin_class": "economy",
+          "transfers_outbound": null,
+          "transfers_return": null,
+          "duration_outbound_minutes": null,
+          "duration_return_minutes": null,
+          "segments_outbound": [],
+          "segments_return": [],
+          "layovers_outbound": [],
+          "layovers_return": [],
+          "baggage_notes": [],
+          "link": null,
+          "notes": [
+            "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+          ],
+          "viable_stopover_airports": [],
+          "protection": "unknown",
+          "mandatory_costs_included": null,
+          "mandatory_extra_brl": "0",
+          "checked_baggage_brl": null,
+          "return_origin": null,
+          "return_destination": null,
+          "ticket_kind": "round_trip"
+        }
+      ],
+      "total_brl": "9227",
+      "effective_brl": "9227",
+      "baggage_total_brl": null,
+      "recommended": false,
+      "score": "18.94",
+      "components": {
+        "arrival": "0.00",
+        "price": "4.85",
+        "destination": "0.00",
+        "origin": "5.00",
+        "stopover": "0.00",
+        "duration": "2.34",
+        "connections": "1.25",
+        "protection": "0.00",
+        "access": "5.00",
+        "quality": "0.50"
+      },
+      "reasons": [
+        "budget_tier:desired"
       ],
       "issues": [
         "mandatory_costs_unverified",
@@ -33283,6 +36200,27 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-29T03:00:35.482001+00:00"
+    },
+    "0ffa22b4da5f0ba3d718e9fc": {
+      "total_brl": "9643",
+      "score": "29.09",
+      "recommended": false,
+      "availability_rank": 2,
+      "sent_at": "2026-12-29T13:29:02.641716+00:00"
+    },
+    "8911ba9565a3f37ad6f9bb34": {
+      "total_brl": "9643",
+      "score": "29.09",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T13:29:03.349989+00:00"
+    },
+    "e13667e2f96eca0a3cafe0c0": {
+      "total_brl": "10061",
+      "score": "27.50",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T13:29:04.055751+00:00"
     }
   }
 }
