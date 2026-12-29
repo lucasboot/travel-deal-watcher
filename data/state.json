@@ -30788,6 +30788,21 @@
       "status": "sent",
       "updated_at": "2026-12-28T21:29:15.152853+00:00",
       "detail": null
+    },
+    "opportunity:f62da9773f0b1df4d2b08f4c:fc0828249ab762db:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T00:00:37.460518+00:00",
+      "detail": null
+    },
+    "opportunity:c7796d4b234bfa4a04302f83:20721e914e3b5ca5:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T00:00:38.353889+00:00",
+      "detail": null
+    },
+    "opportunity:cac04bf2afa3cf288cfe9c5d:e2f99cf093c203aa:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-29T00:00:39.129331+00:00",
+      "detail": null
     }
   },
   "last_alert_prices": {},
@@ -33225,6 +33240,27 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-28T21:29:15.188403+00:00"
+    },
+    "f62da9773f0b1df4d2b08f4c": {
+      "total_brl": "9722",
+      "score": "28.79",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T00:00:37.505665+00:00"
+    },
+    "c7796d4b234bfa4a04302f83": {
+      "total_brl": "9837",
+      "score": "28.36",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T00:00:38.424265+00:00"
+    },
+    "cac04bf2afa3cf288cfe9c5d": {
+      "total_brl": "9988",
+      "score": "27.78",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-29T00:00:39.172006+00:00"
     }
   }
 }
