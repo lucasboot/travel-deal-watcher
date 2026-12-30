@@ -35143,6 +35143,16 @@
       "status": "sent",
       "updated_at": "2026-12-30T18:00:39.110655+00:00",
       "detail": null
+    },
+    "opportunity:3b27f19b0064df8867c3321d:f03b0527611610bb:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-30T20:45:03.053557+00:00",
+      "detail": null
+    },
+    "opportunity:de853373a2fe2a54dd50b768:790c0f1d34168d70:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-30T20:45:03.681878+00:00",
+      "detail": null
     }
   },
   "last_alert_prices": {},
@@ -36651,6 +36661,20 @@
       "recommended": false,
       "availability_rank": 0,
       "sent_at": "2026-12-30T18:00:39.141967+00:00"
+    },
+    "3b27f19b0064df8867c3321d": {
+      "total_brl": "10161",
+      "score": "27.12",
+      "recommended": false,
+      "availability_rank": 2,
+      "sent_at": "2026-12-30T20:45:03.087272+00:00"
+    },
+    "de853373a2fe2a54dd50b768": {
+      "total_brl": "10161",
+      "score": "27.12",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-30T20:45:03.722728+00:00"
     }
   }
 }
