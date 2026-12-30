@@ -4,7 +4,7 @@
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2026-12-30T12:00:58.858006+00:00",
     "serpapi": "2026-12-30T15:00:37.091657+00:00",
-    "promotions": "2026-12-30T12:00:58.858006+00:00",
+    "promotions": "2026-12-30T18:00:35.822405+00:00",
     "travelpayouts": "2026-12-30T15:00:37.091657+00:00"
   },
   "cursors": {
@@ -809,14 +809,7 @@
       "created_at": "2026-12-30T15:00:57.995435+00:00"
     }
   ],
-  "query_cache": {
-    "737fc7571007054abfebb0485600c3396448bdc55ae1285f91bc58a1392c4643": "2026-12-30T16:00:37.303269+00:00",
-    "54dfc3408145f6f7545cebc63d6f3b249053809d7434b0508cc0523d733666bc": "2026-12-30T16:00:43.157277+00:00",
-    "e50fb8af5dc4ca4618a7ee2b3d9af5f10f6a5e3d200a33337681b9a79410e657": "2026-12-30T16:00:45.670265+00:00",
-    "9da181bba849a8c7cbeaeacb090b1b8ad8467c31f083bd46a05f7c5faa890643": "2026-12-30T16:00:53.236010+00:00",
-    "b428c6bf86f1c59a0cba55f16f6a5a503c2494a457c5536d30bbf1a8780ad249": "2026-12-30T16:00:57.995351+00:00",
-    "1fff9b7036bdfbc39946fa33d1c6323d0008391245520cf3edcfa70aaff118e6": "2026-12-30T16:00:57.995435+00:00"
-  },
+  "query_cache": {},
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -34684,7 +34677,7 @@
       "title": "Prometido para janeiro pelo governo, primeiro voo internacional de Cuiabá ainda não tem data de estreia",
       "url": "https://www.melhoresdestinos.com.br/voos-cuiaba-buenos-aires.html",
       "published_at": "2026-12-23T21:01:04Z",
-      "discovered_at": "2026-12-30T12:00:59.035326Z",
+      "discovered_at": "2026-12-30T18:00:36.085208Z",
       "destination_match": "rome",
       "mentioned_price": null,
       "currency": null
@@ -35134,6 +35127,21 @@
     "opportunity:fe9178d83102a79cd1183b8d:d2ee176653d9d7fc:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-30T15:02:18.462829+00:00",
+      "detail": null
+    },
+    "opportunity:edd9199c998fd3b2a3498e75:e9cdcce3fd1deb41:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-30T18:00:37.959244+00:00",
+      "detail": null
+    },
+    "opportunity:5a4285581b78111be2a86c5f:3cd97c2de60c12ba:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-30T18:00:38.522850+00:00",
+      "detail": null
+    },
+    "opportunity:f3009dfda8e4c2bfac83128c:5e735981907012a6:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-30T18:00:39.110655+00:00",
       "detail": null
     }
   },
@@ -36622,6 +36630,27 @@
       "recommended": false,
       "availability_rank": 2,
       "sent_at": "2026-12-30T15:02:18.507346+00:00"
+    },
+    "edd9199c998fd3b2a3498e75": {
+      "total_brl": "9202",
+      "score": "30.77",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-30T18:00:37.990889+00:00"
+    },
+    "5a4285581b78111be2a86c5f": {
+      "total_brl": "9518",
+      "score": "29.57",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-30T18:00:38.555918+00:00"
+    },
+    "f3009dfda8e4c2bfac83128c": {
+      "total_brl": "9620",
+      "score": "29.18",
+      "recommended": false,
+      "availability_rank": 0,
+      "sent_at": "2026-12-30T18:00:39.141967+00:00"
     }
   }
 }
