@@ -2,10 +2,10 @@
   "schema_version": 1,
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
-    "daily_digest": "2026-12-30T12:00:58.858006+00:00",
+    "daily_digest": "2026-12-31T12:00:32.417477+00:00",
     "serpapi": "2026-12-30T15:00:37.091657+00:00",
     "promotions": "2026-12-31T09:00:32.544152+00:00",
-    "travelpayouts": "2026-12-31T03:41:35.726049+00:00"
+    "travelpayouts": "2026-12-31T12:00:32.417477+00:00"
   },
   "cursors": {
     "serpapi": 21,
@@ -35152,6 +35152,11 @@
     "opportunity:de853373a2fe2a54dd50b768:790c0f1d34168d70:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-30T20:45:03.681878+00:00",
+      "detail": null
+    },
+    "digest:2026-12-31:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2026-12-31T12:00:33.206716+00:00",
       "detail": null
     }
   },
