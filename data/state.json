@@ -3,16 +3,16 @@
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
     "daily_digest": "2027-01-01T12:00:31.000123+00:00",
-    "serpapi": "2026-12-31T18:00:34.906985+00:00",
-    "promotions": "2027-01-01T12:00:31.000123+00:00",
-    "travelpayouts": "2027-01-01T09:00:30.812988+00:00"
+    "serpapi": "2027-01-01T18:00:53.849546+00:00",
+    "promotions": "2027-01-01T18:00:53.849546+00:00",
+    "travelpayouts": "2027-01-01T18:00:53.849546+00:00"
   },
   "cursors": {
-    "serpapi": 22,
-    "one_way": 22,
-    "comparison_origin_offset": 0,
-    "comparison_round": 10,
-    "comparison_anchor": "FCO:TFU:2027-10-22:2027-10-30",
+    "serpapi": 23,
+    "one_way": 23,
+    "comparison_origin_offset": 3,
+    "comparison_round": 11,
+    "comparison_anchor": "FCO:CTU:2027-10-23:2027-10-31",
     "comparison_anchor_round": 5,
     "complement_followup": 6
   },
@@ -828,9 +828,34 @@
       "query_key": "d5bd5952132fba6e77c2a294d8d0597a72eb056a8d04599bbf609a5bedd81402",
       "status": "success",
       "created_at": "2026-12-31T18:00:39.169431+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "809709d85b723bb22fcf54db3db7d7d07c372037ad7d6c4dabed776b972bbc61",
+      "status": "success",
+      "created_at": "2027-01-01T18:00:54.502171+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "fed511ce99853dfc4f6fea46c7c46a9d01040da0b616940c69a9269d893dc257",
+      "status": "success",
+      "created_at": "2027-01-01T18:00:56.486640+00:00"
+    },
+    {
+      "provider": "serpapi",
+      "query_type": "calendar",
+      "query_key": "ff29c862b625f9235ad2e1e296fd1ae077482345dc6ebddad49b6e9fe4604b29",
+      "status": "success",
+      "created_at": "2027-01-01T18:01:00.011897+00:00"
     }
   ],
-  "query_cache": {},
+  "query_cache": {
+    "809709d85b723bb22fcf54db3db7d7d07c372037ad7d6c4dabed776b972bbc61": "2027-01-01T19:00:54.502171+00:00",
+    "fed511ce99853dfc4f6fea46c7c46a9d01040da0b616940c69a9269d893dc257": "2027-01-01T19:00:56.486640+00:00",
+    "ff29c862b625f9235ad2e1e296fd1ae077482345dc6ebddad49b6e9fe4604b29": "2027-01-01T19:01:00.011897+00:00"
+  },
   "fares": {
     "serp:REC:SZX:2027-10-11:2027-10-25@2026-12-09": {
       "observation_id": "serp:REC:SZX:2027-10-11:2027-10-25",
@@ -36603,6 +36628,138 @@
         "comparable_observations": 1,
         "median_price_per_person": null
       }
+    },
+    "serp-calendar:NAT:FCO:2027-10-20:2027-11-03@2027-01-01": {
+      "observation_id": "serp-calendar:NAT:FCO:2027-10-20:2027-11-03",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2027-01-01T18:00:56.445968Z",
+      "source_found_at": null,
+      "origin": "NAT",
+      "destination": "FCO",
+      "departure_date": "2027-10-20",
+      "return_date": "2027-11-03",
+      "total_price": "6070",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 1,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:REC:FCO:2027-10-20:2027-11-03@2027-01-01": {
+      "observation_id": "serp-calendar:REC:FCO:2027-10-20:2027-11-03",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2027-01-01T18:00:59.971137Z",
+      "source_found_at": null,
+      "origin": "REC",
+      "destination": "FCO",
+      "departure_date": "2027-10-20",
+      "return_date": "2027-11-03",
+      "total_price": "5113",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
+    },
+    "serp-calendar:GRU:FCO:2027-10-20:2027-11-03@2027-01-01": {
+      "observation_id": "serp-calendar:GRU:FCO:2027-10-20:2027-11-03",
+      "source": "serpapi_google_flights_calendar",
+      "confidence": "cached_indicative",
+      "observed_at": "2027-01-01T18:01:03.318977Z",
+      "source_found_at": null,
+      "origin": "GRU",
+      "destination": "FCO",
+      "departure_date": "2027-10-20",
+      "return_date": "2027-11-03",
+      "total_price": "5434",
+      "currency": "BRL",
+      "passengers": 1,
+      "cabin_class": "economy",
+      "transfers_outbound": null,
+      "transfers_return": null,
+      "duration_outbound_minutes": null,
+      "duration_return_minutes": null,
+      "segments_outbound": [],
+      "segments_return": [],
+      "layovers_outbound": [],
+      "layovers_return": [],
+      "baggage_notes": [],
+      "link": null,
+      "notes": [
+        "Preço de calendário em cache; conexões e itinerário completo ainda não foram validados."
+      ],
+      "viable_stopover_airports": [],
+      "protection": "unknown",
+      "mandatory_costs_included": null,
+      "mandatory_extra_brl": "0",
+      "checked_baggage_brl": null,
+      "return_origin": null,
+      "return_destination": null,
+      "ticket_kind": "round_trip",
+      "assessment": {
+        "eligible_for_immediate_alert": false,
+        "status": "component_pending_assembly"
+      },
+      "history": {
+        "comparable_observations": 0,
+        "median_price_per_person": null
+      }
     }
   },
   "promotions": {
@@ -36711,7 +36868,7 @@
       "title": "Escondidas sob as ruas de Roma, galerias subterrâneas históricas abrem ao público pela primeira vez",
       "url": "https://www.melhoresdestinos.com.br/roma-galerias-subterraneas.html",
       "published_at": "2026-12-30T23:00:55Z",
-      "discovered_at": "2027-01-01T12:00:31.201689Z",
+      "discovered_at": "2027-01-01T18:00:54.219623Z",
       "destination_match": "roma",
       "mentioned_price": null,
       "currency": null
