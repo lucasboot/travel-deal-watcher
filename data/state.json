@@ -2,9 +2,9 @@
   "schema_version": 1,
   "runs": {
     "source_check": "2026-12-10T13:16:24.813446+00:00",
-    "daily_digest": "2026-12-31T12:00:32.417477+00:00",
+    "daily_digest": "2027-01-01T12:00:31.000123+00:00",
     "serpapi": "2026-12-31T18:00:34.906985+00:00",
-    "promotions": "2027-01-01T09:00:30.812988+00:00",
+    "promotions": "2027-01-01T12:00:31.000123+00:00",
     "travelpayouts": "2027-01-01T09:00:30.812988+00:00"
   },
   "cursors": {
@@ -36711,7 +36711,7 @@
       "title": "Escondidas sob as ruas de Roma, galerias subterrâneas históricas abrem ao público pela primeira vez",
       "url": "https://www.melhoresdestinos.com.br/roma-galerias-subterraneas.html",
       "published_at": "2026-12-30T23:00:55Z",
-      "discovered_at": "2027-01-01T09:00:31.065654Z",
+      "discovered_at": "2027-01-01T12:00:31.201689Z",
       "destination_match": "roma",
       "mentioned_price": null,
       "currency": null
@@ -37191,6 +37191,11 @@
     "digest:2026-12-31:telegram:c579fa81cb749a29774e": {
       "status": "sent",
       "updated_at": "2026-12-31T12:00:33.206716+00:00",
+      "detail": null
+    },
+    "digest:2027-01-01:telegram:c579fa81cb749a29774e": {
+      "status": "sent",
+      "updated_at": "2027-01-01T12:00:32.497232+00:00",
       "detail": null
     }
   },
